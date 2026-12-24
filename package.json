@@ -1,0 +1,29 @@
+{
+  "name": "covector-action",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "build": "esbuild src/index.ts --bundle --loader:.node=copy --platform=node --target=node24 --format=esm --banner:js=\"const require = process.getBuiltinModule('module').createRequire(import.meta.url);\" --outfile=dist/index.js && cp node_modules/@covector/toml/dist/covector_toml_bg.wasm dist/"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
+    "@actions/github": "^9.1.1",
+    "@covector/assemble": "0.13.2",
+    "@covector/files": "0.9.1",
+    "@covector/toml": "0.3.0",
+    "covector": "0.13.2",
+    "effection": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

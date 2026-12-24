@@ -1,0 +1,13 @@
+{
+  "pkgManagers": {
+    "javascript": { "version": true }
+  },
+  "packages": {
+    "covector-action": {
+      "path": ".",
+      "manager": "javascript",
+      "packageFileName": "package.json",
+      "releaseTag": "v${ pkgFile.version }"
+    }
+  }
+}
