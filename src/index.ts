@@ -5,7 +5,7 @@ import { context } from '@actions/github'
 import { createClient } from './client'
 import { createCovector } from './covector'
 import { createGit } from './git'
-import { createPullRequest } from './pull-request'
+import { createPullRequest, releaseBranch } from './pull-request'
 import { createRelease } from './release'
 import type { ActionInput, ReleasePackage, RunResult } from './type'
 
@@ -23,6 +23,7 @@ function input(): ActionInput {
   core.setSecret(token)
   delete process.env.INPUT_TOKEN
   const target = core.getInput('target-branch', { required: true })
+  if (target === releaseBranch) throw new Error(`target-branch cannot be '${releaseBranch}' because it is the release PR branch`)
   return { token, target, changesDir: changesDirectory() }
 }
 

@@ -7,6 +7,7 @@ import { fixture } from './fixture.mjs'
 test('new changes update the existing release PR', async t => {
   const { run, state, write, push, remote } = await fixture(t)
   assert.equal((await run()).pr_created, 'true')
+  assert.equal(state.pulls[0].head.ref, 'release')
   const first = state.pulls[0].head.sha
   write('notes/change.md', '---\n"alpha": minor\n---\n\nNew feature.\n')
   push('feat: update (#13)')

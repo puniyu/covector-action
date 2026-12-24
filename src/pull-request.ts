@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto'
-import { posix } from 'node:path'
 import { context } from '@actions/github'
 import type { Git } from './git'
 import type { ActionInput, PullResult, ReleasePackage, ReleasePullRequest } from './type'
@@ -8,19 +7,13 @@ import { createSignedCommit } from './commit'
 
 type ListedPull = Awaited<ReturnType<GitHubClient['rest']['pulls']['list']>>['data'][number]
 
+export const releaseBranch = 'release'
 const pending = 'release: pending'
 const failed = 'release: failed'
 const published = 'release: published'
 
 function hash(value: string): string {
   return createHash('sha256').update(value).digest('hex')
-}
-
-function releaseBranch(target: string, changesDir: string): string {
-  const dir = posix.normalize(changesDir).replace(/\/$/, '')
-  if (target === 'main' && dir === '.changes') return 'covector-release--main'
-  const slug = target.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 80)
-  return `covector-release--${slug}-${hash(JSON.stringify([target, dir])).slice(0, 16)}`
 }
 
 function pullTitle(target: string, packages: ReleasePackage[]): string {
@@ -31,8 +24,8 @@ function manifest(packages: ReleasePackage[]): string {
   return Buffer.from(JSON.stringify(packages)).toString('base64')
 }
 
-function releaseTrailer(head: string, packages: ReleasePackage[]): string {
-  return `Covector-Release: ${hash(`${head}\n${manifest(packages)}`)}`
+function releaseTrailer(packages: ReleasePackage[]): string {
+  return `Covector-Release: ${hash(`${releaseBranch}\n${manifest(packages)}`)}`
 }
 
 function pullBody(packages: ReleasePackage[], sha: string): string {
@@ -71,9 +64,9 @@ function parseManifest(text: string, sha: string): ReleasePackage[] {
   return packages
 }
 
-export function createPullRequest(client: GitHubClient, { target, changesDir }: ActionInput, git: Git) {
+export function createPullRequest(client: GitHubClient, { target }: ActionInput, git: Git) {
   const repo = context.repo
-  const head = releaseBranch(target, changesDir)
+  const head = releaseBranch
 
   async function listPulls(): Promise<ListedPull[]> {
     const pulls = await client.paginate(client.rest.pulls.list, {
@@ -87,7 +80,7 @@ export function createPullRequest(client: GitHubClient, { target, changesDir }: 
   async function owned(pr: ListedPull, sha = pr.head.sha, message?: string): Promise<ReleasePullRequest> {
     const packages = parseManifest(pr.body ?? '', sha)
     message ??= (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message
-    if (!message.trimEnd().endsWith(`\n\n${releaseTrailer(head, packages)}`)) {
+    if (!message.trimEnd().endsWith(`\n\n${releaseTrailer(packages)}`)) {
       throw new Error(`Unrecognized release commit for PR #${pr.number}`)
     }
     return {
@@ -188,7 +181,7 @@ export function createPullRequest(client: GitHubClient, { target, changesDir }: 
     const tree = await git.exec(cwd, ['write-tree'])
     if (tree === await git.exec(cwd, ['rev-parse', 'HEAD^{tree}'])) return { action: 'none' }
     const subject = pullTitle(target, packages)
-    const trailer = releaseTrailer(head, packages)
+    const trailer = releaseTrailer(packages)
     const message = `${subject}\n\n${trailer}`
     const reuse = await reusableCommit(pulls, open, expected, base, tree, message)
     let sha = expected

@@ -29167,9 +29167,9 @@ var require_parse3 = __commonJS({
                 const idx = prev.value.lastIndexOf("[");
                 const pre = prev.value.slice(0, idx);
                 const rest2 = prev.value.slice(idx + 2);
-                const posix4 = POSIX_REGEX_SOURCE[rest2];
-                if (posix4) {
-                  prev.value = pre + posix4;
+                const posix3 = POSIX_REGEX_SOURCE[rest2];
+                if (posix3) {
+                  prev.value = pre + posix3;
                   state.backtrack = true;
                   advance();
                   if (!bos.output && tokens.indexOf(prev) === 1) {
@@ -29686,7 +29686,7 @@ var require_picomatch = __commonJS({
         throw new TypeError("Expected pattern to be a non-empty string");
       }
       const opts = options || {};
-      const posix4 = opts.windows;
+      const posix3 = opts.windows;
       const regex = isState ? picomatch2.compileRe(glob2, options) : picomatch2.makeRe(glob2, options, false, true);
       const state = regex.state;
       delete regex.state;
@@ -29696,8 +29696,8 @@ var require_picomatch = __commonJS({
         isIgnored = picomatch2(opts.ignore, ignoreOpts, returnState);
       }
       const matcher = (input3, returnObject = false) => {
-        const { isMatch, match, output: output2 } = picomatch2.test(input3, regex, options, { glob: glob2, posix: posix4 });
-        const result = { glob: glob2, state, regex, posix: posix4, input: input3, output: output2, match, isMatch };
+        const { isMatch, match, output: output2 } = picomatch2.test(input3, regex, options, { glob: glob2, posix: posix3 });
+        const result = { glob: glob2, state, regex, posix: posix3, input: input3, output: output2, match, isMatch };
         if (typeof opts.onResult === "function") {
           opts.onResult(result);
         }
@@ -29722,7 +29722,7 @@ var require_picomatch = __commonJS({
       }
       return matcher;
     };
-    picomatch2.test = (input3, regex, options, { glob: glob2, posix: posix4 } = {}) => {
+    picomatch2.test = (input3, regex, options, { glob: glob2, posix: posix3 } = {}) => {
       if (typeof input3 !== "string") {
         throw new TypeError("Expected input to be a string");
       }
@@ -29730,7 +29730,7 @@ var require_picomatch = __commonJS({
         return { isMatch: false, output: "" };
       }
       const opts = options || {};
-      const format3 = opts.format || (posix4 ? utils.toPosixSlashes : null);
+      const format3 = opts.format || (posix3 ? utils.toPosixSlashes : null);
       let match = input3 === glob2;
       let output2 = match && format3 ? format3(input3) : input3;
       if (match === false) {
@@ -29739,16 +29739,16 @@ var require_picomatch = __commonJS({
       }
       if (match === false || opts.capture === true) {
         if (opts.matchBase === true || opts.basename === true) {
-          match = picomatch2.matchBase(input3, regex, options, posix4);
+          match = picomatch2.matchBase(input3, regex, options, posix3);
         } else {
           match = regex.exec(output2);
         }
       }
       return { isMatch: Boolean(match), match, output: output2 };
     };
-    picomatch2.matchBase = (input3, glob2, options, posix4 = options && options.windows) => {
+    picomatch2.matchBase = (input3, glob2, options, posix3 = options && options.windows) => {
       const regex = glob2 instanceof RegExp ? glob2 : picomatch2.makeRe(glob2, options);
-      return regex.test(utils.basename(input3, { windows: posix4 }));
+      return regex.test(utils.basename(input3, { windows: posix3 }));
     };
     picomatch2.isMatch = (str, patterns, options) => picomatch2(patterns, options)(str);
     picomatch2.parse = (pattern, options) => {
@@ -32095,7 +32095,7 @@ var init_package = __esm({
 
 // src/index.ts
 import { execFileSync } from "node:child_process";
-import { posix as posix3, win32 } from "node:path";
+import { posix as posix2, win32 } from "node:path";
 
 // node_modules/@actions/core/lib/command.js
 import * as os from "os";
@@ -70240,7 +70240,6 @@ function createGit({ token }) {
 
 // src/pull-request.ts
 import { createHash } from "node:crypto";
-import { posix as posix2 } from "node:path";
 
 // src/commit.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
@@ -70286,17 +70285,12 @@ async function createSignedCommit(client, git, cwd, plan) {
 }
 
 // src/pull-request.ts
+var releaseBranch = "release";
 var pending = "release: pending";
 var failed = "release: failed";
 var published = "release: published";
 function hash2(value) {
   return createHash("sha256").update(value).digest("hex");
-}
-function releaseBranch(target, changesDir) {
-  const dir = posix2.normalize(changesDir).replace(/\/$/, "");
-  if (target === "main" && dir === ".changes") return "covector-release--main";
-  const slug = target.replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 80);
-  return `covector-release--${slug}-${hash2(JSON.stringify([target, dir])).slice(0, 16)}`;
 }
 function pullTitle(target, packages) {
   return `chore(${target}): release${packages.length === 1 ? ` ${packages[0].version}` : ""}`;
@@ -70304,8 +70298,8 @@ function pullTitle(target, packages) {
 function manifest(packages) {
   return Buffer.from(JSON.stringify(packages)).toString("base64");
 }
-function releaseTrailer(head, packages) {
-  return `Covector-Release: ${hash2(`${head}
+function releaseTrailer(packages) {
+  return `Covector-Release: ${hash2(`${releaseBranch}
 ${manifest(packages)}`)}`;
 }
 function pullBody(packages, sha) {
@@ -70341,9 +70335,9 @@ function parseManifest(text2, sha) {
   )) throw new Error("Invalid Covector release packages");
   return packages;
 }
-function createPullRequest(client, { target, changesDir }, git) {
+function createPullRequest(client, { target }, git) {
   const repo = context2.repo;
-  const head = releaseBranch(target, changesDir);
+  const head = releaseBranch;
   async function listPulls() {
     const pulls = await client.paginate(client.rest.pulls.list, {
       ...repo,
@@ -70361,7 +70355,7 @@ function createPullRequest(client, { target, changesDir }, git) {
     message ??= (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message;
     if (!message.trimEnd().endsWith(`
 
-${releaseTrailer(head, packages)}`)) {
+${releaseTrailer(packages)}`)) {
       throw new Error(`Unrecognized release commit for PR #${pr.number}`);
     }
     return {
@@ -70452,7 +70446,7 @@ ${releaseTrailer(head, packages)}`)) {
     const tree = await git.exec(cwd, ["write-tree"]);
     if (tree === await git.exec(cwd, ["rev-parse", "HEAD^{tree}"])) return { action: "none" };
     const subject = pullTitle(target, packages);
-    const trailer = releaseTrailer(head, packages);
+    const trailer = releaseTrailer(packages);
     const message = `${subject}
 
 ${trailer}`;
@@ -70531,13 +70525,14 @@ function changesDirectory() {
   if (win32.parse(input3).root || /[\x00-\x1f:*?\[\]{}()!|]/.test(input3) || input3.split("/").some((part) => /^(\.\.|\.git)[ .]*$/i.test(part))) {
     throw new Error("changes-dir must be a literal repository-relative directory outside .git without traversal");
   }
-  return posix3.normalize(input3).replace(/\/$/, "");
+  return posix2.normalize(input3).replace(/\/$/, "");
 }
 function input2() {
   const token = getInput("token", { required: true });
   setSecret(token);
   delete process.env.INPUT_TOKEN;
   const target = getInput("target-branch", { required: true });
+  if (target === releaseBranch) throw new Error(`target-branch cannot be '${releaseBranch}' because it is the release PR branch`);
   return { token, target, changesDir: changesDirectory() };
 }
 function recordPaths(paths, packages) {
