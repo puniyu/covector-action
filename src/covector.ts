@@ -4,7 +4,9 @@ import { assemble, mergeIntoConfig } from '@covector/assemble'
 import { configFile, type ConfigFile } from '@covector/files'
 import { covector, logger } from 'covector'
 import { run } from 'effection'
-import type { ReleasePackage } from './type'
+import type { GitHubClient } from './client'
+import { createContributorContext } from './contributor'
+import type { ActionInput, ReleasePackage } from './type'
 
 const log = logger.operations
 
@@ -23,49 +25,6 @@ async function folder(cwd: string, path: string) {
     if (stat?.isSymbolicLink()) throw new Error(`Invalid changes directory ${path}`)
   }
   return dir || '.'
-}
-
-async function loadConfig(cwd: string, changesDir: string) {
-  const changeFolder = await folder(cwd, changesDir || '.changes')
-  const config = await run(() => configFile({ cwd, changeFolder }))
-  config.changeFolder = await folder(cwd, config.changeFolder ?? changeFolder)
-  return config
-}
-
-type CreateContext = Parameters<typeof covector>[0]['createContext']
-
-async function execute<C extends 'version' | 'publish'>(
-  cwd: string,
-  config: Awaited<ReturnType<typeof loadConfig>>,
-  command: C,
-  filterPackages: string[],
-  createContext?: CreateContext,
-) {
-  const dir = join(cwd, '.changes')
-  const file = join(dir, 'config.json')
-  let created = false
-  let temporary = false
-  async function modifyConfig() {
-    if (temporary) await rm(file)
-    if (created) await rmdir(dir)
-    temporary = created = false
-    return config
-  }
-  try {
-    if (config.file.path !== '.changes/config.json') {
-      await folder(cwd, '.changes')
-      created = !!await mkdir(dir, { recursive: true })
-      try {
-        await writeFile(file, config.file.content, { flag: 'wx' })
-        temporary = true
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
-      }
-    }
-    return await run(() => covector({ logger: log, cwd, command, filterPackages, modifyConfig, createContext }))
-  } finally {
-    await modifyConfig()
-  }
 }
 
 async function resolvePackages(cwd: string, config: ConfigFile, names: string[]) {
@@ -99,30 +58,79 @@ async function resolvePackages(cwd: string, config: ConfigFile, names: string[])
   })
 }
 
-export async function plan(cwd: string, changesDir: string, createContext?: CreateContext): Promise<ReleasePackage[]> {
-  const config = await loadConfig(cwd, changesDir)
-  const { commandsRan } = await execute(cwd, config, 'version', [], createContext)
-  const names = Object.keys(commandsRan).filter(name => commandsRan[name].applied)
-  const resolved = await resolvePackages(cwd, config, names)
-  return resolved.map(pkg => {
-    const { applied, command } = commandsRan[pkg.name]
-    if (!applied || applied.version !== pkg.version) throw new Error(`Version mismatch for ${pkg.name}`)
-    return { ...pkg, previousVersion: applied.currentVersion, body: typeof command === 'string' ? command.trim() : '' }
-  })
-}
+export function createCovector({ changesDir }: ActionInput, client: GitHubClient) {
+  const createContext = createContributorContext(client)
 
-export async function publish(cwd: string, changesDir: string, packages: ReleasePackage[]): Promise<string[]> {
-  if (!packages.length) return []
-  const config = await loadConfig(cwd, changesDir)
-  const names = packages.map(pkg => pkg.name)
-  if (new Set(names).size !== names.length) throw new Error('Duplicate package selection')
-  const resolved = await resolvePackages(cwd, config, names)
-  for (const [index, pkg] of resolved.entries()) {
-    const expected = packages[index]
-    if (pkg.path !== expected.path || pkg.version !== expected.version || pkg.tag !== expected.tag) {
-      throw new Error(`Release metadata mismatch for ${pkg.name}`)
+  async function loadConfig(cwd: string) {
+    const changeFolder = await folder(cwd, changesDir || '.changes')
+    const config = await run(() => configFile({ cwd, changeFolder }))
+    config.changeFolder = await folder(cwd, config.changeFolder ?? changeFolder)
+    return config
+  }
+
+  async function execute<C extends 'version' | 'publish'>(
+    cwd: string,
+    config: Awaited<ReturnType<typeof loadConfig>>,
+    command: C,
+    filterPackages: string[],
+  ) {
+    const dir = join(cwd, '.changes')
+    const file = join(dir, 'config.json')
+    let created = false
+    let temporary = false
+    async function modifyConfig() {
+      if (temporary) await rm(file)
+      if (created) await rmdir(dir)
+      temporary = created = false
+      return config
+    }
+    try {
+      if (config.file.path !== '.changes/config.json') {
+        await folder(cwd, '.changes')
+        created = !!await mkdir(dir, { recursive: true })
+        try {
+          await writeFile(file, config.file.content, { flag: 'wx' })
+          temporary = true
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+        }
+      }
+      return await run(() => covector({
+        logger: log, cwd, command, filterPackages, modifyConfig,
+        createContext: command === 'version' ? createContext : undefined,
+      }))
+    } finally {
+      await modifyConfig()
     }
   }
-  const { commandsRan } = await execute(cwd, config, 'publish', names)
-  return names.filter(name => commandsRan[name]?.published)
+
+  async function plan(cwd: string): Promise<ReleasePackage[]> {
+    const config = await loadConfig(cwd)
+    const { commandsRan } = await execute(cwd, config, 'version', [])
+    const names = Object.keys(commandsRan).filter(name => commandsRan[name].applied)
+    const resolved = await resolvePackages(cwd, config, names)
+    return resolved.map(pkg => {
+      const { applied, command } = commandsRan[pkg.name]
+      if (!applied || applied.version !== pkg.version) throw new Error(`Version mismatch for ${pkg.name}`)
+      return { ...pkg, previousVersion: applied.currentVersion, body: typeof command === 'string' ? command.trim() : '' }
+    })
+  }
+
+  async function publish(cwd: string, packages: ReleasePackage[]): Promise<string[]> {
+    if (!packages.length) return []
+    const config = await loadConfig(cwd)
+    const names = packages.map(pkg => pkg.name)
+    if (new Set(names).size !== names.length) throw new Error('Duplicate package selection')
+    const resolved = await resolvePackages(cwd, config, names)
+    for (const [index, pkg] of resolved.entries()) {
+      const expected = packages[index]
+      if (pkg.path !== expected.path || pkg.version !== expected.version || pkg.tag !== expected.tag) {
+        throw new Error(`Release metadata mismatch for ${pkg.name}`)
+      }
+    }
+    const { commandsRan } = await execute(cwd, config, 'publish', names)
+    return names.filter(name => commandsRan[name]?.published)
+  }
+
+  return { plan, publish }
 }

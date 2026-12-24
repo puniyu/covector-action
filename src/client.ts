@@ -1,3 +1,4 @@
+import type { ActionInput } from './type'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { warning } from '@actions/core'
 import { getOctokit } from '@actions/github'
@@ -40,7 +41,7 @@ function delayMs(headers: ApiResponse['headers'], attempt: number) {
   return wait > 0 ? wait : 60_000 * 2 ** attempt
 }
 
-export function githubClient(token: string, wait: (ms: number) => Promise<void> = sleep) {
+export function createClient({ token }: ActionInput) {
   const client = getOctokit(token)
   client.hook.wrap('request', async (request, options) => {
     let waited = 0
@@ -60,14 +61,14 @@ export function githubClient(token: string, wait: (ms: number) => Promise<void> 
         throw new RateLimitError(`GitHub API rate limit reached. Retry in ${Math.ceil(delay / 1000)} seconds.`)
       }
       warning(`GitHub API rate limit reached. Retrying in ${Math.ceil(delay / 1000)} seconds (${attempt + 1}/${maxRetries}).`)
-      await wait(delay)
+      await sleep(delay)
       waited += delay
     }
   })
   return client
 }
 
-export type GitHubClient = ReturnType<typeof githubClient>
+export type GitHubClient = ReturnType<typeof createClient>
 
 export async function lookup<T>(request: Promise<{ data: T }>): Promise<T | undefined> {
   try {

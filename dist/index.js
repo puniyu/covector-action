@@ -37525,40 +37525,60 @@ function getOctokit(token, options, ...additionalPlugins) {
   return new GitHubWithPlugins(getOctokitOptions(token, options));
 }
 
-// src/output.ts
-async function report(result) {
-  const { pull: { action: action2, pr }, mergedPaths, plannedPaths, releases: created, summary: summary2 } = result;
-  const releases = created.map(({ name, path: path8, version: version3, tag_name, sha, html_url, upload_url, id, body }) => ({ name, path: path8, version: version3, tag_name, sha, html_url, upload_url, id, body }));
-  if (JSON.stringify(releases).length > 14e4) {
-    warning("Release notes were shortened to fit GitHub Actions output limits.");
-    const limit = Math.floor(1e5 / releases.length);
-    for (const release2 of releases) release2.body = release2.body.slice(0, limit);
+// src/client.ts
+import { setTimeout as sleep } from "node:timers/promises";
+var maxRetries = 2;
+var maxWaitMs = 5 * 6e4;
+var RateLimitError = class extends Error {
+};
+function rateLimited({ status: status2, headers, data }) {
+  const limitMessage = /\brate limit (?:exceeded|reached)|secondary rate limit|abuse detection mechanism/i;
+  if (status2 === 429) return true;
+  if (status2 === 403) {
+    return headers["retry-after"] != null || headers["x-ratelimit-remaining"] === "0" || limitMessage.test(data?.message ?? "");
   }
-  setOutput("pr_created", action2 === "created");
-  setOutput("pr_updated", action2 === "updated");
-  setOutput("pr", pr ? {
-    number: pr.number,
-    html_url: pr.html_url,
-    title: pr.title,
-    head: pr.head,
-    sha: pr.sha
-  } : "null");
-  setOutput("releases_created", releases.length > 0);
-  setOutput("releases", releases);
-  setOutput("paths_released", [...new Set(releases.map((release2) => release2.path))]);
-  function details(prefix, release2) {
-    setOutput(`${prefix}release_created`, Boolean(release2));
-    for (const key of ["version", "tag_name", "sha", "body", "html_url", "upload_url", "id"]) {
-      setOutput(`${prefix}${key}`, release2?.[key] ?? "");
+  if (data?.data && Object.values(data.data).some((value) => value != null)) return false;
+  return status2 === 200 && Array.isArray(data?.errors) && data.errors.some((error63) => error63.type === "RATE_LIMITED" || limitMessage.test(error63.message ?? ""));
+}
+function delayMs(headers, attempt) {
+  const retry = headers["retry-after"];
+  const after = typeof retry === "string" && !/^\d+$/.test(retry) ? Date.parse(retry) - Date.now() : Number(retry) * 1e3;
+  const reset = headers["x-ratelimit-remaining"] === "0" ? Number(headers["x-ratelimit-reset"]) * 1e3 - Date.now() + 1e3 : 0;
+  const wait = Math.max(after || 0, reset || 0);
+  return wait > 0 ? wait : 6e4 * 2 ** attempt;
+}
+function createClient({ token }) {
+  const client = getOctokit(token);
+  client.hook.wrap("request", async (request2, options) => {
+    let waited = 0;
+    for (let attempt = 0; ; attempt++) {
+      let limited;
+      try {
+        const result = await request2(options);
+        if (!options.query || !rateLimited(result)) return result;
+        limited = result;
+      } catch (error63) {
+        const response = error63 instanceof Error && "response" in error63 ? error63.response : void 0;
+        if (!response || !rateLimited(response)) throw error63;
+        limited = response;
+      }
+      const delay = delayMs(limited.headers, attempt);
+      if (attempt >= maxRetries || waited + delay > maxWaitMs) {
+        throw new RateLimitError(`GitHub API rate limit reached. Retry in ${Math.ceil(delay / 1e3)} seconds.`);
+      }
+      warning(`GitHub API rate limit reached. Retrying in ${Math.ceil(delay / 1e3)} seconds (${attempt + 1}/${maxRetries}).`);
+      await sleep(delay);
+      waited += delay;
     }
-  }
-  details("", mergedPaths.size === 1 && releases.length === 1 ? releases[0] : void 0);
-  for (const path8 of /* @__PURE__ */ new Set([...mergedPaths, ...plannedPaths])) {
-    details(`${path8}--`, releases.findLast((release2) => release2.path === path8));
-  }
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    const text2 = summary2.join("\n").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-    await summary.addHeading("Covector Action").addCodeBlock(text2).write().catch(() => warning("Could not write the job summary."));
+  });
+  return client;
+}
+async function lookup(request2) {
+  try {
+    return (await request2).data;
+  } catch (error63) {
+    if (error63 instanceof Error && "status" in error63 && error63.status === 404) return void 0;
+    throw error63;
   }
 }
 
@@ -38722,7 +38742,7 @@ function suspend() {
 }
 
 // node_modules/effection/esm/lib/sleep.js
-function sleep(duration3) {
+function sleep2(duration3) {
   return action((resolve9) => {
     let timeoutId = setTimeout(resolve9, duration3);
     return () => clearTimeout(timeoutId);
@@ -39793,7 +39813,7 @@ function timebox(limitMS, operation) {
 }
 function* deadline(limitMS) {
   let start = performance.now();
-  yield* sleep(limitMS);
+  yield* sleep2(limitMS);
   return { timeout: true, start, end: performance.now() };
 }
 function* complete(op) {
@@ -39873,7 +39893,7 @@ function* executeEachCommand({ logger: logger2, cwd, stdout: stdout2, dryRun, pk
       } catch (e) {
         if (index + 1 >= commandBackoff.length) throw e;
         else yield* logger2.error(e);
-        yield* sleep(attemptTimeout);
+        yield* sleep2(attemptTimeout);
       }
     } else yield* logger2.info(`dryRun >> ${pkg.pkg} [${commandPrefix}${command2}${runningCommand.runFromRoot === true ? " run from the cwd" : ""}]: ${runningCommand.command}`);
   }
@@ -40120,7 +40140,7 @@ __export(external_exports, {
   coerce: () => coerce_exports,
   compile: () => compile,
   config: () => config,
-  core: () => core_exports3,
+  core: () => core_exports2,
   creditCard: () => creditCard2,
   cuid: () => cuid3,
   cuid2: () => cuid22,
@@ -40275,8 +40295,8 @@ __export(external_exports, {
 });
 
 // node_modules/zod/v4/core/index.js
-var core_exports3 = {};
-__export(core_exports3, {
+var core_exports2 = {};
+__export(core_exports2, {
   $ZodAny: () => $ZodAny,
   $ZodArray: () => $ZodArray,
   $ZodAsyncError: () => $ZodAsyncError,
@@ -60157,22 +60177,22 @@ var limitFilesSync = (state) => {
   return state.paths.slice(0, state.options.maxFiles);
 };
 var onlyCountsAsync = (state, error63, callback$1) => {
-  report2(error63, callback$1, state.counts, state.options.suppressErrors);
+  report(error63, callback$1, state.counts, state.options.suppressErrors);
   return null;
 };
 var defaultAsync = (state, error63, callback$1) => {
-  report2(error63, callback$1, state.paths, state.options.suppressErrors);
+  report(error63, callback$1, state.paths, state.options.suppressErrors);
   return null;
 };
 var limitFilesAsync = (state, error63, callback$1) => {
-  report2(error63, callback$1, state.paths.slice(0, state.options.maxFiles), state.options.suppressErrors);
+  report(error63, callback$1, state.paths.slice(0, state.options.maxFiles), state.options.suppressErrors);
   return null;
 };
 var groupsAsync = (state, error63, callback$1) => {
-  report2(error63, callback$1, state.groups, state.options.suppressErrors);
+  report(error63, callback$1, state.groups, state.options.suppressErrors);
   return null;
 };
-function report2(error63, callback$1, output2, suppressErrors) {
+function report(error63, callback$1, output2, suppressErrors) {
   if (error63 && !suppressErrors) callback$1(error63, output2);
   else callback$1(null, output2);
 }
@@ -61794,7 +61814,7 @@ function* assemble({ logger: logger2, cwd, files, config: config3, preMode = {
   on: false,
   prevFiles: []
 } }) {
-  let plan2 = {
+  let plan = {
     changes: [],
     releases: {}
   };
@@ -61826,11 +61846,11 @@ function* assemble({ logger: logger2, cwd, files, config: config3, preMode = {
           }, [])
         }), config3 || {})
       });
-      plan2.changes = newChanges;
-      plan2.releases = diffed;
+      plan.changes = newChanges;
+      plan.releases = diffed;
     } else {
-      plan2.changes = allChanges;
-      plan2.releases = changeDiff({ allMergedRelease });
+      plan.changes = allChanges;
+      plan.releases = changeDiff({ allMergedRelease });
     }
   } else {
     let changes = yield* changesParsed({
@@ -61838,19 +61858,19 @@ function* assemble({ logger: logger2, cwd, files, config: config3, preMode = {
       cwd,
       files
     });
-    plan2.changes = changes;
-    plan2.releases = mergeReleases(changes, config3 || {});
+    plan.changes = changes;
+    plan.releases = mergeReleases(changes, config3 || {});
   }
   if (config3 && Object.keys(config3).length > 0) {
-    for (let pkg of Object.keys(plan2.releases)) if (!config3.packages[pkg]) {
-      let changesContainingError = plan2.releases[pkg].changes.reduce((files2, file2) => {
+    for (let pkg of Object.keys(plan.releases)) if (!config3.packages[pkg]) {
+      let changesContainingError = plan.releases[pkg].changes.reduce((files2, file2) => {
         files2 = `${files2}${files2 === "" ? "" : ", "}${file2.meta && file2.meta.path ? file2.meta.path : ""}`;
         return files2;
       }, "");
       throw Error(`${pkg} listed in ${changesContainingError} does not exist in the .changes/config.json`);
     }
   }
-  return plan2;
+  return plan;
 }
 var changesParsed = function* ({ logger: logger2, cwd, files }) {
   const allChangesParsed = [];
@@ -69947,255 +69967,7 @@ import.meta.url;
 // node_modules/covector/dist/index.mjs
 import.meta.url;
 
-// src/covector.ts
-var log2 = logger.operations;
-async function folder(cwd, path8) {
-  const dir = relative4(cwd, resolve8(cwd, path8));
-  const outside = dir === ".." || dir.startsWith(`..${sep4}`);
-  if (isAbsolute2(path8) || outside || [...dir].some((char) => "*?{}[](!".includes(char))) {
-    throw new Error(`Invalid changes directory ${path8}`);
-  }
-  let current = cwd;
-  for (const part of dir.split(sep4)) {
-    current = join4(current, part);
-    const stat4 = await lstat2(current).catch((error63) => {
-      if (error63.code !== "ENOENT") throw error63;
-    });
-    if (stat4?.isSymbolicLink()) throw new Error(`Invalid changes directory ${path8}`);
-  }
-  return dir || ".";
-}
-async function loadConfig(cwd, changesDir) {
-  const changeFolder = await folder(cwd, changesDir || ".changes");
-  const config3 = await run(() => configFile({ cwd, changeFolder }));
-  config3.changeFolder = await folder(cwd, config3.changeFolder ?? changeFolder);
-  return config3;
-}
-async function execute(cwd, config3, command2, filterPackages, createContext2) {
-  const dir = join4(cwd, ".changes");
-  const file2 = join4(dir, "config.json");
-  let created = false;
-  let temporary = false;
-  async function modifyConfig() {
-    if (temporary) await rm2(file2);
-    if (created) await rmdir2(dir);
-    temporary = created = false;
-    return config3;
-  }
-  try {
-    if (config3.file.path !== ".changes/config.json") {
-      await folder(cwd, ".changes");
-      created = !!await mkdir3(dir, { recursive: true });
-      try {
-        await writeFile6(file2, config3.file.content, { flag: "wx" });
-        temporary = true;
-      } catch (error63) {
-        if (error63.code !== "EEXIST") throw error63;
-      }
-    }
-    return await run(() => covector({ logger: log2, cwd, command: command2, filterPackages, modifyConfig, createContext: createContext2 }));
-  } finally {
-    await modifyConfig();
-  }
-}
-async function resolvePackages(cwd, config3, names) {
-  if (!names.length) return [];
-  const packages = { ...config3.packages };
-  for (const name of names) {
-    if (!Object.hasOwn(packages, name)) throw new Error(`Unknown package ${name}`);
-    const pkg = packages[name];
-    const manager = config3.pkgManagers?.[pkg.manager ?? ""];
-    packages[name] = {
-      ...pkg,
-      publish: (pkg.publish ?? manager?.publish) || "true",
-      releaseTag: pkg.releaseTag ?? manager?.releaseTag ?? false
-    };
-  }
-  const { commands } = await run(function* () {
-    const assembledPlan = yield* assemble({ logger: log2, cwd, config: config3, files: [] });
-    return yield* mergeIntoConfig({
-      logger: log2,
-      config: { ...config3, packages },
-      cwd,
-      assembledPlan,
-      command: "publish",
-      filterPackages: names
-    });
-  });
-  const tags = /* @__PURE__ */ new Set();
-  return names.map((name) => {
-    const pkg = commands.find((command2) => command2.pkg === name);
-    if (!pkg?.pkgFile?.version || !pkg.releaseTag && pkg.releaseTag !== false) throw new Error(`Missing version or release tag for ${name}`);
-    if (pkg.releaseTag && tags.has(pkg.releaseTag)) throw new Error(`Duplicate release tag ${pkg.releaseTag}`);
-    if (pkg.releaseTag) tags.add(pkg.releaseTag);
-    return { name, path: pkg.path ?? "", version: pkg.pkgFile.version, tag: pkg.releaseTag };
-  });
-}
-async function plan(cwd, changesDir, createContext2) {
-  const config3 = await loadConfig(cwd, changesDir);
-  const { commandsRan } = await execute(cwd, config3, "version", [], createContext2);
-  const names = Object.keys(commandsRan).filter((name) => commandsRan[name].applied);
-  const resolved = await resolvePackages(cwd, config3, names);
-  return resolved.map((pkg) => {
-    const { applied, command: command2 } = commandsRan[pkg.name];
-    if (!applied || applied.version !== pkg.version) throw new Error(`Version mismatch for ${pkg.name}`);
-    return { ...pkg, previousVersion: applied.currentVersion, body: typeof command2 === "string" ? command2.trim() : "" };
-  });
-}
-async function publish2(cwd, changesDir, packages) {
-  if (!packages.length) return [];
-  const config3 = await loadConfig(cwd, changesDir);
-  const names = packages.map((pkg) => pkg.name);
-  if (new Set(names).size !== names.length) throw new Error("Duplicate package selection");
-  const resolved = await resolvePackages(cwd, config3, names);
-  for (const [index, pkg] of resolved.entries()) {
-    const expected = packages[index];
-    if (pkg.path !== expected.path || pkg.version !== expected.version || pkg.tag !== expected.tag) {
-      throw new Error(`Release metadata mismatch for ${pkg.name}`);
-    }
-  }
-  const { commandsRan } = await execute(cwd, config3, "publish", names);
-  return names.filter((name) => commandsRan[name]?.published);
-}
-
-// src/git.ts
-import { execFile } from "node:child_process";
-import { mkdtemp, rm as rm3 } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join as join5 } from "node:path";
-import { promisify } from "node:util";
-var exec4 = promisify(execFile);
-function gitEnv(token) {
-  const env2 = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
-  for (const key of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY"]) {
-    delete env2[key];
-  }
-  if (token) {
-    const auth2 = Buffer.from(`x-access-token:${token}`).toString("base64");
-    setSecret(auth2);
-    env2.GIT_CONFIG_COUNT = "1";
-    env2.GIT_CONFIG_KEY_0 = `http.${context2.serverUrl}/.extraheader`;
-    env2.GIT_CONFIG_VALUE_0 = `AUTHORIZATION: basic ${auth2}`;
-  }
-  return env2;
-}
-async function git(cwd, args, token) {
-  const result = await getExecOutput("git", args, { cwd, env: gitEnv(token), silent: true, ignoreReturnCode: true });
-  if (result.exitCode !== 0) throw new Error(result.stderr.trim() || `git ${args[0]} failed`);
-  return result.stdout.trim();
-}
-var signingLimit = 8 * 1024 * 1024;
-async function fileChanges(cwd, base, tree, envelopeBytes) {
-  const additions = [];
-  const deletions = [];
-  let remaining = signingLimit - envelopeBytes;
-  const tooLarge = (path8) => new Error(
-    `Signed release request exceeds the Action's 8 MiB limit at ${path8}. Reduce the changed files or split the release.`
-  );
-  const diff = await git(cwd, ["diff-tree", "-r", "--raw", "-z", "--no-abbrev", "--no-renames", base, tree]);
-  const fields = diff.split("\0");
-  for (let i2 = 0; i2 < fields.length - 1; i2 += 2) {
-    const [, mode, , oid, status2] = fields[i2].split(" ");
-    const path8 = fields[i2 + 1];
-    if (status2 === "D") {
-      remaining -= Buffer.byteLength(JSON.stringify({ path: path8 })) + (deletions.length ? 1 : 0);
-      if (remaining < 0) throw tooLarge(path8);
-      deletions.push({ path: path8 });
-      continue;
-    }
-    if (mode !== "100644" && mode !== "100755") throw new Error(`Cannot sign changes to ${path8} (${mode})`);
-    remaining -= Buffer.byteLength(JSON.stringify({ path: path8, contents: "" })) + (additions.length ? 1 : 0);
-    if (remaining < 0) throw tooLarge(path8);
-    const { stdout: stdout2 } = await exec4("git", ["cat-file", "blob", oid], {
-      cwd,
-      env: gitEnv(),
-      encoding: "buffer",
-      maxBuffer: Math.max(1, Math.floor(remaining / 4) * 3)
-    }).catch((error63) => {
-      if (error63.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") throw tooLarge(path8);
-      throw error63;
-    });
-    const contents = stdout2.toString("base64");
-    remaining -= contents.length;
-    if (remaining < 0) throw tooLarge(path8);
-    additions.push({ path: path8, contents });
-  }
-  return { additions, deletions };
-}
-async function withCheckout(token, ref, work) {
-  const cwd = await mkdtemp(join5(tmpdir(), "covector-"));
-  try {
-    const { owner, repo } = context2.repo;
-    await git(cwd, ["init", "--quiet"]);
-    await git(cwd, ["remote", "add", "origin", `${context2.serverUrl}/${owner}/${repo}.git`]);
-    const sha = /^[a-f0-9]{40}$/i.test(ref);
-    if (!sha) await git(cwd, ["check-ref-format", `refs/heads/${ref}`]);
-    await git(cwd, ["fetch", "--tags", "origin", "+refs/heads/*:refs/remotes/origin/*", ...sha ? [ref] : []], token);
-    await git(cwd, ["checkout", "--detach", sha ? ref : `refs/remotes/origin/${ref}`, "--"]);
-    return await work(cwd);
-  } finally {
-    await rm3(cwd, { recursive: true, force: true });
-  }
-}
-
-// src/github/client.ts
-import { setTimeout as sleep2 } from "node:timers/promises";
-var maxRetries = 2;
-var maxWaitMs = 5 * 6e4;
-var RateLimitError = class extends Error {
-};
-function rateLimited({ status: status2, headers, data }) {
-  const limitMessage = /\brate limit (?:exceeded|reached)|secondary rate limit|abuse detection mechanism/i;
-  if (status2 === 429) return true;
-  if (status2 === 403) {
-    return headers["retry-after"] != null || headers["x-ratelimit-remaining"] === "0" || limitMessage.test(data?.message ?? "");
-  }
-  if (data?.data && Object.values(data.data).some((value) => value != null)) return false;
-  return status2 === 200 && Array.isArray(data?.errors) && data.errors.some((error63) => error63.type === "RATE_LIMITED" || limitMessage.test(error63.message ?? ""));
-}
-function delayMs(headers, attempt) {
-  const retry = headers["retry-after"];
-  const after = typeof retry === "string" && !/^\d+$/.test(retry) ? Date.parse(retry) - Date.now() : Number(retry) * 1e3;
-  const reset = headers["x-ratelimit-remaining"] === "0" ? Number(headers["x-ratelimit-reset"]) * 1e3 - Date.now() + 1e3 : 0;
-  const wait = Math.max(after || 0, reset || 0);
-  return wait > 0 ? wait : 6e4 * 2 ** attempt;
-}
-function githubClient(token, wait = sleep2) {
-  const client = getOctokit(token);
-  client.hook.wrap("request", async (request2, options) => {
-    let waited = 0;
-    for (let attempt = 0; ; attempt++) {
-      let limited;
-      try {
-        const result = await request2(options);
-        if (!options.query || !rateLimited(result)) return result;
-        limited = result;
-      } catch (error63) {
-        const response = error63 instanceof Error && "response" in error63 ? error63.response : void 0;
-        if (!response || !rateLimited(response)) throw error63;
-        limited = response;
-      }
-      const delay = delayMs(limited.headers, attempt);
-      if (attempt >= maxRetries || waited + delay > maxWaitMs) {
-        throw new RateLimitError(`GitHub API rate limit reached. Retry in ${Math.ceil(delay / 1e3)} seconds.`);
-      }
-      warning(`GitHub API rate limit reached. Retrying in ${Math.ceil(delay / 1e3)} seconds (${attempt + 1}/${maxRetries}).`);
-      await wait(delay);
-      waited += delay;
-    }
-  });
-  return client;
-}
-async function lookup(request2) {
-  try {
-    return (await request2).data;
-  } catch (error63) {
-    if (error63 instanceof Error && "status" in error63 && error63.status === 404) return void 0;
-    throw error63;
-  }
-}
-
-// src/github/contributor.ts
+// src/contributor.ts
 var contributorBatchSize = 50;
 function contributorLogin(commit) {
   let earliest;
@@ -70231,7 +70003,7 @@ async function contributorBatch(client, refs) {
     return partial2?.repository;
   }
 }
-function contributorContext(client) {
+function createContributorContext(client) {
   return function* ({ commits }) {
     const authors = {};
     const refs = [...new Set(commits)];
@@ -70256,7 +70028,221 @@ function contributorContext(client) {
   };
 }
 
-// src/github/commit.ts
+// src/covector.ts
+var log2 = logger.operations;
+async function folder(cwd, path8) {
+  const dir = relative4(cwd, resolve8(cwd, path8));
+  const outside = dir === ".." || dir.startsWith(`..${sep4}`);
+  if (isAbsolute2(path8) || outside || [...dir].some((char) => "*?{}[](!".includes(char))) {
+    throw new Error(`Invalid changes directory ${path8}`);
+  }
+  let current = cwd;
+  for (const part of dir.split(sep4)) {
+    current = join4(current, part);
+    const stat4 = await lstat2(current).catch((error63) => {
+      if (error63.code !== "ENOENT") throw error63;
+    });
+    if (stat4?.isSymbolicLink()) throw new Error(`Invalid changes directory ${path8}`);
+  }
+  return dir || ".";
+}
+async function resolvePackages(cwd, config3, names) {
+  if (!names.length) return [];
+  const packages = { ...config3.packages };
+  for (const name of names) {
+    if (!Object.hasOwn(packages, name)) throw new Error(`Unknown package ${name}`);
+    const pkg = packages[name];
+    const manager = config3.pkgManagers?.[pkg.manager ?? ""];
+    packages[name] = {
+      ...pkg,
+      publish: (pkg.publish ?? manager?.publish) || "true",
+      releaseTag: pkg.releaseTag ?? manager?.releaseTag ?? false
+    };
+  }
+  const { commands } = await run(function* () {
+    const assembledPlan = yield* assemble({ logger: log2, cwd, config: config3, files: [] });
+    return yield* mergeIntoConfig({
+      logger: log2,
+      config: { ...config3, packages },
+      cwd,
+      assembledPlan,
+      command: "publish",
+      filterPackages: names
+    });
+  });
+  const tags = /* @__PURE__ */ new Set();
+  return names.map((name) => {
+    const pkg = commands.find((command2) => command2.pkg === name);
+    if (!pkg?.pkgFile?.version || !pkg.releaseTag && pkg.releaseTag !== false) throw new Error(`Missing version or release tag for ${name}`);
+    if (pkg.releaseTag && tags.has(pkg.releaseTag)) throw new Error(`Duplicate release tag ${pkg.releaseTag}`);
+    if (pkg.releaseTag) tags.add(pkg.releaseTag);
+    return { name, path: pkg.path ?? "", version: pkg.pkgFile.version, tag: pkg.releaseTag };
+  });
+}
+function createCovector({ changesDir }, client) {
+  const createContext2 = createContributorContext(client);
+  async function loadConfig(cwd) {
+    const changeFolder = await folder(cwd, changesDir || ".changes");
+    const config3 = await run(() => configFile({ cwd, changeFolder }));
+    config3.changeFolder = await folder(cwd, config3.changeFolder ?? changeFolder);
+    return config3;
+  }
+  async function execute(cwd, config3, command2, filterPackages) {
+    const dir = join4(cwd, ".changes");
+    const file2 = join4(dir, "config.json");
+    let created = false;
+    let temporary = false;
+    async function modifyConfig() {
+      if (temporary) await rm2(file2);
+      if (created) await rmdir2(dir);
+      temporary = created = false;
+      return config3;
+    }
+    try {
+      if (config3.file.path !== ".changes/config.json") {
+        await folder(cwd, ".changes");
+        created = !!await mkdir3(dir, { recursive: true });
+        try {
+          await writeFile6(file2, config3.file.content, { flag: "wx" });
+          temporary = true;
+        } catch (error63) {
+          if (error63.code !== "EEXIST") throw error63;
+        }
+      }
+      return await run(() => covector({
+        logger: log2,
+        cwd,
+        command: command2,
+        filterPackages,
+        modifyConfig,
+        createContext: command2 === "version" ? createContext2 : void 0
+      }));
+    } finally {
+      await modifyConfig();
+    }
+  }
+  async function plan(cwd) {
+    const config3 = await loadConfig(cwd);
+    const { commandsRan } = await execute(cwd, config3, "version", []);
+    const names = Object.keys(commandsRan).filter((name) => commandsRan[name].applied);
+    const resolved = await resolvePackages(cwd, config3, names);
+    return resolved.map((pkg) => {
+      const { applied, command: command2 } = commandsRan[pkg.name];
+      if (!applied || applied.version !== pkg.version) throw new Error(`Version mismatch for ${pkg.name}`);
+      return { ...pkg, previousVersion: applied.currentVersion, body: typeof command2 === "string" ? command2.trim() : "" };
+    });
+  }
+  async function publish2(cwd, packages) {
+    if (!packages.length) return [];
+    const config3 = await loadConfig(cwd);
+    const names = packages.map((pkg) => pkg.name);
+    if (new Set(names).size !== names.length) throw new Error("Duplicate package selection");
+    const resolved = await resolvePackages(cwd, config3, names);
+    for (const [index, pkg] of resolved.entries()) {
+      const expected = packages[index];
+      if (pkg.path !== expected.path || pkg.version !== expected.version || pkg.tag !== expected.tag) {
+        throw new Error(`Release metadata mismatch for ${pkg.name}`);
+      }
+    }
+    const { commandsRan } = await execute(cwd, config3, "publish", names);
+    return names.filter((name) => commandsRan[name]?.published);
+  }
+  return { plan, publish: publish2 };
+}
+
+// src/git.ts
+import { execFile } from "node:child_process";
+import { mkdtemp, rm as rm3 } from "node:fs/promises";
+import { devNull, tmpdir } from "node:os";
+import { join as join5 } from "node:path";
+import { promisify } from "node:util";
+var execFileAsync = promisify(execFile);
+function gitEnv(token) {
+  const env2 = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
+  for (const key of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY"]) {
+    delete env2[key];
+  }
+  if (token) {
+    const auth2 = Buffer.from(`x-access-token:${token}`).toString("base64");
+    setSecret(auth2);
+    env2.GIT_CONFIG_COUNT = "2";
+    env2.GIT_CONFIG_KEY_1 = "core.hooksPath";
+    env2.GIT_CONFIG_VALUE_1 = devNull;
+    env2.GIT_CONFIG_KEY_0 = `http.${context2.serverUrl}/.extraheader`;
+    env2.GIT_CONFIG_VALUE_0 = `AUTHORIZATION: basic ${auth2}`;
+  }
+  return env2;
+}
+async function exec4(cwd, args, env2 = gitEnv()) {
+  const result = await getExecOutput("git", args, { cwd, env: env2, silent: true, ignoreReturnCode: true });
+  if (result.exitCode !== 0) throw new Error(result.stderr.trim() || `git ${args[0]} failed`);
+  return result.stdout.trim();
+}
+var signingLimit = 8 * 1024 * 1024;
+async function fileChanges(cwd, base, tree, envelopeBytes) {
+  const additions = [];
+  const deletions = [];
+  let remaining = signingLimit - envelopeBytes;
+  const tooLarge = (path8) => new Error(
+    `Signed release request exceeds the Action's 8 MiB limit at ${path8}. Reduce the changed files or split the release.`
+  );
+  const diff = await exec4(cwd, ["diff-tree", "-r", "--raw", "-z", "--no-abbrev", "--no-renames", base, tree]);
+  const fields = diff.split("\0");
+  for (let i2 = 0; i2 < fields.length - 1; i2 += 2) {
+    const [, mode, , oid, status2] = fields[i2].split(" ");
+    const path8 = fields[i2 + 1];
+    if (status2 === "D") {
+      remaining -= Buffer.byteLength(JSON.stringify({ path: path8 })) + (deletions.length ? 1 : 0);
+      if (remaining < 0) throw tooLarge(path8);
+      deletions.push({ path: path8 });
+      continue;
+    }
+    if (mode !== "100644" && mode !== "100755") throw new Error(`Cannot sign changes to ${path8} (${mode})`);
+    remaining -= Buffer.byteLength(JSON.stringify({ path: path8, contents: "" })) + (additions.length ? 1 : 0);
+    if (remaining < 0) throw tooLarge(path8);
+    const { stdout: stdout2 } = await execFileAsync("git", ["cat-file", "blob", oid], {
+      cwd,
+      env: gitEnv(),
+      encoding: "buffer",
+      maxBuffer: Math.max(1, Math.floor(remaining / 4) * 3)
+    }).catch((error63) => {
+      if (error63.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") throw tooLarge(path8);
+      throw error63;
+    });
+    const contents = stdout2.toString("base64");
+    remaining -= contents.length;
+    if (remaining < 0) throw tooLarge(path8);
+    additions.push({ path: path8, contents });
+  }
+  return { additions, deletions };
+}
+function createGit({ token }) {
+  function remote(cwd, args) {
+    return exec4(cwd, args, gitEnv(token));
+  }
+  async function checkout(ref, work) {
+    const cwd = await mkdtemp(join5(tmpdir(), "covector-"));
+    try {
+      const { owner, repo } = context2.repo;
+      await exec4(cwd, ["init", "--quiet"]);
+      await exec4(cwd, ["remote", "add", "origin", `${context2.serverUrl}/${owner}/${repo}.git`]);
+      const sha = /^[a-f0-9]{40}$/i.test(ref);
+      if (!sha) await exec4(cwd, ["check-ref-format", `refs/heads/${ref}`]);
+      await remote(cwd, ["fetch", "--tags", "origin", "+refs/heads/*:refs/remotes/origin/*", ...sha ? [ref] : []]);
+      await exec4(cwd, ["checkout", "--detach", sha ? ref : `refs/remotes/origin/${ref}`, "--"]);
+      return await work(cwd);
+    } finally {
+      await rm3(cwd, { recursive: true, force: true });
+    }
+  }
+  return { checkout, exec: exec4, remote, fileChanges };
+}
+
+// src/pull-request.ts
+import { createHash } from "node:crypto";
+import { posix as posix2 } from "node:path";
+
+// src/commit.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
 var signRelease = `
   mutation SignRelease($input: CreateCommitOnBranchInput!) {
@@ -70264,8 +70250,8 @@ var signRelease = `
       commit { oid tree { oid } signature { isValid wasSignedByGitHub state } }
     }
   }`;
-async function signedCommit(client, token, cwd, plan2) {
-  const { base, tree, headline, trailer } = plan2;
+async function createSignedCommit(client, git, cwd, plan) {
+  const { base, tree, headline, trailer } = plan;
   const { owner, repo } = context2.repo;
   const branchName = `covector-sign-${randomUUID2()}`;
   const ref = `refs/heads/${branchName}`;
@@ -70276,8 +70262,8 @@ async function signedCommit(client, token, cwd, plan2) {
   };
   const empty2 = { ...input3, fileChanges: { additions: [], deletions: [] } };
   const envelopeBytes = Buffer.byteLength(JSON.stringify({ query: signRelease, variables: { input: empty2 } }));
-  const changes = await fileChanges(cwd, base, tree, envelopeBytes);
-  await git(cwd, ["push", `--force-with-lease=${ref}:`, "origin", `${base}:${ref}`], token);
+  const changes = await git.fileChanges(cwd, base, tree, envelopeBytes);
+  await git.remote(cwd, ["push", `--force-with-lease=${ref}:`, "origin", `${base}:${ref}`]);
   let head = base;
   try {
     const result = await client.graphql(signRelease, {
@@ -70291,17 +70277,18 @@ async function signedCommit(client, token, cwd, plan2) {
       throw new Error(`GitHub could not verify the release commit signature (${signature.state})`);
     }
     if (commit.tree.oid !== tree) throw new Error("Signed commit does not match the planned release files");
-    await git(cwd, ["fetch", "--no-tags", "origin", ref], token);
-    if (await git(cwd, ["rev-parse", "FETCH_HEAD"]) !== head) throw new Error("Signing branch changed");
+    await git.remote(cwd, ["fetch", "--no-tags", "origin", ref]);
+    if (await git.exec(cwd, ["rev-parse", "FETCH_HEAD"]) !== head) throw new Error("Signing branch changed");
     return head;
   } finally {
-    await git(cwd, ["push", `--force-with-lease=${ref}:${head}`, "origin", `:${ref}`], token).catch(() => warning(`Could not remove temporary signing branch ${branchName}. Check its head before deleting it.`));
+    await git.remote(cwd, ["push", `--force-with-lease=${ref}:${head}`, "origin", `:${ref}`]).catch(() => warning(`Could not remove temporary signing branch ${branchName}. Check its head before deleting it.`));
   }
 }
 
-// src/github/template.ts
-import { createHash } from "node:crypto";
-import { posix as posix2 } from "node:path";
+// src/pull-request.ts
+var pending = "release: pending";
+var failed = "release: failed";
+var published = "release: published";
 function hash2(value) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -70354,68 +70341,54 @@ function parseManifest(text2, sha) {
   )) throw new Error("Invalid Covector release packages");
   return packages;
 }
-
-// src/github/pull-request.ts
-var pending = "release: pending";
-var failed = "release: failed";
-var published = "release: published";
-var PullRequest = class {
-  constructor(client, input3) {
-    this.client = client;
-    this.target = input3.target;
-    this.token = input3.token;
-    this.head = releaseBranch(input3.target, input3.changesDir);
-  }
-  client;
-  repo = context2.repo;
-  head;
-  target;
-  token;
-  async pulls() {
-    const pulls = await this.client.paginate(this.client.rest.pulls.list, {
-      ...this.repo,
+function createPullRequest(client, { target, changesDir }, git) {
+  const repo = context2.repo;
+  const head = releaseBranch(target, changesDir);
+  async function listPulls() {
+    const pulls = await client.paginate(client.rest.pulls.list, {
+      ...repo,
       state: "all",
-      base: this.target,
-      head: `${this.repo.owner}:${this.head}`,
+      base: target,
+      head: `${repo.owner}:${head}`,
       sort: "created",
       direction: "desc",
       per_page: 100
     });
-    return pulls.filter((pr) => pr.base.ref === this.target && pr.head.ref === this.head && pr.head.repo?.id === pr.base.repo.id);
+    return pulls.filter((pr) => pr.base.ref === target && pr.head.ref === head && pr.head.repo?.id === pr.base.repo.id);
   }
-  async owned(pr, sha = pr.head.sha, message) {
+  async function owned(pr, sha = pr.head.sha, message) {
     const packages = parseManifest(pr.body ?? "", sha);
-    message ??= (await this.client.rest.git.getCommit({ ...this.repo, commit_sha: sha })).data.message;
+    message ??= (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message;
     if (!message.trimEnd().endsWith(`
 
-${releaseTrailer(this.head, packages)}`)) {
+${releaseTrailer(head, packages)}`)) {
       throw new Error(`Unrecognized release commit for PR #${pr.number}`);
     }
     return {
       number: pr.number,
       html_url: pr.html_url,
       title: pr.title,
-      head: this.head,
+      head,
       sha: pr.merged_at ? pr.merge_commit_sha : sha,
       packages
     };
   }
-  async pending() {
-    const merged = (await this.pulls()).filter((pr) => pr.merged_at && !pr.labels.some((label) => label.name === published) && (pr.body?.startsWith("<!-- covector-release ") || pr.labels.some((label) => [pending, failed].includes(label.name))));
+  async function listPending() {
+    const merged = (await listPulls()).filter((pr) => pr.merged_at && !pr.labels.some((label) => label.name === published) && (pr.body?.startsWith("<!-- covector-release ") || pr.labels.some((label) => [pending, failed].includes(label.name))));
     merged.sort((a2, b) => a2.merged_at.localeCompare(b.merged_at) || a2.number - b.number);
     const result = [];
     for (const pr of merged) {
-      const pull = await this.owned(pr);
+      const pull = await owned(pr);
       if (!pull.sha) throw new Error(`Missing merge commit for PR #${pr.number}`);
-      const { data } = await this.client.rest.repos.compareCommits({ ...this.repo, base: pull.sha, head: this.target });
-      if (data.merge_base_commit.sha !== pull.sha) throw new Error(`PR #${pr.number} is outside ${this.target}`);
+      const { data } = await client.rest.repos.compareCommits({ ...repo, base: pull.sha, head: target });
+      if (data.merge_base_commit.sha !== pull.sha) throw new Error(`PR #${pr.number} is outside ${target}`);
       result.push(pull);
     }
     return result;
   }
-  async addLabel(issue_number, name) {
-    const issues = this.client.rest.issues;
-    const request2 = { ...this.repo, issue_number, labels: [name] };
+  async function addLabel(issue_number, name) {
+    const issues = client.rest.issues;
+    const request2 = { ...repo, issue_number, labels: [name] };
     try {
       const { data: data2 } = await issues.addLabels(request2);
       if (data2.some((label) => label.name === name)) return;
@@ -70423,181 +70396,133 @@ ${releaseTrailer(this.head, packages)}`)) {
       if (!(error63 instanceof Error && "status" in error63 && (error63.status === 404 || error63.status === 422))) throw error63;
     }
     try {
-      await issues.createLabel({ ...this.repo, name });
+      await issues.createLabel({ ...repo, name });
     } catch (error63) {
       if (!(error63 instanceof Error && "status" in error63 && error63.status === 422)) throw error63;
     }
     const { data } = await issues.addLabels(request2);
     if (!data.some((label) => label.name === name)) throw new Error(`Could not attach label ${name}`);
   }
-  async mark(pr, state) {
-    const issue3 = { ...this.repo, issue_number: pr.number };
+  async function mark(pr, state) {
+    const issue3 = { ...repo, issue_number: pr.number };
     const name = state === "published" ? published : failed;
-    await this.addLabel(pr.number, name);
+    await addLabel(pr.number, name);
     for (const stale of state === "published" ? [pending, failed] : [pending]) {
-      await lookup(this.client.rest.issues.removeLabel({ ...issue3, name: stale }));
+      await lookup(client.rest.issues.removeLabel({ ...issue3, name: stale }));
     }
   }
-  async reusableCommit(pulls, open4, expected, base, tree, message) {
+  async function reusableCommit(pulls, open4, expected, base, tree, message) {
     if (!expected) return false;
-    const { data } = await this.client.rest.git.getCommit({ ...this.repo, commit_sha: expected });
+    const { data } = await client.rest.git.getCommit({ ...repo, commit_sha: expected });
     const matches = data.tree.sha === tree && data.parents.length === 1 && data.parents[0]?.sha === base && data.message.replace(/\n$/, "") === message;
     if (!matches) {
       const previous = open4 ?? pulls[0];
-      if (!previous || previous.head.sha !== expected) throw new Error(`Unowned branch ${this.head}`);
-      await this.owned(previous, expected, data.message);
+      if (!previous || previous.head.sha !== expected) throw new Error(`Unowned branch ${head}`);
+      await owned(previous, expected, data.message);
       return false;
     }
     if (open4) {
       const marker2 = markerSha(open4.body ?? "");
-      await this.owned(open4, marker2, marker2 === expected ? data.message : void 0);
+      await owned(open4, marker2, marker2 === expected ? data.message : void 0);
     }
     return Boolean(data.verification?.verified);
   }
-  async upsert(cwd, packages) {
-    const pulls = await this.pulls();
+  async function upsert(cwd, packages) {
+    const pulls = await listPulls();
     const open4 = pulls.find((pr2) => pr2.state === "open");
-    const api3 = this.client.rest;
+    const api3 = client.rest;
     if (!packages.length && !open4) return { action: "none" };
-    if (!packages.length && open4) await this.owned(open4);
-    const base = await git(cwd, ["rev-parse", "HEAD"]);
-    const ref = `refs/heads/${this.head}`;
-    const targetRef = `refs/heads/${this.target}`;
-    const remote = await git(cwd, ["ls-remote", "--refs", "origin", targetRef, ref], this.token);
+    if (!packages.length && open4) await owned(open4);
+    const base = await git.exec(cwd, ["rev-parse", "HEAD"]);
+    const ref = `refs/heads/${head}`;
+    const targetRef = `refs/heads/${target}`;
+    const remote = await git.remote(cwd, ["ls-remote", "--refs", "origin", targetRef, ref]);
     const refs = new Map(remote.split("\n").map((line) => {
       const [sha2, name] = line.split("	");
       return [name, sha2];
     }));
-    if (refs.get(targetRef) !== base) throw new Error(`Target branch ${this.target} changed`);
+    if (refs.get(targetRef) !== base) throw new Error(`Target branch ${target} changed`);
     const expected = refs.get(ref) ?? "";
-    if (open4 && expected !== open4.head.sha) throw new Error(`Release branch ${this.head} changed`);
+    if (open4 && expected !== open4.head.sha) throw new Error(`Release branch ${head} changed`);
     if (!packages.length) {
-      if (open4) await api3.pulls.update({ ...this.repo, pull_number: open4.number, state: "closed" });
+      if (open4) await api3.pulls.update({ ...repo, pull_number: open4.number, state: "closed" });
       return { action: "none" };
     }
-    await git(cwd, ["add", "-A"]);
-    const tree = await git(cwd, ["write-tree"]);
-    if (tree === await git(cwd, ["rev-parse", "HEAD^{tree}"])) return { action: "none" };
-    const subject = pullTitle(this.target, packages);
-    const trailer = releaseTrailer(this.head, packages);
+    await git.exec(cwd, ["add", "-A"]);
+    const tree = await git.exec(cwd, ["write-tree"]);
+    if (tree === await git.exec(cwd, ["rev-parse", "HEAD^{tree}"])) return { action: "none" };
+    const subject = pullTitle(target, packages);
+    const trailer = releaseTrailer(head, packages);
     const message = `${subject}
 
 ${trailer}`;
-    const reuse = await this.reusableCommit(pulls, open4, expected, base, tree, message);
+    const reuse = await reusableCommit(pulls, open4, expected, base, tree, message);
     let sha = expected;
     if (pullBody(packages, base).length > 65536) throw new Error("Release PR body exceeds GitHub\u2019s length limit");
     if (!reuse) {
-      sha = await signedCommit(this.client, this.token, cwd, { base, tree, headline: subject, trailer });
-      const latest = await git(cwd, ["ls-remote", "--refs", "origin", targetRef], this.token);
-      if (latest.split("	")[0] !== base) throw new Error(`Target branch ${this.target} changed during signing`);
+      sha = await createSignedCommit(client, git, cwd, { base, tree, headline: subject, trailer });
+      const latest = await git.remote(cwd, ["ls-remote", "--refs", "origin", targetRef]);
+      if (latest.split("	")[0] !== base) throw new Error(`Target branch ${target} changed during signing`);
     }
     if (sha !== expected) {
-      await git(cwd, ["push", `--force-with-lease=${ref}:${expected}`, "origin", `${sha}:${ref}`], this.token);
+      await git.remote(cwd, ["push", `--force-with-lease=${ref}:${expected}`, "origin", `${sha}:${ref}`]);
     }
-    const fields = { ...this.repo, title: subject, body: pullBody(packages, sha) };
+    const fields = { ...repo, title: subject, body: pullBody(packages, sha) };
     const changed = open4 && (open4.title !== subject || open4.body !== fields.body);
-    const pr = !open4 ? (await api3.pulls.create({ ...fields, head: this.head, base: this.target })).data : changed ? (await api3.pulls.update({ ...fields, pull_number: open4.number })).data : open4;
+    const pr = !open4 ? (await api3.pulls.create({ ...fields, head, base: target })).data : changed ? (await api3.pulls.update({ ...fields, pull_number: open4.number })).data : open4;
     if (!pr.labels.some((label) => label.name === pending)) {
-      await this.addLabel(pr.number, pending);
+      await addLabel(pr.number, pending);
     }
     return {
       action: !open4 ? "created" : changed || sha !== expected ? "updated" : "none",
-      pr: { number: pr.number, html_url: pr.html_url, title: subject, head: this.head, sha, packages }
+      pr: { number: pr.number, html_url: pr.html_url, title: subject, head, sha, packages }
     };
   }
-};
+  return { pending: listPending, mark, upsert };
+}
 
-// src/github/release.ts
-var GitHubRelease = class {
-  constructor(client) {
-    this.client = client;
-  }
-  client;
-  repo = context2.repo;
-  async exists(sha, tag) {
-    const api3 = this.client.rest;
-    const ref = await lookup(api3.git.getRef({ ...this.repo, ref: `tags/${tag}` }));
+// src/release.ts
+function createRelease(client) {
+  const repo = context2.repo;
+  async function exists2(sha, tag) {
+    const api3 = client.rest;
+    const ref = await lookup(api3.git.getRef({ ...repo, ref: `tags/${tag}` }));
     if (ref) {
       let object2 = ref.object;
       while (object2.type === "tag") {
-        object2 = (await api3.git.getTag({ ...this.repo, tag_sha: object2.sha })).data.object;
+        object2 = (await api3.git.getTag({ ...repo, tag_sha: object2.sha })).data.object;
       }
       if (object2.type !== "commit" || object2.sha !== sha) throw new Error(`Tag ${tag} does not point to ${sha}`);
     }
-    const release2 = await lookup(api3.repos.getReleaseByTag({ ...this.repo, tag }));
+    const release2 = await lookup(api3.repos.getReleaseByTag({ ...repo, tag }));
     if (release2 && !ref) throw new Error(`Release ${tag} has no matching tag`);
     return !!release2;
   }
-  async missing(sha, packages) {
+  async function missing({ sha, packages }) {
     const result = [];
-    for (const pkg of packages) if (!pkg.tag || !await this.exists(sha, pkg.tag)) result.push(pkg);
+    for (const pkg of packages) if (!pkg.tag || !await exists2(sha, pkg.tag)) result.push(pkg);
     return result;
   }
-  async create(sha, pkg) {
-    if (!pkg.tag || await this.exists(sha, pkg.tag)) return void 0;
-    try {
-      const { data } = await this.client.rest.repos.createRelease({
-        ...this.repo,
-        tag_name: pkg.tag,
-        target_commitish: sha,
-        name: pkg.tag,
-        body: pkg.body
-      });
-      const { id, html_url, upload_url, tag_name } = data;
-      return { ...pkg, id, sha, html_url, upload_url, tag_name };
-    } catch (error63) {
-      if (error63 instanceof Error && "status" in error63 && error63.status === 422 && await this.exists(sha, pkg.tag)) return void 0;
-      throw error63;
+  async function* create({ sha }, packages) {
+    for (const pkg of packages) {
+      if (!pkg.tag || await exists2(sha, pkg.tag)) continue;
+      try {
+        const { data } = await client.rest.repos.createRelease({
+          ...repo,
+          tag_name: pkg.tag,
+          target_commitish: sha,
+          name: pkg.tag,
+          body: pkg.body
+        });
+        const { id, html_url, upload_url, tag_name } = data;
+        yield { ...pkg, id, sha, html_url, upload_url, tag_name };
+      } catch (error63) {
+        if (error63 instanceof Error && "status" in error63 && error63.status === 422 && await exists2(sha, pkg.tag)) continue;
+        throw error63;
+      }
     }
   }
-};
-
-// src/release.ts
-function recordPaths(paths, packages) {
-  for (const { path: path8 } of packages) {
-    if (/[\r\n=]|<</.test(path8)) throw new Error("Invalid package path for GitHub output");
-    paths.add(path8);
-  }
-}
-async function publishMerged(cwd, changesDir, pull, releases, result) {
-  const { summary: summary2 } = result;
-  const missing = await releases.missing(pull.sha, pull.packages);
-  const published2 = await publish2(cwd, changesDir, missing);
-  summary2.push(`#${pull.number} published ${published2.join(", ") || "no new packages"}.`);
-  const before = result.releases.length;
-  for (const pkg of missing) {
-    const created = await releases.create(pull.sha, pkg);
-    if (!created) continue;
-    result.releases.push(created);
-    summary2.push(`Created ${created.tag_name} at ${created.html_url}`);
-  }
-  if (before === result.releases.length) summary2.push(`#${pull.number} needed no new GitHub releases.`);
-}
-async function release(input3, result) {
-  const { token, changesDir, target } = input3;
-  const client = githubClient(token);
-  const pulls = new PullRequest(client, input3);
-  const releases = new GitHubRelease(client);
-  const { summary: summary2 } = result;
-  const pending2 = await pulls.pending();
-  for (const pull of pending2) recordPaths(result.mergedPaths, pull.packages);
-  for (const pull of pending2) {
-    try {
-      await withCheckout(token, pull.sha, (cwd) => publishMerged(cwd, changesDir, pull, releases, result));
-      await pulls.mark(pull, "published");
-    } catch (error63) {
-      summary2.push(`Publishing or releasing #${pull.number} failed.`);
-      await pulls.mark(pull, "failed").catch(() => warning(`Could not mark #${pull.number} as failed.`));
-      throw error63;
-    }
-  }
-  result.pull = await withCheckout(token, target, async (cwd) => {
-    const next2 = await plan(cwd, changesDir, contributorContext(client));
-    recordPaths(result.plannedPaths, next2);
-    return pulls.upsert(cwd, next2);
-  });
-  const { action: action2, pr } = result.pull;
-  summary2.push(action2 === "none" ? "No release pull request changes needed." : `Release pull request ${action2} ${pr?.html_url ?? ""}`);
+  return { missing, create };
 }
 
 // src/index.ts
@@ -70614,6 +70539,84 @@ function input2() {
   delete process.env.INPUT_TOKEN;
   const target = getInput("target-branch", { required: true });
   return { token, target, changesDir: changesDirectory() };
+}
+function recordPaths(paths, packages) {
+  for (const { path: path8 } of packages) {
+    if (/[\r\n=]|<</.test(path8)) throw new Error("Invalid package path for GitHub output");
+    paths.add(path8);
+  }
+}
+async function release(input3, result) {
+  const client = createClient(input3);
+  const git = createGit(input3);
+  const covector2 = createCovector(input3, client);
+  const pulls = createPullRequest(client, input3, git);
+  const releases = createRelease(client);
+  const { summary: summary2 } = result;
+  const pending2 = await pulls.pending();
+  for (const pull of pending2) recordPaths(result.mergedPaths, pull.packages);
+  for (const pull of pending2) {
+    try {
+      await git.checkout(pull.sha, async (cwd) => {
+        const missing = await releases.missing(pull);
+        const published2 = await covector2.publish(cwd, missing);
+        summary2.push(`#${pull.number} published ${published2.join(", ") || "no new packages"}.`);
+        const before = result.releases.length;
+        for await (const created of releases.create(pull, missing)) {
+          result.releases.push(created);
+          summary2.push(`Created ${created.tag_name} at ${created.html_url}`);
+        }
+        if (before === result.releases.length) summary2.push(`#${pull.number} needed no new GitHub releases.`);
+      });
+      await pulls.mark(pull, "published");
+    } catch (error63) {
+      summary2.push(`Publishing or releasing #${pull.number} failed.`);
+      await pulls.mark(pull, "failed").catch(() => warning(`Could not mark #${pull.number} as failed.`));
+      throw error63;
+    }
+  }
+  result.pull = await git.checkout(input3.target, async (cwd) => {
+    const next2 = await covector2.plan(cwd);
+    recordPaths(result.plannedPaths, next2);
+    return pulls.upsert(cwd, next2);
+  });
+  const { action: action2, pr } = result.pull;
+  summary2.push(action2 === "none" ? "No release pull request changes needed." : `Release pull request ${action2} ${pr?.html_url ?? ""}`);
+}
+async function report2(result) {
+  const { pull: { action: action2, pr }, mergedPaths, plannedPaths, releases: created, summary: summary2 } = result;
+  const releases = created.map(({ name, path: path8, version: version3, tag_name, sha, html_url, upload_url, id, body }) => ({ name, path: path8, version: version3, tag_name, sha, html_url, upload_url, id, body }));
+  if (JSON.stringify(releases).length > 14e4) {
+    warning("Release notes were shortened to fit GitHub Actions output limits.");
+    const limit = Math.floor(1e5 / releases.length);
+    for (const release2 of releases) release2.body = release2.body.slice(0, limit);
+  }
+  setOutput("pr_created", action2 === "created");
+  setOutput("pr_updated", action2 === "updated");
+  setOutput("pr", pr ? {
+    number: pr.number,
+    html_url: pr.html_url,
+    title: pr.title,
+    head: pr.head,
+    sha: pr.sha
+  } : "null");
+  setOutput("releases_created", releases.length > 0);
+  setOutput("releases", releases);
+  setOutput("paths_released", [...new Set(releases.map((release2) => release2.path))]);
+  function details(prefix, release2) {
+    setOutput(`${prefix}release_created`, Boolean(release2));
+    for (const key of ["version", "tag_name", "sha", "body", "html_url", "upload_url", "id"]) {
+      setOutput(`${prefix}${key}`, release2?.[key] ?? "");
+    }
+  }
+  details("", mergedPaths.size === 1 && releases.length === 1 ? releases[0] : void 0);
+  for (const path8 of /* @__PURE__ */ new Set([...mergedPaths, ...plannedPaths])) {
+    details(`${path8}--`, releases.findLast((release2) => release2.path === path8));
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const text2 = summary2.join("\n").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    await summary.addHeading("Covector Action").addCodeBlock(text2).write().catch(() => warning("Could not write the job summary."));
+  }
 }
 async function run2() {
   const result = {
@@ -70637,7 +70640,7 @@ async function run2() {
     result.summary.push("Covector Action failed. See the job log for details.");
     throw error63;
   } finally {
-    await report(result);
+    await report2(result);
   }
 }
 run2().catch((error63) => setFailed(error63 instanceof Error ? error63.message : String(error63)));

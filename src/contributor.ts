@@ -56,7 +56,7 @@ async function contributorBatch(client: GitHubClient, refs: string[]) {
   }
 }
 
-export function contributorContext(client: GitHubClient) {
+export function createContributorContext(client: GitHubClient) {
   return function* ({ commits }: { commits: string[] }) {
     const authors: Record<string, { author: string }> = {}
     const refs = [...new Set(commits)]

@@ -1,66 +1,46 @@
-import { warning } from '@actions/core'
-import { plan, publish } from './covector'
-import { withCheckout } from './git'
-import { githubClient } from './github/client'
-import { contributorContext } from './github/contributor'
-import { PullRequest } from './github/pull-request'
-import { GitHubRelease } from './github/release'
-import type { ActionInput, ReleasePackage, ReleasePullRequest, RunResult } from './type'
+import { context } from '@actions/github'
+import type { ReleasePackage, ReleasePullRequest, ReleaseResult } from './type'
+import { lookup, type GitHubClient } from './client'
 
-function recordPaths(paths: Set<string>, packages: ReleasePackage[]) {
-  for (const { path } of packages) {
-    if (/[\r\n=]|<</.test(path)) throw new Error('Invalid package path for GitHub output')
-    paths.add(path)
+export function createRelease(client: GitHubClient) {
+  const repo = context.repo
+
+  async function exists(sha: string, tag: string): Promise<boolean> {
+    const api = client.rest
+    const ref = await lookup(api.git.getRef({ ...repo, ref: `tags/${tag}` }))
+    if (ref) {
+      let object = ref.object
+      while (object.type === 'tag') {
+        object = (await api.git.getTag({ ...repo, tag_sha: object.sha })).data.object
+      }
+      if (object.type !== 'commit' || object.sha !== sha) throw new Error(`Tag ${tag} does not point to ${sha}`)
+    }
+    const release = await lookup(api.repos.getReleaseByTag({ ...repo, tag }))
+    if (release && !ref) throw new Error(`Release ${tag} has no matching tag`)
+    return !!release
   }
-}
 
-async function publishMerged(
-  cwd: string,
-  changesDir: string,
-  pull: ReleasePullRequest,
-  releases: GitHubRelease,
-  result: RunResult,
-) {
-  const { summary } = result
-  const missing = await releases.missing(pull.sha, pull.packages)
-  const published = await publish(cwd, changesDir, missing)
-  summary.push(`#${pull.number} published ${published.join(', ') || 'no new packages'}.`)
-  const before = result.releases.length
-  for (const pkg of missing) {
-    const created = await releases.create(pull.sha, pkg)
-    if (!created) continue
-    result.releases.push(created)
-    summary.push(`Created ${created.tag_name} at ${created.html_url}`)
+  async function missing({ sha, packages }: ReleasePullRequest): Promise<ReleasePackage[]> {
+    const result: ReleasePackage[] = []
+    for (const pkg of packages) if (!pkg.tag || !await exists(sha, pkg.tag)) result.push(pkg)
+    return result
   }
-  if (before === result.releases.length) summary.push(`#${pull.number} needed no new GitHub releases.`)
-}
 
-export async function release(input: ActionInput, result: RunResult) {
-  const { token, changesDir, target } = input
-  const client = githubClient(token)
-  const pulls = new PullRequest(client, input)
-  const releases = new GitHubRelease(client)
-  const { summary } = result
-
-  const pending = await pulls.pending()
-  for (const pull of pending) recordPaths(result.mergedPaths, pull.packages)
-  for (const pull of pending) {
-    try {
-      await withCheckout(token, pull.sha, cwd => publishMerged(cwd, changesDir, pull, releases, result))
-      await pulls.mark(pull, 'published')
-    } catch (error) {
-      summary.push(`Publishing or releasing #${pull.number} failed.`)
-      await pulls.mark(pull, 'failed').catch(() => warning(`Could not mark #${pull.number} as failed.`))
-      throw error
+  async function* create({ sha }: ReleasePullRequest, packages: ReleasePackage[]): AsyncGenerator<ReleaseResult> {
+    for (const pkg of packages) {
+      if (!pkg.tag || await exists(sha, pkg.tag)) continue
+      try {
+        const { data } = await client.rest.repos.createRelease({
+          ...repo, tag_name: pkg.tag, target_commitish: sha, name: pkg.tag, body: pkg.body,
+        })
+        const { id, html_url, upload_url, tag_name } = data
+        yield { ...pkg, id, sha, html_url, upload_url, tag_name }
+      } catch (error) {
+        if (error instanceof Error && 'status' in error && error.status === 422 && await exists(sha, pkg.tag)) continue
+        throw error
+      }
     }
   }
 
-  result.pull = await withCheckout(token, target, async cwd => {
-    const next = await plan(cwd, changesDir, contributorContext(client))
-    recordPaths(result.plannedPaths, next)
-    return pulls.upsert(cwd, next)
-  })
-  const { action, pr } = result.pull
-  summary.push(action === 'none' ? 'No release pull request changes needed.' :
-    `Release pull request ${action} ${pr?.html_url ?? ''}`)
+  return { missing, create }
 }
