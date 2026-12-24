@@ -1,0 +1,51 @@
+name: Covector Action
+author: puniyu
+branding:
+  icon: package
+  color: purple
+description: Automate release pull requests and publishing with Covector
+inputs:
+  token:
+    description: GitHub token for repository access
+    required: false
+    default: ${{ github.token }}
+  changes-dir:
+    description: Covector changes directory relative to the repository root
+    required: false
+    default: .changes
+  target-branch:
+    description: Branch receiving release changes
+    required: false
+    default: ${{ github.event.repository.default_branch }}
+outputs:
+  pr_created:
+    description: Whether a release pull request was created
+  pr_updated:
+    description: Whether a release pull request was updated
+  pr:
+    description: Release pull request as JSON or null
+  releases_created:
+    description: Whether any GitHub releases were created
+  releases:
+    description: Created GitHub releases as a JSON array
+  paths_released:
+    description: Released package paths as a JSON array
+  release_created:
+    description: Whether a single-package release was created
+  version:
+    description: Released version
+  tag_name:
+    description: Release tag
+  sha:
+    description: Released commit SHA
+  body:
+    description: Release notes
+  html_url:
+    description: Release URL
+  upload_url:
+    description: Release asset upload URL
+  id:
+    description: Release ID
+runs:
+  using: node24
+  main: dist/index.js
