@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.1]
+
+- [`a8e7935`](/commit/a8e7935a8a75e04b6df87c1f0d3ac2350dd85a96) Use package names and versions in GitHub Release titles for custom tags and separate version headings from release note sections with a blank line.
+
 ## [0.3.0]
 
 - [`91a88b8`](/commit/91a88b81607e9bbbac5103908987f96d4f622490) Preview pending package versions in a single comment that updates as a same-repository pull request changes.
