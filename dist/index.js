@@ -70030,6 +70030,55 @@ function createContributorContext(client) {
   };
 }
 
+// src/release.ts
+function formatReleaseBody(body) {
+  return body.replace(/^(## \[[^\]\r\n]+\][^\r\n]*)(\r?\n)(?=### )/, "$1$2$2");
+}
+function createRelease(client) {
+  const repo = context2.repo;
+  async function exists2(sha, tag) {
+    const api3 = client.rest;
+    const ref = await lookup(api3.git.getRef({ ...repo, ref: `tags/${tag}` }));
+    if (ref) {
+      let object2 = ref.object;
+      while (object2.type === "tag") {
+        object2 = (await api3.git.getTag({ ...repo, tag_sha: object2.sha })).data.object;
+      }
+      if (object2.type !== "commit" || object2.sha !== sha) throw new Error(`Tag ${tag} does not point to ${sha}`);
+    }
+    const release2 = await lookup(api3.repos.getReleaseByTag({ ...repo, tag }));
+    if (release2 && !ref) throw new Error(`Release ${tag} has no matching tag`);
+    return !!release2;
+  }
+  async function missing({ sha, packages }) {
+    const result = [];
+    for (const pkg of packages) if (!pkg.tag || !await exists2(sha, pkg.tag)) result.push(pkg);
+    return result;
+  }
+  async function* create({ sha }, packages) {
+    for (const pkg of packages) {
+      if (!pkg.tag || await exists2(sha, pkg.tag)) continue;
+      try {
+        const name = pkg.tag === `v${pkg.version}` ? pkg.tag : `${pkg.name} v${pkg.version}`;
+        const body = formatReleaseBody(pkg.body);
+        const { data } = await client.rest.repos.createRelease({
+          ...repo,
+          tag_name: pkg.tag,
+          target_commitish: sha,
+          name,
+          body
+        });
+        const { id, html_url, upload_url, tag_name } = data;
+        yield { ...pkg, body, id, sha, html_url, upload_url, tag_name };
+      } catch (error63) {
+        if (error63 instanceof Error && "status" in error63 && error63.status === 422 && await exists2(sha, pkg.tag)) continue;
+        throw error63;
+      }
+    }
+  }
+  return { missing, create };
+}
+
 // src/covector.ts
 var log2 = logger.operations;
 async function folder(cwd, path8, literal2 = false) {
@@ -70183,7 +70232,7 @@ function createCovector({ changesDir }, client) {
     return resolved.map((pkg) => {
       const { applied, command: command2 } = commandsRan[pkg.name];
       if (!applied || applied.version !== pkg.version) throw new Error(`Version mismatch for ${pkg.name}`);
-      return { ...pkg, previousVersion: applied.currentVersion, body: typeof command2 === "string" ? command2.trim() : "" };
+      return { ...pkg, previousVersion: applied.currentVersion, body: typeof command2 === "string" ? formatReleaseBody(command2.trim()) : "" };
     });
   }
   async function publish2(cwd, packages) {
@@ -70574,50 +70623,6 @@ ${trailer}`;
     };
   }
   return { pending: listPending, mark, upsert };
-}
-
-// src/release.ts
-function createRelease(client) {
-  const repo = context2.repo;
-  async function exists2(sha, tag) {
-    const api3 = client.rest;
-    const ref = await lookup(api3.git.getRef({ ...repo, ref: `tags/${tag}` }));
-    if (ref) {
-      let object2 = ref.object;
-      while (object2.type === "tag") {
-        object2 = (await api3.git.getTag({ ...repo, tag_sha: object2.sha })).data.object;
-      }
-      if (object2.type !== "commit" || object2.sha !== sha) throw new Error(`Tag ${tag} does not point to ${sha}`);
-    }
-    const release2 = await lookup(api3.repos.getReleaseByTag({ ...repo, tag }));
-    if (release2 && !ref) throw new Error(`Release ${tag} has no matching tag`);
-    return !!release2;
-  }
-  async function missing({ sha, packages }) {
-    const result = [];
-    for (const pkg of packages) if (!pkg.tag || !await exists2(sha, pkg.tag)) result.push(pkg);
-    return result;
-  }
-  async function* create({ sha }, packages) {
-    for (const pkg of packages) {
-      if (!pkg.tag || await exists2(sha, pkg.tag)) continue;
-      try {
-        const { data } = await client.rest.repos.createRelease({
-          ...repo,
-          tag_name: pkg.tag,
-          target_commitish: sha,
-          name: pkg.tag,
-          body: pkg.body
-        });
-        const { id, html_url, upload_url, tag_name } = data;
-        yield { ...pkg, id, sha, html_url, upload_url, tag_name };
-      } catch (error63) {
-        if (error63 instanceof Error && "status" in error63 && error63.status === 422 && await exists2(sha, pkg.tag)) continue;
-        throw error63;
-      }
-    }
-  }
-  return { missing, create };
 }
 
 // src/index.ts

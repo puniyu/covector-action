@@ -9,6 +9,7 @@ import { covector, logger } from 'covector'
 import { run } from 'effection'
 import type { GitHubClient } from './client'
 import { createContributorContext } from './contributor'
+import { formatReleaseBody } from './release'
 import type { ActionInput, ReleasePackage } from './type'
 
 const log = logger.operations
@@ -170,7 +171,7 @@ export function createCovector({ changesDir }: ActionInput, client: GitHubClient
     return resolved.map(pkg => {
       const { applied, command } = commandsRan[pkg.name]
       if (!applied || applied.version !== pkg.version) throw new Error(`Version mismatch for ${pkg.name}`)
-      return { ...pkg, previousVersion: applied.currentVersion, body: typeof command === 'string' ? command.trim() : '' }
+      return { ...pkg, previousVersion: applied.currentVersion, body: typeof command === 'string' ? formatReleaseBody(command.trim()) : '' }
     })
   }
 

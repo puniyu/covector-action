@@ -58,6 +58,7 @@ test('partial release retry publishes once and creates only the missing release 
   assert.equal(state.releases.length, 2)
   assert.deepEqual(state.pulls[0].labels, [{ name: 'release: published' }])
   for (const release of state.releases) {
+    assert.equal(release.name, release.tag_name.replace('-v', ' v'))
     assert.equal(release.target_commitish, sha)
     assert.equal(remote('rev-parse', release.tag_name), sha)
   }
