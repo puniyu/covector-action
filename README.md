@@ -4,6 +4,8 @@ Turn [Covector](https://github.com/jbolda/covector) change files into a release 
 
 ## Usage
 
+Reserve the `release` branch for automation. The action may overwrite manual commits on this branch even when no pull request is open.
+
 For a repository with `.changes/config.json` and `main` as its default branch, save this workflow as `.github/workflows/release.yml`.
 
 ```yaml
@@ -12,19 +14,33 @@ name: Release
 on:
   push:
     branches: [main]
-
-permissions:
-  contents: write
-  pull-requests: write
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
 
 jobs:
+  preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: puniyu/covector-action@main
+
   release:
+    if: github.event_name == 'push'
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - uses: puniyu/covector-action@main
 ```
 
-Allow GitHub Actions to create pull requests in your repository settings. If your publish commands need registry credentials, pass them through the step’s `env`.
+When a PR opens, receives new commits, or reopens, the action posts or updates a single comment showing pending package versions as if the PR were merged. If no package versions would change, the action skips the preview and leaves existing comments untouched. Previews skip forks and the `release` branch and never publish. Both jobs use the built-in `github.token` and need no checkout step.
+
+Allow GitHub Actions to create pull requests in your repository settings. If your publish commands need registry credentials, pass them through the action step’s `env` only in the `release` job.
 
 ## Package releases
 
@@ -38,6 +54,6 @@ Packages inherit both settings from their package manager. Set `releaseTag` to `
 | --- | --- | --- |
 | `token` | `github.token` | Authenticate GitHub requests and Git operations. |
 | `changes-dir` | `.changes` | Locate the directory containing `config.json` relative to the repository root. |
-| `target-branch` | Repository default branch | Process pushes to this branch and target it for release PRs. |
+| `target-branch` | Repository default branch | Preview PRs targeting this branch, process pushes to it, and use it as the base for release PRs. |
 
 See [action.yml](action.yml) for outputs, including `pr_created`, `pr_updated`, and `releases_created`.

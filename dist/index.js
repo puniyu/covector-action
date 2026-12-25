@@ -19985,6 +19985,1782 @@ var require_lib = __commonJS({
   }
 });
 
+// node_modules/picomatch/lib/constants.js
+var require_constants6 = __commonJS({
+  "node_modules/picomatch/lib/constants.js"(exports, module2) {
+    "use strict";
+    var WIN_SLASH = "\\\\/";
+    var WIN_NO_SLASH = `[^${WIN_SLASH}]`;
+    var DEFAULT_MAX_EXTGLOB_RECURSION = 0;
+    var DOT_LITERAL = "\\.";
+    var PLUS_LITERAL = "\\+";
+    var QMARK_LITERAL = "\\?";
+    var SLASH_LITERAL = "\\/";
+    var ONE_CHAR = "(?=.)";
+    var QMARK = "[^/]";
+    var END_ANCHOR = `(?:${SLASH_LITERAL}|$)`;
+    var START_ANCHOR = `(?:^|${SLASH_LITERAL})`;
+    var DOTS_SLASH = `${DOT_LITERAL}{1,2}${END_ANCHOR}`;
+    var NO_DOT = `(?!${DOT_LITERAL})`;
+    var NO_DOTS = `(?!${START_ANCHOR}${DOTS_SLASH})`;
+    var NO_DOT_SLASH = `(?!${DOT_LITERAL}{0,1}${END_ANCHOR})`;
+    var NO_DOTS_SLASH = `(?!${DOTS_SLASH})`;
+    var QMARK_NO_DOT = `[^.${SLASH_LITERAL}]`;
+    var STAR = `${QMARK}*?`;
+    var SEP = "/";
+    var POSIX_CHARS = {
+      DOT_LITERAL,
+      PLUS_LITERAL,
+      QMARK_LITERAL,
+      SLASH_LITERAL,
+      ONE_CHAR,
+      QMARK,
+      END_ANCHOR,
+      DOTS_SLASH,
+      NO_DOT,
+      NO_DOTS,
+      NO_DOT_SLASH,
+      NO_DOTS_SLASH,
+      QMARK_NO_DOT,
+      STAR,
+      START_ANCHOR,
+      SEP
+    };
+    var WINDOWS_CHARS = {
+      ...POSIX_CHARS,
+      SLASH_LITERAL: `[${WIN_SLASH}]`,
+      QMARK: WIN_NO_SLASH,
+      STAR: `${WIN_NO_SLASH}*?`,
+      DOTS_SLASH: `${DOT_LITERAL}{1,2}(?:[${WIN_SLASH}]|$)`,
+      NO_DOT: `(?!${DOT_LITERAL})`,
+      NO_DOTS: `(?!(?:^|[${WIN_SLASH}])${DOT_LITERAL}{1,2}(?:[${WIN_SLASH}]|$))`,
+      NO_DOT_SLASH: `(?!${DOT_LITERAL}{0,1}(?:[${WIN_SLASH}]|$))`,
+      NO_DOTS_SLASH: `(?!${DOT_LITERAL}{1,2}(?:[${WIN_SLASH}]|$))`,
+      QMARK_NO_DOT: `[^.${WIN_SLASH}]`,
+      START_ANCHOR: `(?:^|[${WIN_SLASH}])`,
+      END_ANCHOR: `(?:[${WIN_SLASH}]|$)`,
+      SEP: "\\"
+    };
+    var POSIX_REGEX_SOURCE = {
+      __proto__: null,
+      alnum: "a-zA-Z0-9",
+      alpha: "a-zA-Z",
+      ascii: "\\x00-\\x7F",
+      blank: " \\t",
+      cntrl: "\\x00-\\x1F\\x7F",
+      digit: "0-9",
+      graph: "\\x21-\\x7E",
+      lower: "a-z",
+      print: "\\x20-\\x7E ",
+      punct: "\\-!\"#$%&'()\\*+,./:;<=>?@[\\]^_`{|}~",
+      space: " \\t\\r\\n\\v\\f",
+      upper: "A-Z",
+      word: "A-Za-z0-9_",
+      xdigit: "A-Fa-f0-9"
+    };
+    module2.exports = {
+      DEFAULT_MAX_EXTGLOB_RECURSION,
+      MAX_LENGTH: 1024 * 64,
+      POSIX_REGEX_SOURCE,
+      // regular expressions
+      REGEX_BACKSLASH: /\\(?![*+?^${}(|)[\]])/g,
+      REGEX_NON_SPECIAL_CHARS: /^[^@![\].,$*+?^{}()|\\/]+/,
+      REGEX_SPECIAL_CHARS: /[-*+?.^${}(|)[\]]/,
+      REGEX_SPECIAL_CHARS_BACKREF: /(\\?)((\W)(\3*))/g,
+      REGEX_SPECIAL_CHARS_GLOBAL: /([-*+?.^${}(|)[\]])/g,
+      REGEX_REMOVE_BACKSLASH: /(?:\[.*?[^\\]\]|\\(?=.))/g,
+      // Replace globs with equivalent patterns to reduce parsing time.
+      REPLACEMENTS: {
+        __proto__: null,
+        "***": "*",
+        "**/**": "**",
+        "**/**/**": "**"
+      },
+      // Digits
+      CHAR_0: 48,
+      /* 0 */
+      CHAR_9: 57,
+      /* 9 */
+      // Alphabet chars.
+      CHAR_UPPERCASE_A: 65,
+      /* A */
+      CHAR_LOWERCASE_A: 97,
+      /* a */
+      CHAR_UPPERCASE_Z: 90,
+      /* Z */
+      CHAR_LOWERCASE_Z: 122,
+      /* z */
+      CHAR_LEFT_PARENTHESES: 40,
+      /* ( */
+      CHAR_RIGHT_PARENTHESES: 41,
+      /* ) */
+      CHAR_ASTERISK: 42,
+      /* * */
+      // Non-alphabetic chars.
+      CHAR_AMPERSAND: 38,
+      /* & */
+      CHAR_AT: 64,
+      /* @ */
+      CHAR_BACKWARD_SLASH: 92,
+      /* \ */
+      CHAR_CARRIAGE_RETURN: 13,
+      /* \r */
+      CHAR_CIRCUMFLEX_ACCENT: 94,
+      /* ^ */
+      CHAR_COLON: 58,
+      /* : */
+      CHAR_COMMA: 44,
+      /* , */
+      CHAR_DOT: 46,
+      /* . */
+      CHAR_DOUBLE_QUOTE: 34,
+      /* " */
+      CHAR_EQUAL: 61,
+      /* = */
+      CHAR_EXCLAMATION_MARK: 33,
+      /* ! */
+      CHAR_FORM_FEED: 12,
+      /* \f */
+      CHAR_FORWARD_SLASH: 47,
+      /* / */
+      CHAR_GRAVE_ACCENT: 96,
+      /* ` */
+      CHAR_HASH: 35,
+      /* # */
+      CHAR_HYPHEN_MINUS: 45,
+      /* - */
+      CHAR_LEFT_ANGLE_BRACKET: 60,
+      /* < */
+      CHAR_LEFT_CURLY_BRACE: 123,
+      /* { */
+      CHAR_LEFT_SQUARE_BRACKET: 91,
+      /* [ */
+      CHAR_LINE_FEED: 10,
+      /* \n */
+      CHAR_NO_BREAK_SPACE: 160,
+      /* \u00A0 */
+      CHAR_PERCENT: 37,
+      /* % */
+      CHAR_PLUS: 43,
+      /* + */
+      CHAR_QUESTION_MARK: 63,
+      /* ? */
+      CHAR_RIGHT_ANGLE_BRACKET: 62,
+      /* > */
+      CHAR_RIGHT_CURLY_BRACE: 125,
+      /* } */
+      CHAR_RIGHT_SQUARE_BRACKET: 93,
+      /* ] */
+      CHAR_SEMICOLON: 59,
+      /* ; */
+      CHAR_SINGLE_QUOTE: 39,
+      /* ' */
+      CHAR_SPACE: 32,
+      /*   */
+      CHAR_TAB: 9,
+      /* \t */
+      CHAR_UNDERSCORE: 95,
+      /* _ */
+      CHAR_VERTICAL_LINE: 124,
+      /* | */
+      CHAR_ZERO_WIDTH_NOBREAK_SPACE: 65279,
+      /* \uFEFF */
+      /**
+       * Create EXTGLOB_CHARS
+       */
+      extglobChars(chars) {
+        return {
+          "!": { type: "negate", open: "(?:(?!(?:", close: `))${chars.STAR})` },
+          "?": { type: "qmark", open: "(?:", close: ")?" },
+          "+": { type: "plus", open: "(?:", close: ")+" },
+          "*": { type: "star", open: "(?:", close: ")*" },
+          "@": { type: "at", open: "(?:", close: ")" }
+        };
+      },
+      /**
+       * Create GLOB_CHARS
+       */
+      globChars(win322) {
+        return win322 === true ? WINDOWS_CHARS : POSIX_CHARS;
+      }
+    };
+  }
+});
+
+// node_modules/picomatch/lib/utils.js
+var require_utils2 = __commonJS({
+  "node_modules/picomatch/lib/utils.js"(exports) {
+    "use strict";
+    var {
+      REGEX_BACKSLASH,
+      REGEX_REMOVE_BACKSLASH,
+      REGEX_SPECIAL_CHARS,
+      REGEX_SPECIAL_CHARS_GLOBAL
+    } = require_constants6();
+    exports.isObject = (val) => val !== null && typeof val === "object" && !Array.isArray(val);
+    exports.hasRegexChars = (str) => REGEX_SPECIAL_CHARS.test(str);
+    exports.isRegexChar = (str) => str.length === 1 && exports.hasRegexChars(str);
+    exports.escapeRegex = (str) => str.replace(REGEX_SPECIAL_CHARS_GLOBAL, "\\$1");
+    exports.toPosixSlashes = (str) => str.replace(REGEX_BACKSLASH, "/");
+    exports.isWindows = () => {
+      if (typeof navigator !== "undefined" && navigator.platform) {
+        const platform3 = navigator.platform.toLowerCase();
+        return platform3 === "win32" || platform3 === "windows";
+      }
+      if (typeof process !== "undefined" && process.platform) {
+        return process.platform === "win32";
+      }
+      return false;
+    };
+    exports.removeBackslashes = (str) => {
+      return str.replace(REGEX_REMOVE_BACKSLASH, (match) => {
+        return match === "\\" ? "" : match;
+      });
+    };
+    exports.escapeLast = (input3, char, lastIdx) => {
+      const idx = input3.lastIndexOf(char, lastIdx);
+      if (idx === -1) return input3;
+      if (input3[idx - 1] === "\\") return exports.escapeLast(input3, char, idx - 1);
+      return `${input3.slice(0, idx)}\\${input3.slice(idx)}`;
+    };
+    exports.removePrefix = (input3, state = {}) => {
+      let output2 = input3;
+      if (output2.startsWith("./")) {
+        output2 = output2.slice(2);
+        state.prefix = "./";
+      }
+      return output2;
+    };
+    exports.wrapOutput = (input3, state = {}, options = {}) => {
+      const prepend = options.contains ? "" : "^";
+      const append2 = options.contains ? "" : "$";
+      let output2 = `${prepend}(?:${input3})${append2}`;
+      if (state.negated === true) {
+        output2 = `(?:^(?!${output2}).*$)`;
+      }
+      return output2;
+    };
+    exports.basename = (path8, { windows } = {}) => {
+      const segs = path8.split(windows ? /[\\/]/ : "/");
+      const last = segs[segs.length - 1];
+      if (last === "") {
+        return segs[segs.length - 2];
+      }
+      return last;
+    };
+  }
+});
+
+// node_modules/picomatch/lib/scan.js
+var require_scan = __commonJS({
+  "node_modules/picomatch/lib/scan.js"(exports, module2) {
+    "use strict";
+    var utils = require_utils2();
+    var {
+      CHAR_ASTERISK,
+      /* * */
+      CHAR_AT,
+      /* @ */
+      CHAR_BACKWARD_SLASH,
+      /* \ */
+      CHAR_COMMA,
+      /* , */
+      CHAR_DOT,
+      /* . */
+      CHAR_EXCLAMATION_MARK,
+      /* ! */
+      CHAR_FORWARD_SLASH,
+      /* / */
+      CHAR_LEFT_CURLY_BRACE,
+      /* { */
+      CHAR_LEFT_PARENTHESES,
+      /* ( */
+      CHAR_LEFT_SQUARE_BRACKET,
+      /* [ */
+      CHAR_PLUS,
+      /* + */
+      CHAR_QUESTION_MARK,
+      /* ? */
+      CHAR_RIGHT_CURLY_BRACE,
+      /* } */
+      CHAR_RIGHT_PARENTHESES,
+      /* ) */
+      CHAR_RIGHT_SQUARE_BRACKET
+      /* ] */
+    } = require_constants6();
+    var isPathSeparator = (code) => {
+      return code === CHAR_FORWARD_SLASH || code === CHAR_BACKWARD_SLASH;
+    };
+    var depth = (token) => {
+      if (token.isPrefix !== true) {
+        token.depth = token.isGlobstar ? Infinity : 1;
+      }
+    };
+    var scan = (input3, options) => {
+      const opts = options || {};
+      const length = input3.length - 1;
+      const scanToEnd = opts.parts === true || opts.tokens === true || opts.scanToEnd === true;
+      const slashes = [];
+      const tokens = [];
+      const parts = [];
+      let str = input3;
+      let index = -1;
+      let start = 0;
+      let lastIndex = 0;
+      let isBrace = false;
+      let isBracket = false;
+      let isGlob = false;
+      let isExtglob = false;
+      let isGlobstar = false;
+      let braceEscaped = false;
+      let backslashes = false;
+      let negated = false;
+      let negatedExtglob = false;
+      let finished = false;
+      let braces = 0;
+      let prev;
+      let code;
+      let token = { value: "", depth: 0, isGlob: false };
+      const eos = () => index >= length;
+      const peek = () => str.charCodeAt(index + 1);
+      const advance = () => {
+        prev = code;
+        return str.charCodeAt(++index);
+      };
+      while (index < length) {
+        code = advance();
+        let next2;
+        if (code === CHAR_BACKWARD_SLASH) {
+          backslashes = token.backslashes = true;
+          code = advance();
+          if (code === CHAR_LEFT_CURLY_BRACE) {
+            braceEscaped = true;
+          }
+          continue;
+        }
+        if (braceEscaped === true || code === CHAR_LEFT_CURLY_BRACE) {
+          braces++;
+          while (eos() !== true && (code = advance())) {
+            if (code === CHAR_BACKWARD_SLASH) {
+              backslashes = token.backslashes = true;
+              advance();
+              continue;
+            }
+            if (code === CHAR_LEFT_CURLY_BRACE) {
+              braces++;
+              continue;
+            }
+            if (braceEscaped !== true && code === CHAR_DOT && (code = advance()) === CHAR_DOT) {
+              isBrace = token.isBrace = true;
+              isGlob = token.isGlob = true;
+              finished = true;
+              if (scanToEnd === true) {
+                continue;
+              }
+              break;
+            }
+            if (braceEscaped !== true && code === CHAR_COMMA) {
+              isBrace = token.isBrace = true;
+              isGlob = token.isGlob = true;
+              finished = true;
+              if (scanToEnd === true) {
+                continue;
+              }
+              break;
+            }
+            if (code === CHAR_RIGHT_CURLY_BRACE) {
+              braces--;
+              if (braces === 0) {
+                braceEscaped = false;
+                isBrace = token.isBrace = true;
+                finished = true;
+                break;
+              }
+            }
+          }
+          if (scanToEnd === true) {
+            continue;
+          }
+          break;
+        }
+        if (code === CHAR_FORWARD_SLASH) {
+          slashes.push(index);
+          tokens.push(token);
+          token = { value: "", depth: 0, isGlob: false };
+          if (finished === true) continue;
+          if (prev === CHAR_DOT && index === start + 1) {
+            start += 2;
+            continue;
+          }
+          lastIndex = index + 1;
+          continue;
+        }
+        if (opts.noext !== true) {
+          const isExtglobChar = code === CHAR_PLUS || code === CHAR_AT || code === CHAR_ASTERISK || code === CHAR_QUESTION_MARK || code === CHAR_EXCLAMATION_MARK;
+          if (isExtglobChar === true && peek() === CHAR_LEFT_PARENTHESES) {
+            isGlob = token.isGlob = true;
+            isExtglob = token.isExtglob = true;
+            finished = true;
+            if (code === CHAR_EXCLAMATION_MARK && index === start) {
+              negatedExtglob = true;
+            }
+            if (scanToEnd === true) {
+              let parens = 0;
+              while (eos() !== true && (code = advance())) {
+                if (code === CHAR_BACKWARD_SLASH) {
+                  backslashes = token.backslashes = true;
+                  advance();
+                  continue;
+                }
+                if (code === CHAR_LEFT_PARENTHESES) {
+                  parens++;
+                  continue;
+                }
+                if (code === CHAR_RIGHT_PARENTHESES && --parens === 0) {
+                  finished = true;
+                  break;
+                }
+              }
+              continue;
+            }
+            break;
+          }
+        }
+        if (code === CHAR_ASTERISK) {
+          if (prev === CHAR_ASTERISK) isGlobstar = token.isGlobstar = true;
+          isGlob = token.isGlob = true;
+          finished = true;
+          if (scanToEnd === true) {
+            continue;
+          }
+          break;
+        }
+        if (code === CHAR_QUESTION_MARK) {
+          isGlob = token.isGlob = true;
+          finished = true;
+          if (scanToEnd === true) {
+            continue;
+          }
+          break;
+        }
+        if (code === CHAR_LEFT_SQUARE_BRACKET) {
+          while (eos() !== true && (next2 = advance())) {
+            if (next2 === CHAR_BACKWARD_SLASH) {
+              backslashes = token.backslashes = true;
+              advance();
+              continue;
+            }
+            if (next2 === CHAR_RIGHT_SQUARE_BRACKET) {
+              isBracket = token.isBracket = true;
+              isGlob = token.isGlob = true;
+              finished = true;
+              break;
+            }
+          }
+          if (scanToEnd === true) {
+            continue;
+          }
+          break;
+        }
+        if (opts.nonegate !== true && code === CHAR_EXCLAMATION_MARK && index === start) {
+          negated = token.negated = true;
+          start++;
+          continue;
+        }
+        if (opts.noparen !== true && code === CHAR_LEFT_PARENTHESES) {
+          isGlob = token.isGlob = true;
+          if (scanToEnd === true) {
+            let parens = 1;
+            while (eos() !== true && (code = advance())) {
+              if (code === CHAR_BACKWARD_SLASH) {
+                backslashes = token.backslashes = true;
+                advance();
+                continue;
+              }
+              if (code === CHAR_LEFT_PARENTHESES) {
+                parens++;
+                continue;
+              }
+              if (code === CHAR_RIGHT_PARENTHESES && --parens === 0) {
+                finished = true;
+                break;
+              }
+            }
+            continue;
+          }
+          break;
+        }
+        if (isGlob === true) {
+          finished = true;
+          if (scanToEnd === true) {
+            continue;
+          }
+          break;
+        }
+      }
+      if (opts.noext === true) {
+        isExtglob = false;
+        isGlob = false;
+      }
+      let base = str;
+      let prefix = "";
+      let glob2 = "";
+      if (start > 0) {
+        prefix = str.slice(0, start);
+        str = str.slice(start);
+        lastIndex -= start;
+      }
+      if (base && isGlob === true && lastIndex > 0) {
+        base = str.slice(0, lastIndex);
+        glob2 = str.slice(lastIndex);
+      } else if (isGlob === true) {
+        base = "";
+        glob2 = str;
+      } else {
+        base = str;
+      }
+      if (base && base !== "" && base !== "/" && base !== str) {
+        if (isPathSeparator(base.charCodeAt(base.length - 1))) {
+          base = base.slice(0, -1);
+        }
+      }
+      if (opts.unescape === true) {
+        if (glob2) glob2 = utils.removeBackslashes(glob2);
+        if (base && backslashes === true) {
+          base = utils.removeBackslashes(base);
+        }
+      }
+      const state = {
+        prefix,
+        input: input3,
+        start,
+        base,
+        glob: glob2,
+        isBrace,
+        isBracket,
+        isGlob,
+        isExtglob,
+        isGlobstar,
+        negated,
+        negatedExtglob
+      };
+      if (opts.tokens === true) {
+        state.maxDepth = 0;
+        if (!isPathSeparator(code)) {
+          tokens.push(token);
+        }
+        state.tokens = tokens;
+      }
+      if (opts.parts === true || opts.tokens === true) {
+        let prevIndex;
+        for (let idx = 0; idx < slashes.length; idx++) {
+          const n4 = prevIndex !== void 0 ? prevIndex + 1 : start;
+          const i2 = slashes[idx];
+          const value2 = input3.slice(n4, i2);
+          if (opts.tokens) {
+            if (idx === 0 && start !== 0) {
+              tokens[idx].isPrefix = true;
+              tokens[idx].value = prefix;
+            } else {
+              tokens[idx].value = value2;
+            }
+            depth(tokens[idx]);
+            state.maxDepth += tokens[idx].depth;
+          }
+          if (i2 >= start) {
+            parts.push(value2);
+            prevIndex = i2;
+          }
+        }
+        const n3 = prevIndex !== void 0 ? prevIndex + 1 : start;
+        const value = input3.slice(n3);
+        parts.push(value);
+        if (opts.tokens && prevIndex && prevIndex + 1 < input3.length) {
+          tokens[tokens.length - 1].value = value;
+          depth(tokens[tokens.length - 1]);
+          state.maxDepth += tokens[tokens.length - 1].depth;
+        }
+        state.slashes = slashes;
+        state.parts = parts;
+      }
+      return state;
+    };
+    module2.exports = scan;
+  }
+});
+
+// node_modules/picomatch/lib/parse.js
+var require_parse2 = __commonJS({
+  "node_modules/picomatch/lib/parse.js"(exports, module2) {
+    "use strict";
+    var constants3 = require_constants6();
+    var utils = require_utils2();
+    var {
+      MAX_LENGTH,
+      POSIX_REGEX_SOURCE,
+      REGEX_NON_SPECIAL_CHARS,
+      REGEX_SPECIAL_CHARS_BACKREF,
+      REPLACEMENTS
+    } = constants3;
+    var expandRange = (args, options) => {
+      if (typeof options.expandRange === "function") {
+        return options.expandRange(...args, options);
+      }
+      args.sort();
+      const value = `[${args.join("-")}]`;
+      try {
+        new RegExp(value);
+      } catch (ex) {
+        return args.map((v) => utils.escapeRegex(v)).join("..");
+      }
+      return value;
+    };
+    var syntaxError = (type, char) => {
+      return `Missing ${type}: "${char}" - use "\\\\${char}" to match literal characters`;
+    };
+    var splitTopLevel = (input3) => {
+      const parts = [];
+      let bracket = 0;
+      let paren = 0;
+      let quote = 0;
+      let value = "";
+      let escaped = false;
+      for (const ch of input3) {
+        if (escaped === true) {
+          value += ch;
+          escaped = false;
+          continue;
+        }
+        if (ch === "\\") {
+          value += ch;
+          escaped = true;
+          continue;
+        }
+        if (ch === '"') {
+          quote = quote === 1 ? 0 : 1;
+          value += ch;
+          continue;
+        }
+        if (quote === 0) {
+          if (ch === "[") {
+            bracket++;
+          } else if (ch === "]" && bracket > 0) {
+            bracket--;
+          } else if (bracket === 0) {
+            if (ch === "(") {
+              paren++;
+            } else if (ch === ")" && paren > 0) {
+              paren--;
+            } else if (ch === "|" && paren === 0) {
+              parts.push(value);
+              value = "";
+              continue;
+            }
+          }
+        }
+        value += ch;
+      }
+      parts.push(value);
+      return parts;
+    };
+    var isPlainBranch = (branch) => {
+      let escaped = false;
+      for (const ch of branch) {
+        if (escaped === true) {
+          escaped = false;
+          continue;
+        }
+        if (ch === "\\") {
+          escaped = true;
+          continue;
+        }
+        if (/[?*+@!()[\]{}]/.test(ch)) {
+          return false;
+        }
+      }
+      return true;
+    };
+    var normalizeSimpleBranch = (branch) => {
+      let value = branch.trim();
+      let changed = true;
+      while (changed === true) {
+        changed = false;
+        if (/^@\([^\\()[\]{}|]+\)$/.test(value)) {
+          value = value.slice(2, -1);
+          changed = true;
+        }
+      }
+      if (!isPlainBranch(value)) {
+        return;
+      }
+      return value.replace(/\\(.)/g, "$1");
+    };
+    var hasRepeatedCharPrefixOverlap = (branches) => {
+      const values = branches.map(normalizeSimpleBranch).filter(Boolean);
+      for (let i2 = 0; i2 < values.length; i2++) {
+        for (let j = i2 + 1; j < values.length; j++) {
+          const a2 = values[i2];
+          const b = values[j];
+          const char = a2[0];
+          if (!char || a2 !== char.repeat(a2.length) || b !== char.repeat(b.length)) {
+            continue;
+          }
+          if (a2 === b || a2.startsWith(b) || b.startsWith(a2)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+    var parseRepeatedExtglob = (pattern, requireEnd = true) => {
+      if (pattern[0] !== "+" && pattern[0] !== "*" || pattern[1] !== "(") {
+        return;
+      }
+      let bracket = 0;
+      let paren = 0;
+      let quote = 0;
+      let escaped = false;
+      for (let i2 = 1; i2 < pattern.length; i2++) {
+        const ch = pattern[i2];
+        if (escaped === true) {
+          escaped = false;
+          continue;
+        }
+        if (ch === "\\") {
+          escaped = true;
+          continue;
+        }
+        if (ch === '"') {
+          quote = quote === 1 ? 0 : 1;
+          continue;
+        }
+        if (quote === 1) {
+          continue;
+        }
+        if (ch === "[") {
+          bracket++;
+          continue;
+        }
+        if (ch === "]" && bracket > 0) {
+          bracket--;
+          continue;
+        }
+        if (bracket > 0) {
+          continue;
+        }
+        if (ch === "(") {
+          paren++;
+          continue;
+        }
+        if (ch === ")") {
+          paren--;
+          if (paren === 0) {
+            if (requireEnd === true && i2 !== pattern.length - 1) {
+              return;
+            }
+            return {
+              type: pattern[0],
+              body: pattern.slice(2, i2),
+              end: i2
+            };
+          }
+        }
+      }
+    };
+    var buildCharClassStar = (chars) => {
+      const source = chars.length === 1 ? utils.escapeRegex(chars[0]) : `[${chars.map((ch) => utils.escapeRegex(ch)).join("")}]`;
+      return `${source}*`;
+    };
+    var getStarExtglobSequenceChars = (pattern) => {
+      let index = 0;
+      const chars = [];
+      while (index < pattern.length) {
+        const match = parseRepeatedExtglob(pattern.slice(index), false);
+        if (!match || match.type !== "*") {
+          return;
+        }
+        const branches = splitTopLevel(match.body).map((branch2) => branch2.trim());
+        if (branches.length !== 1) {
+          return;
+        }
+        const branch = normalizeSimpleBranch(branches[0]);
+        if (!branch || branch.length !== 1) {
+          return;
+        }
+        chars.push(branch);
+        index += match.end + 1;
+      }
+      if (chars.length < 1) {
+        return;
+      }
+      return chars;
+    };
+    var repeatedExtglobRecursion = (pattern) => {
+      let depth = 0;
+      let value = pattern.trim();
+      let match = parseRepeatedExtglob(value);
+      while (match) {
+        depth++;
+        value = match.body.trim();
+        match = parseRepeatedExtglob(value);
+      }
+      return depth;
+    };
+    var analyzeRepeatedExtglob = (body, options) => {
+      if (options.maxExtglobRecursion === false) {
+        return { risky: false };
+      }
+      const max = typeof options.maxExtglobRecursion === "number" ? options.maxExtglobRecursion : constants3.DEFAULT_MAX_EXTGLOB_RECURSION;
+      const branches = splitTopLevel(body).map((branch) => branch.trim());
+      if (branches.length > 1) {
+        if (branches.some((branch) => branch === "") || branches.some((branch) => /^[*?]+$/.test(branch)) || hasRepeatedCharPrefixOverlap(branches)) {
+          return { risky: true };
+        }
+      }
+      const safeChars = [];
+      let sawStarSequence = false;
+      let combinable = true;
+      for (const branch of branches) {
+        const chars = getStarExtglobSequenceChars(branch);
+        if (chars) {
+          sawStarSequence = true;
+          safeChars.push(...chars);
+          continue;
+        }
+        const literal2 = normalizeSimpleBranch(branch);
+        if (literal2 && literal2.length === 1) {
+          safeChars.push(literal2);
+          continue;
+        }
+        combinable = false;
+        if (repeatedExtglobRecursion(branch) > max) {
+          return { risky: true };
+        }
+      }
+      if (sawStarSequence) {
+        return combinable ? { risky: true, safeOutput: buildCharClassStar([...new Set(safeChars)]) } : { risky: true };
+      }
+      return { risky: false };
+    };
+    var parse7 = (input3, options) => {
+      if (typeof input3 !== "string") {
+        throw new TypeError("Expected a string");
+      }
+      input3 = REPLACEMENTS[input3] || input3;
+      const opts = { ...options };
+      const max = typeof opts.maxLength === "number" ? Math.min(MAX_LENGTH, opts.maxLength) : MAX_LENGTH;
+      let len = input3.length;
+      if (len > max) {
+        throw new SyntaxError(`Input length: ${len}, exceeds maximum allowed length: ${max}`);
+      }
+      const bos = { type: "bos", value: "", output: opts.prepend || "" };
+      const tokens = [bos];
+      const capture = opts.capture ? "" : "?:";
+      const PLATFORM_CHARS = constants3.globChars(opts.windows);
+      const EXTGLOB_CHARS = constants3.extglobChars(PLATFORM_CHARS);
+      const {
+        DOT_LITERAL,
+        PLUS_LITERAL,
+        SLASH_LITERAL,
+        ONE_CHAR,
+        DOTS_SLASH,
+        NO_DOT,
+        NO_DOT_SLASH,
+        NO_DOTS_SLASH,
+        QMARK,
+        QMARK_NO_DOT,
+        STAR,
+        START_ANCHOR
+      } = PLATFORM_CHARS;
+      const globstar = (opts2) => {
+        return `(${capture}(?:(?!${START_ANCHOR}${opts2.dot ? DOTS_SLASH : DOT_LITERAL}).)*?)`;
+      };
+      const nodot = opts.dot ? "" : NO_DOT;
+      const qmarkNoDot = opts.dot ? QMARK : QMARK_NO_DOT;
+      let star = opts.bash === true ? globstar(opts) : STAR;
+      if (opts.capture) {
+        star = `(${star})`;
+      }
+      if (typeof opts.noext === "boolean") {
+        opts.noextglob = opts.noext;
+      }
+      const state = {
+        input: input3,
+        index: -1,
+        start: 0,
+        dot: opts.dot === true,
+        consumed: "",
+        output: "",
+        prefix: "",
+        backtrack: false,
+        negated: false,
+        brackets: 0,
+        braces: 0,
+        parens: 0,
+        quotes: 0,
+        globstar: false,
+        tokens
+      };
+      input3 = utils.removePrefix(input3, state);
+      len = input3.length;
+      const extglobs = [];
+      const braces = [];
+      const stack = [];
+      let prev = bos;
+      let value;
+      const eos = () => state.index === len - 1;
+      const peek = state.peek = (n3 = 1) => input3[state.index + n3];
+      const advance = state.advance = () => input3[++state.index] || "";
+      const remaining = () => input3.slice(state.index + 1);
+      const consume = (value2 = "", num = 0) => {
+        state.consumed += value2;
+        state.index += num;
+      };
+      const append2 = (token) => {
+        state.output += token.output != null ? token.output : token.value;
+        consume(token.value);
+      };
+      const negate = () => {
+        let count = 1;
+        while (peek() === "!" && (peek(2) !== "(" || peek(3) === "?")) {
+          advance();
+          state.start++;
+          count++;
+        }
+        if (count % 2 === 0) {
+          return false;
+        }
+        state.negated = true;
+        state.start++;
+        return true;
+      };
+      const increment2 = (type) => {
+        state[type]++;
+        stack.push(type);
+      };
+      const decrement = (type) => {
+        state[type]--;
+        stack.pop();
+      };
+      const push = (tok) => {
+        if (prev.type === "globstar") {
+          const isBrace = state.braces > 0 && (tok.type === "comma" || tok.type === "brace");
+          const isExtglob = tok.extglob === true || extglobs.length && (tok.type === "pipe" || tok.type === "paren");
+          if (tok.type !== "slash" && tok.type !== "paren" && !isBrace && !isExtglob) {
+            state.output = state.output.slice(0, -prev.output.length);
+            prev.type = "star";
+            prev.value = "*";
+            prev.output = star;
+            state.output += prev.output;
+          }
+        }
+        if (extglobs.length && tok.type !== "paren") {
+          extglobs[extglobs.length - 1].inner += tok.value;
+        }
+        if (tok.value || tok.output) append2(tok);
+        if (prev && prev.type === "text" && tok.type === "text") {
+          prev.output = (prev.output || prev.value) + tok.value;
+          prev.value += tok.value;
+          return;
+        }
+        tok.prev = prev;
+        tokens.push(tok);
+        prev = tok;
+      };
+      const extglobOpen = (type, value2) => {
+        const token = { ...EXTGLOB_CHARS[value2], conditions: 1, inner: "" };
+        token.prev = prev;
+        token.parens = state.parens;
+        token.output = state.output;
+        token.startIndex = state.index;
+        token.tokensIndex = tokens.length;
+        const output2 = (opts.capture ? "(" : "") + token.open;
+        increment2("parens");
+        push({ type, value: value2, output: state.output ? "" : ONE_CHAR });
+        push({ type: "paren", extglob: true, value: advance(), output: output2 });
+        extglobs.push(token);
+      };
+      const extglobClose = (token) => {
+        const literal2 = input3.slice(token.startIndex, state.index + 1);
+        const body = input3.slice(token.startIndex + 2, state.index);
+        const analysis = analyzeRepeatedExtglob(body, opts);
+        if ((token.type === "plus" || token.type === "star") && analysis.risky) {
+          const safeOutput = analysis.safeOutput ? (token.output ? "" : ONE_CHAR) + (opts.capture ? `(${analysis.safeOutput})` : analysis.safeOutput) : void 0;
+          const open4 = tokens[token.tokensIndex];
+          open4.type = "text";
+          open4.value = literal2;
+          open4.output = safeOutput || utils.escapeRegex(literal2);
+          for (let i2 = token.tokensIndex + 1; i2 < tokens.length; i2++) {
+            tokens[i2].value = "";
+            tokens[i2].output = "";
+            delete tokens[i2].suffix;
+          }
+          state.output = token.output + open4.output;
+          state.backtrack = true;
+          push({ type: "paren", extglob: true, value, output: "" });
+          decrement("parens");
+          return;
+        }
+        let output2 = token.close + (opts.capture ? ")" : "");
+        let rest;
+        if (token.type === "negate") {
+          let extglobStar = star;
+          if (token.inner && token.inner.length > 1 && token.inner.includes("/")) {
+            extglobStar = globstar(opts);
+          }
+          if (extglobStar !== star || eos() || /^\)+$/.test(remaining())) {
+            output2 = token.close = `)$))${extglobStar}`;
+          }
+          if (token.inner.includes("*") && (rest = remaining()) && /^\.[^\\/.]+$/.test(rest)) {
+            const expression = parse7(rest, { ...options, fastpaths: false }).output;
+            output2 = token.close = `)${expression})${extglobStar})`;
+          }
+          if (token.prev.type === "bos") {
+            state.negatedExtglob = true;
+          }
+        }
+        push({ type: "paren", extglob: true, value, output: output2 });
+        decrement("parens");
+      };
+      if (opts.fastpaths !== false && !/(^[*!]|[/()[\]{}"])/.test(input3)) {
+        let backslashes = false;
+        let output2 = input3.replace(REGEX_SPECIAL_CHARS_BACKREF, (m2, esc2, chars, first, rest, index) => {
+          if (first === "\\") {
+            backslashes = true;
+            return m2;
+          }
+          if (first === "?") {
+            if (esc2) {
+              return esc2 + first + (rest ? QMARK.repeat(rest.length) : "");
+            }
+            if (index === 0) {
+              return qmarkNoDot + (rest ? QMARK.repeat(rest.length) : "");
+            }
+            return QMARK.repeat(chars.length);
+          }
+          if (first === ".") {
+            return DOT_LITERAL.repeat(chars.length);
+          }
+          if (first === "*") {
+            if (esc2) {
+              return esc2 + first + (rest ? star : "");
+            }
+            return star;
+          }
+          return esc2 ? m2 : `\\${m2}`;
+        });
+        if (backslashes === true) {
+          if (opts.unescape === true) {
+            output2 = output2.replace(/\\/g, "");
+          } else {
+            output2 = output2.replace(/\\+/g, (m2) => {
+              return m2.length % 2 === 0 ? "\\\\" : m2 ? "\\" : "";
+            });
+          }
+        }
+        if (output2 === input3 && opts.contains === true) {
+          state.output = input3;
+          return state;
+        }
+        state.output = utils.wrapOutput(output2, state, options);
+        return state;
+      }
+      while (!eos()) {
+        value = advance();
+        if (value === "\0") {
+          continue;
+        }
+        if (value === "\\") {
+          const next2 = peek();
+          if (next2 === "/" && opts.bash !== true) {
+            continue;
+          }
+          if (next2 === "." || next2 === ";") {
+            continue;
+          }
+          if (!next2) {
+            value += "\\";
+            push({ type: "text", value });
+            continue;
+          }
+          const match = /^\\+/.exec(remaining());
+          let slashes = 0;
+          if (match && match[0].length > 2) {
+            slashes = match[0].length;
+            state.index += slashes;
+            if (slashes % 2 !== 0) {
+              value += "\\";
+            }
+          }
+          if (opts.unescape === true) {
+            value = advance();
+          } else {
+            value += advance();
+          }
+          if (state.brackets === 0) {
+            push({ type: "text", value });
+            continue;
+          }
+        }
+        if (state.brackets > 0 && (value !== "]" || prev.value === "[" || prev.value === "[^")) {
+          if (opts.posix !== false && value === ":") {
+            const inner = prev.value.slice(1);
+            if (inner.includes("[")) {
+              prev.posix = true;
+              if (inner.includes(":")) {
+                const idx = prev.value.lastIndexOf("[");
+                const pre = prev.value.slice(0, idx);
+                const rest2 = prev.value.slice(idx + 2);
+                const posix3 = POSIX_REGEX_SOURCE[rest2];
+                if (posix3) {
+                  prev.value = pre + posix3;
+                  state.backtrack = true;
+                  advance();
+                  if (!bos.output && tokens.indexOf(prev) === 1) {
+                    bos.output = ONE_CHAR;
+                  }
+                  continue;
+                }
+              }
+            }
+          }
+          if (value === "[" && peek() !== ":" || value === "-" && peek() === "]") {
+            value = `\\${value}`;
+          }
+          if (value === "]" && (prev.value === "[" || prev.value === "[^")) {
+            value = `\\${value}`;
+          }
+          if (opts.posix === true && value === "!" && prev.value === "[") {
+            value = "^";
+          }
+          prev.value += value;
+          append2({ value });
+          continue;
+        }
+        if (state.quotes === 1 && value !== '"') {
+          value = utils.escapeRegex(value);
+          prev.value += value;
+          append2({ value });
+          continue;
+        }
+        if (value === '"') {
+          state.quotes = state.quotes === 1 ? 0 : 1;
+          if (opts.keepQuotes === true) {
+            push({ type: "text", value });
+          }
+          continue;
+        }
+        if (value === "(") {
+          increment2("parens");
+          push({ type: "paren", value });
+          continue;
+        }
+        if (value === ")") {
+          if (state.parens === 0 && opts.strictBrackets === true) {
+            throw new SyntaxError(syntaxError("opening", "("));
+          }
+          const extglob = extglobs[extglobs.length - 1];
+          if (extglob && state.parens === extglob.parens + 1) {
+            extglobClose(extglobs.pop());
+            continue;
+          }
+          push({ type: "paren", value, output: state.parens ? ")" : "\\)" });
+          decrement("parens");
+          continue;
+        }
+        if (value === "[") {
+          if (opts.nobracket === true || !remaining().includes("]")) {
+            if (opts.nobracket !== true && opts.strictBrackets === true) {
+              throw new SyntaxError(syntaxError("closing", "]"));
+            }
+            value = `\\${value}`;
+          } else {
+            increment2("brackets");
+          }
+          push({ type: "bracket", value });
+          continue;
+        }
+        if (value === "]") {
+          if (opts.nobracket === true || prev && prev.type === "bracket" && prev.value.length === 1) {
+            push({ type: "text", value, output: `\\${value}` });
+            continue;
+          }
+          if (state.brackets === 0) {
+            if (opts.strictBrackets === true) {
+              throw new SyntaxError(syntaxError("opening", "["));
+            }
+            push({ type: "text", value, output: `\\${value}` });
+            continue;
+          }
+          decrement("brackets");
+          const prevValue = prev.value.slice(1);
+          if (prev.posix !== true && prevValue[0] === "^" && !prevValue.includes("/")) {
+            value = `/${value}`;
+          }
+          prev.value += value;
+          append2({ value });
+          if (opts.literalBrackets === false || utils.hasRegexChars(prevValue)) {
+            continue;
+          }
+          const escaped = utils.escapeRegex(prev.value);
+          state.output = state.output.slice(0, -prev.value.length);
+          if (opts.literalBrackets === true) {
+            state.output += escaped;
+            prev.value = escaped;
+            continue;
+          }
+          prev.value = `(${capture}${escaped}|${prev.value})`;
+          state.output += prev.value;
+          continue;
+        }
+        if (value === "{" && opts.nobrace !== true) {
+          increment2("braces");
+          const open4 = {
+            type: "brace",
+            value,
+            output: "(",
+            outputIndex: state.output.length,
+            tokensIndex: state.tokens.length
+          };
+          braces.push(open4);
+          push(open4);
+          continue;
+        }
+        if (value === "}") {
+          const brace = braces[braces.length - 1];
+          if (opts.nobrace === true || !brace) {
+            push({ type: "text", value, output: value });
+            continue;
+          }
+          let output2 = ")";
+          if (brace.dots === true) {
+            const arr = tokens.slice();
+            const range = [];
+            for (let i2 = arr.length - 1; i2 >= 0; i2--) {
+              tokens.pop();
+              if (arr[i2].type === "brace") {
+                break;
+              }
+              if (arr[i2].type !== "dots") {
+                range.unshift(arr[i2].value);
+              }
+            }
+            output2 = expandRange(range, opts);
+            state.backtrack = true;
+          }
+          if (brace.comma !== true && brace.dots !== true) {
+            const out = state.output.slice(0, brace.outputIndex);
+            const toks = state.tokens.slice(brace.tokensIndex);
+            brace.value = brace.output = "\\{";
+            value = output2 = "\\}";
+            state.output = out;
+            for (const t2 of toks) {
+              state.output += t2.output || t2.value;
+            }
+          }
+          push({ type: "brace", value, output: output2 });
+          decrement("braces");
+          braces.pop();
+          continue;
+        }
+        if (value === "|") {
+          if (extglobs.length > 0) {
+            extglobs[extglobs.length - 1].conditions++;
+          }
+          push({ type: "text", value });
+          continue;
+        }
+        if (value === ",") {
+          let output2 = value;
+          const brace = braces[braces.length - 1];
+          if (brace && stack[stack.length - 1] === "braces") {
+            brace.comma = true;
+            output2 = "|";
+          }
+          push({ type: "comma", value, output: output2 });
+          continue;
+        }
+        if (value === "/") {
+          if (prev.type === "dot" && state.index === state.start + 1) {
+            state.start = state.index + 1;
+            state.consumed = "";
+            state.output = "";
+            tokens.pop();
+            prev = bos;
+            continue;
+          }
+          push({ type: "slash", value, output: SLASH_LITERAL });
+          continue;
+        }
+        if (value === ".") {
+          if (state.braces > 0 && prev.type === "dot") {
+            if (prev.value === ".") prev.output = DOT_LITERAL;
+            const brace = braces[braces.length - 1];
+            prev.type = "dots";
+            prev.output += value;
+            prev.value += value;
+            brace.dots = true;
+            continue;
+          }
+          if (state.braces + state.parens === 0 && prev.type !== "bos" && prev.type !== "slash") {
+            push({ type: "text", value, output: DOT_LITERAL });
+            continue;
+          }
+          push({ type: "dot", value, output: DOT_LITERAL });
+          continue;
+        }
+        if (value === "?") {
+          const isGroup = prev && prev.value === "(";
+          if (!isGroup && opts.noextglob !== true && peek() === "(" && peek(2) !== "?") {
+            extglobOpen("qmark", value);
+            continue;
+          }
+          if (prev && prev.type === "paren") {
+            const next2 = peek();
+            let output2 = value;
+            if (prev.value === "(" && !/[!=<:]/.test(next2) || next2 === "<" && !/<([!=]|\w+>)/.test(remaining())) {
+              output2 = `\\${value}`;
+            }
+            push({ type: "text", value, output: output2 });
+            continue;
+          }
+          if (opts.dot !== true && (prev.type === "slash" || prev.type === "bos")) {
+            push({ type: "qmark", value, output: QMARK_NO_DOT });
+            continue;
+          }
+          push({ type: "qmark", value, output: QMARK });
+          continue;
+        }
+        if (value === "!") {
+          if (opts.noextglob !== true && peek() === "(") {
+            if (peek(2) !== "?" || !/[!=<:]/.test(peek(3))) {
+              extglobOpen("negate", value);
+              continue;
+            }
+          }
+          if (opts.nonegate !== true && state.index === 0) {
+            negate();
+            continue;
+          }
+        }
+        if (value === "+") {
+          if (opts.noextglob !== true && peek() === "(" && peek(2) !== "?") {
+            extglobOpen("plus", value);
+            continue;
+          }
+          if (prev && prev.value === "(" || opts.regex === false) {
+            push({ type: "plus", value, output: PLUS_LITERAL });
+            continue;
+          }
+          if (prev && (prev.type === "bracket" || prev.type === "paren" || prev.type === "brace") || state.parens > 0) {
+            push({ type: "plus", value });
+            continue;
+          }
+          push({ type: "plus", value: PLUS_LITERAL });
+          continue;
+        }
+        if (value === "@") {
+          if (opts.noextglob !== true && peek() === "(" && peek(2) !== "?") {
+            push({ type: "at", extglob: true, value, output: "" });
+            continue;
+          }
+          push({ type: "text", value });
+          continue;
+        }
+        if (value !== "*") {
+          if (value === "$" || value === "^") {
+            value = `\\${value}`;
+          }
+          const match = REGEX_NON_SPECIAL_CHARS.exec(remaining());
+          if (match) {
+            value += match[0];
+            state.index += match[0].length;
+          }
+          push({ type: "text", value });
+          continue;
+        }
+        if (prev && (prev.type === "globstar" || prev.star === true)) {
+          prev.type = "star";
+          prev.star = true;
+          prev.value += value;
+          prev.output = star;
+          state.backtrack = true;
+          state.globstar = true;
+          consume(value);
+          continue;
+        }
+        let rest = remaining();
+        if (opts.noextglob !== true && /^\([^?]/.test(rest)) {
+          extglobOpen("star", value);
+          continue;
+        }
+        if (prev.type === "star") {
+          if (opts.noglobstar === true) {
+            consume(value);
+            continue;
+          }
+          const prior = prev.prev;
+          const before = prior.prev;
+          const isStart = prior.type === "slash" || prior.type === "bos";
+          const afterStar = before && (before.type === "star" || before.type === "globstar");
+          if (opts.bash === true && (!isStart || rest[0] && rest[0] !== "/")) {
+            push({ type: "star", value, output: "" });
+            continue;
+          }
+          const isBrace = state.braces > 0 && (prior.type === "comma" || prior.type === "brace");
+          const isExtglob = extglobs.length && (prior.type === "pipe" || prior.type === "paren");
+          if (!isStart && prior.type !== "paren" && !isBrace && !isExtglob) {
+            push({ type: "star", value, output: "" });
+            continue;
+          }
+          while (rest.slice(0, 3) === "/**") {
+            const after = input3[state.index + 4];
+            if (after && after !== "/") {
+              break;
+            }
+            rest = rest.slice(3);
+            consume("/**", 3);
+          }
+          const isEnd = eos() || state.parens > 0 && rest === ")".repeat(state.parens) && !extglobs.some((extglob) => extglob.type === "negate");
+          if (prior.type === "bos" && eos()) {
+            prev.type = "globstar";
+            prev.value += value;
+            prev.output = globstar(opts);
+            state.output = prev.output;
+            state.globstar = true;
+            consume(value);
+            continue;
+          }
+          if (prior.type === "slash" && prior.prev.type !== "bos" && !afterStar && isEnd) {
+            state.output = state.output.slice(0, -(prior.output + prev.output).length);
+            prior.output = `(?:${prior.output}`;
+            prev.type = "globstar";
+            prev.output = globstar(opts) + (opts.strictSlashes ? ")" : "|$)");
+            prev.value += value;
+            state.globstar = true;
+            state.output += prior.output + prev.output;
+            consume(value);
+            continue;
+          }
+          if (prior.type === "slash" && prior.prev.type !== "bos" && rest[0] === "/") {
+            const end = rest[1] !== void 0 ? "|$" : "";
+            state.output = state.output.slice(0, -(prior.output + prev.output).length);
+            prior.output = `(?:${prior.output}`;
+            prev.type = "globstar";
+            prev.output = `${globstar(opts)}${SLASH_LITERAL}|${SLASH_LITERAL}${end})`;
+            prev.value += value;
+            state.output += prior.output + prev.output;
+            state.globstar = true;
+            consume(value + advance());
+            push({ type: "slash", value: "/", output: "" });
+            continue;
+          }
+          if (prior.type === "bos" && rest[0] === "/") {
+            prev.type = "globstar";
+            prev.value += value;
+            prev.output = `(?:^|${SLASH_LITERAL}|${globstar(opts)}${SLASH_LITERAL})`;
+            state.output = prev.output;
+            state.globstar = true;
+            consume(value + advance());
+            push({ type: "slash", value: "/", output: "" });
+            continue;
+          }
+          state.output = state.output.slice(0, -prev.output.length);
+          prev.type = "globstar";
+          prev.output = globstar(opts);
+          prev.value += value;
+          state.output += prev.output;
+          state.globstar = true;
+          consume(value);
+          continue;
+        }
+        const token = { type: "star", value, output: star };
+        if (opts.bash === true) {
+          token.output = ".*?";
+          if (prev.type === "bos" || prev.type === "slash") {
+            token.output = nodot + token.output;
+          }
+          push(token);
+          continue;
+        }
+        if (prev && (prev.type === "bracket" || prev.type === "paren") && opts.regex === true) {
+          token.output = value;
+          push(token);
+          continue;
+        }
+        if (state.index === state.start || prev.type === "slash" || prev.type === "dot") {
+          if (prev.type === "dot") {
+            state.output += NO_DOT_SLASH;
+            prev.output += NO_DOT_SLASH;
+          } else if (opts.dot === true) {
+            state.output += NO_DOTS_SLASH;
+            prev.output += NO_DOTS_SLASH;
+          } else {
+            state.output += nodot;
+            prev.output += nodot;
+          }
+          if (peek() !== "*") {
+            state.output += ONE_CHAR;
+            prev.output += ONE_CHAR;
+          }
+        }
+        push(token);
+      }
+      while (state.brackets > 0) {
+        if (opts.strictBrackets === true) throw new SyntaxError(syntaxError("closing", "]"));
+        state.output = utils.escapeLast(state.output, "[");
+        decrement("brackets");
+      }
+      while (state.parens > 0) {
+        if (opts.strictBrackets === true) throw new SyntaxError(syntaxError("closing", ")"));
+        state.output = utils.escapeLast(state.output, "(");
+        decrement("parens");
+      }
+      while (state.braces > 0) {
+        if (opts.strictBrackets === true) throw new SyntaxError(syntaxError("closing", "}"));
+        state.output = utils.escapeLast(state.output, "{");
+        decrement("braces");
+      }
+      if (opts.strictSlashes !== true && (prev.type === "star" || prev.type === "bracket")) {
+        push({ type: "maybe_slash", value: "", output: `${SLASH_LITERAL}?` });
+      }
+      if (state.backtrack === true) {
+        state.output = "";
+        for (const token of state.tokens) {
+          state.output += token.output != null ? token.output : token.value;
+          if (token.suffix) {
+            state.output += token.suffix;
+          }
+        }
+      }
+      return state;
+    };
+    parse7.fastpaths = (input3, options) => {
+      const opts = { ...options };
+      const max = typeof opts.maxLength === "number" ? Math.min(MAX_LENGTH, opts.maxLength) : MAX_LENGTH;
+      const len = input3.length;
+      if (len > max) {
+        throw new SyntaxError(`Input length: ${len}, exceeds maximum allowed length: ${max}`);
+      }
+      input3 = REPLACEMENTS[input3] || input3;
+      const {
+        DOT_LITERAL,
+        SLASH_LITERAL,
+        ONE_CHAR,
+        DOTS_SLASH,
+        NO_DOT,
+        NO_DOTS,
+        NO_DOTS_SLASH,
+        STAR,
+        START_ANCHOR
+      } = constants3.globChars(opts.windows);
+      const nodot = opts.dot ? NO_DOTS : NO_DOT;
+      const slashDot = opts.dot ? NO_DOTS_SLASH : NO_DOT;
+      const capture = opts.capture ? "" : "?:";
+      const state = { negated: false, prefix: "" };
+      let star = opts.bash === true ? ".*?" : STAR;
+      if (opts.capture) {
+        star = `(${star})`;
+      }
+      const globstar = (opts2) => {
+        if (opts2.noglobstar === true) return star;
+        return `(${capture}(?:(?!${START_ANCHOR}${opts2.dot ? DOTS_SLASH : DOT_LITERAL}).)*?)`;
+      };
+      const create = (str) => {
+        switch (str) {
+          case "*":
+            return `${nodot}${ONE_CHAR}${star}`;
+          case ".*":
+            return `${DOT_LITERAL}${ONE_CHAR}${star}`;
+          case "*.*":
+            return `${nodot}${star}${DOT_LITERAL}${ONE_CHAR}${star}`;
+          case "*/*":
+            return `${nodot}${star}${SLASH_LITERAL}${ONE_CHAR}${slashDot}${star}`;
+          case "**":
+            return nodot + globstar(opts);
+          case "**/*":
+            return `(?:${nodot}${globstar(opts)}${SLASH_LITERAL})?${slashDot}${ONE_CHAR}${star}`;
+          case "**/*.*":
+            return `(?:${nodot}${globstar(opts)}${SLASH_LITERAL})?${slashDot}${star}${DOT_LITERAL}${ONE_CHAR}${star}`;
+          case "**/.*":
+            return `(?:${nodot}${globstar(opts)}${SLASH_LITERAL})?${DOT_LITERAL}${ONE_CHAR}${star}`;
+          default: {
+            const match = /^(.*?)\.(\w+)$/.exec(str);
+            if (!match) return;
+            const source2 = create(match[1]);
+            if (!source2) return;
+            return source2 + DOT_LITERAL + match[2];
+          }
+        }
+      };
+      const output2 = utils.removePrefix(input3, state);
+      let source = create(output2);
+      if (source && opts.strictSlashes !== true) {
+        source += `${SLASH_LITERAL}?`;
+      }
+      return source;
+    };
+    module2.exports = parse7;
+  }
+});
+
+// node_modules/picomatch/lib/picomatch.js
+var require_picomatch = __commonJS({
+  "node_modules/picomatch/lib/picomatch.js"(exports, module2) {
+    "use strict";
+    var scan = require_scan();
+    var parse7 = require_parse2();
+    var utils = require_utils2();
+    var constants3 = require_constants6();
+    var isObject2 = (val) => val && typeof val === "object" && !Array.isArray(val);
+    var picomatch2 = (glob2, options, returnState = false) => {
+      if (Array.isArray(glob2)) {
+        const fns = glob2.map((input3) => picomatch2(input3, options, returnState));
+        const arrayMatcher = (str) => {
+          for (const isMatch of fns) {
+            const state2 = isMatch(str);
+            if (state2) return state2;
+          }
+          return false;
+        };
+        return arrayMatcher;
+      }
+      const isState = isObject2(glob2) && glob2.tokens && glob2.input;
+      if (glob2 === "" || typeof glob2 !== "string" && !isState) {
+        throw new TypeError("Expected pattern to be a non-empty string");
+      }
+      const opts = options || {};
+      const posix3 = opts.windows;
+      const regex = isState ? picomatch2.compileRe(glob2, options) : picomatch2.makeRe(glob2, options, false, true);
+      const state = regex.state;
+      delete regex.state;
+      let isIgnored = () => false;
+      if (opts.ignore) {
+        const ignoreOpts = { ...options, ignore: null, onMatch: null, onResult: null };
+        isIgnored = picomatch2(opts.ignore, ignoreOpts, returnState);
+      }
+      const matcher = (input3, returnObject = false) => {
+        const { isMatch, match, output: output2 } = picomatch2.test(input3, regex, options, { glob: glob2, posix: posix3 });
+        const result = { glob: glob2, state, regex, posix: posix3, input: input3, output: output2, match, isMatch };
+        if (typeof opts.onResult === "function") {
+          opts.onResult(result);
+        }
+        if (isMatch === false) {
+          result.isMatch = false;
+          return returnObject ? result : false;
+        }
+        if (isIgnored(input3)) {
+          if (typeof opts.onIgnore === "function") {
+            opts.onIgnore(result);
+          }
+          result.isMatch = false;
+          return returnObject ? result : false;
+        }
+        if (typeof opts.onMatch === "function") {
+          opts.onMatch(result);
+        }
+        return returnObject ? result : true;
+      };
+      if (returnState) {
+        matcher.state = state;
+      }
+      return matcher;
+    };
+    picomatch2.test = (input3, regex, options, { glob: glob2, posix: posix3 } = {}) => {
+      if (typeof input3 !== "string") {
+        throw new TypeError("Expected input to be a string");
+      }
+      if (input3 === "") {
+        return { isMatch: false, output: "" };
+      }
+      const opts = options || {};
+      const format3 = opts.format || (posix3 ? utils.toPosixSlashes : null);
+      let match = input3 === glob2;
+      let output2 = match && format3 ? format3(input3) : input3;
+      if (match === false) {
+        output2 = format3 ? format3(input3) : input3;
+        match = output2 === glob2;
+      }
+      if (match === false || opts.capture === true) {
+        if (opts.matchBase === true || opts.basename === true) {
+          match = picomatch2.matchBase(input3, regex, options, posix3);
+        } else {
+          match = regex.exec(output2);
+        }
+      }
+      return { isMatch: Boolean(match), match, output: output2 };
+    };
+    picomatch2.matchBase = (input3, glob2, options, posix3 = options && options.windows) => {
+      const regex = glob2 instanceof RegExp ? glob2 : picomatch2.makeRe(glob2, options);
+      return regex.test(utils.basename(input3, { windows: posix3 }));
+    };
+    picomatch2.isMatch = (str, patterns, options) => picomatch2(patterns, options)(str);
+    picomatch2.parse = (pattern, options) => {
+      if (Array.isArray(pattern)) return pattern.map((p) => picomatch2.parse(p, options));
+      return parse7(pattern, { ...options, fastpaths: false });
+    };
+    picomatch2.scan = (input3, options) => scan(input3, options);
+    picomatch2.compileRe = (state, options, returnOutput = false, returnState = false) => {
+      if (returnOutput === true) {
+        return state.output;
+      }
+      const opts = options || {};
+      const prepend = opts.contains ? "" : "^";
+      const append2 = opts.contains ? "" : "$";
+      let source = `${prepend}(?:${state.output})${append2}`;
+      if (state && state.negated === true) {
+        source = `^(?!${source}).*$`;
+      }
+      const regex = picomatch2.toRegex(source, options);
+      if (returnState === true) {
+        regex.state = state;
+      }
+      return regex;
+    };
+    picomatch2.makeRe = (input3, options = {}, returnOutput = false, returnState = false) => {
+      if (!input3 || typeof input3 !== "string") {
+        throw new TypeError("Expected a non-empty string");
+      }
+      let parsed = { negated: false, fastpaths: true };
+      if (options.fastpaths !== false && (input3[0] === "." || input3[0] === "*")) {
+        parsed.output = parse7.fastpaths(input3, options);
+      }
+      if (!parsed.output) {
+        parsed = parse7(input3, options);
+      }
+      return picomatch2.compileRe(parsed, options, returnOutput, returnState);
+    };
+    picomatch2.toRegex = (source, options) => {
+      try {
+        const opts = options || {};
+        return new RegExp(source, opts.flags || (opts.nocase ? "i" : ""));
+      } catch (err) {
+        if (options && options.debug === true) throw err;
+        return /$^/;
+      }
+    };
+    picomatch2.constants = constants3;
+    module2.exports = picomatch2;
+  }
+});
+
+// node_modules/picomatch/index.js
+var require_picomatch2 = __commonJS({
+  "node_modules/picomatch/index.js"(exports, module2) {
+    "use strict";
+    var pico = require_picomatch();
+    var utils = require_utils2();
+    function picomatch2(glob2, options, returnState = false) {
+      if (options && (options.windows === null || options.windows === void 0)) {
+        options = { ...options, windows: utils.isWindows() };
+      }
+      return pico(glob2, options, returnState);
+    }
+    Object.assign(picomatch2, pico);
+    module2.exports = picomatch2;
+  }
+});
+
 // node_modules/yaml/dist/nodes/identity.js
 var require_identity = __commonJS({
   "node_modules/yaml/dist/nodes/identity.js"(exports) {
@@ -27315,2508 +29091,6 @@ var require_dist = __commonJS({
   }
 });
 
-// node_modules/isexe/windows.js
-var require_windows = __commonJS({
-  "node_modules/isexe/windows.js"(exports, module2) {
-    module2.exports = isexe;
-    isexe.sync = sync2;
-    var fs5 = __require("fs");
-    function checkPathExt(path8, options) {
-      var pathext = options.pathExt !== void 0 ? options.pathExt : process.env.PATHEXT;
-      if (!pathext) {
-        return true;
-      }
-      pathext = pathext.split(";");
-      if (pathext.indexOf("") !== -1) {
-        return true;
-      }
-      for (var i2 = 0; i2 < pathext.length; i2++) {
-        var p = pathext[i2].toLowerCase();
-        if (p && path8.substr(-p.length).toLowerCase() === p) {
-          return true;
-        }
-      }
-      return false;
-    }
-    function checkStat(stat4, path8, options) {
-      if (!stat4.isSymbolicLink() && !stat4.isFile()) {
-        return false;
-      }
-      return checkPathExt(path8, options);
-    }
-    function isexe(path8, options, cb) {
-      fs5.stat(path8, function(er, stat4) {
-        cb(er, er ? false : checkStat(stat4, path8, options));
-      });
-    }
-    function sync2(path8, options) {
-      return checkStat(fs5.statSync(path8), path8, options);
-    }
-  }
-});
-
-// node_modules/isexe/mode.js
-var require_mode = __commonJS({
-  "node_modules/isexe/mode.js"(exports, module2) {
-    module2.exports = isexe;
-    isexe.sync = sync2;
-    var fs5 = __require("fs");
-    function isexe(path8, options, cb) {
-      fs5.stat(path8, function(er, stat4) {
-        cb(er, er ? false : checkStat(stat4, options));
-      });
-    }
-    function sync2(path8, options) {
-      return checkStat(fs5.statSync(path8), options);
-    }
-    function checkStat(stat4, options) {
-      return stat4.isFile() && checkMode(stat4, options);
-    }
-    function checkMode(stat4, options) {
-      var mod = stat4.mode;
-      var uid = stat4.uid;
-      var gid = stat4.gid;
-      var myUid = options.uid !== void 0 ? options.uid : process.getuid && process.getuid();
-      var myGid = options.gid !== void 0 ? options.gid : process.getgid && process.getgid();
-      var u3 = parseInt("100", 8);
-      var g = parseInt("010", 8);
-      var o = parseInt("001", 8);
-      var ug = u3 | g;
-      var ret = mod & o || mod & g && gid === myGid || mod & u3 && uid === myUid || mod & ug && myUid === 0;
-      return ret;
-    }
-  }
-});
-
-// node_modules/isexe/index.js
-var require_isexe = __commonJS({
-  "node_modules/isexe/index.js"(exports, module2) {
-    var fs5 = __require("fs");
-    var core;
-    if (process.platform === "win32" || global.TESTING_WINDOWS) {
-      core = require_windows();
-    } else {
-      core = require_mode();
-    }
-    module2.exports = isexe;
-    isexe.sync = sync2;
-    function isexe(path8, options, cb) {
-      if (typeof options === "function") {
-        cb = options;
-        options = {};
-      }
-      if (!cb) {
-        if (typeof Promise !== "function") {
-          throw new TypeError("callback not provided");
-        }
-        return new Promise(function(resolve9, reject) {
-          isexe(path8, options || {}, function(er, is) {
-            if (er) {
-              reject(er);
-            } else {
-              resolve9(is);
-            }
-          });
-        });
-      }
-      core(path8, options || {}, function(er, is) {
-        if (er) {
-          if (er.code === "EACCES" || options && options.ignoreErrors) {
-            er = null;
-            is = false;
-          }
-        }
-        cb(er, is);
-      });
-    }
-    function sync2(path8, options) {
-      try {
-        return core.sync(path8, options || {});
-      } catch (er) {
-        if (options && options.ignoreErrors || er.code === "EACCES") {
-          return false;
-        } else {
-          throw er;
-        }
-      }
-    }
-  }
-});
-
-// node_modules/which/which.js
-var require_which = __commonJS({
-  "node_modules/which/which.js"(exports, module2) {
-    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys";
-    var path8 = __require("path");
-    var COLON = isWindows ? ";" : ":";
-    var isexe = require_isexe();
-    var getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" });
-    var getPathInfo = (cmd, opt) => {
-      const colon = opt.colon || COLON;
-      const pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
-        // windows always checks the cwd first
-        ...isWindows ? [process.cwd()] : [],
-        ...(opt.path || process.env.PATH || /* istanbul ignore next: very unusual */
-        "").split(colon)
-      ];
-      const pathExtExe = isWindows ? opt.pathExt || process.env.PATHEXT || ".EXE;.CMD;.BAT;.COM" : "";
-      const pathExt = isWindows ? pathExtExe.split(colon) : [""];
-      if (isWindows) {
-        if (cmd.indexOf(".") !== -1 && pathExt[0] !== "")
-          pathExt.unshift("");
-      }
-      return {
-        pathEnv,
-        pathExt,
-        pathExtExe
-      };
-    };
-    var which2 = (cmd, opt, cb) => {
-      if (typeof opt === "function") {
-        cb = opt;
-        opt = {};
-      }
-      if (!opt)
-        opt = {};
-      const { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt);
-      const found = [];
-      const step = (i2) => new Promise((resolve9, reject) => {
-        if (i2 === pathEnv.length)
-          return opt.all && found.length ? resolve9(found) : reject(getNotFoundError(cmd));
-        const ppRaw = pathEnv[i2];
-        const pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw;
-        const pCmd = path8.join(pathPart, cmd);
-        const p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
-        resolve9(subStep(p, i2, 0));
-      });
-      const subStep = (p, i2, ii) => new Promise((resolve9, reject) => {
-        if (ii === pathExt.length)
-          return resolve9(step(i2 + 1));
-        const ext = pathExt[ii];
-        isexe(p + ext, { pathExt: pathExtExe }, (er, is) => {
-          if (!er && is) {
-            if (opt.all)
-              found.push(p + ext);
-            else
-              return resolve9(p + ext);
-          }
-          return resolve9(subStep(p, i2, ii + 1));
-        });
-      });
-      return cb ? step(0).then((res) => cb(null, res), cb) : step(0);
-    };
-    var whichSync = (cmd, opt) => {
-      opt = opt || {};
-      const { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt);
-      const found = [];
-      for (let i2 = 0; i2 < pathEnv.length; i2++) {
-        const ppRaw = pathEnv[i2];
-        const pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw;
-        const pCmd = path8.join(pathPart, cmd);
-        const p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
-        for (let j = 0; j < pathExt.length; j++) {
-          const cur = p + pathExt[j];
-          try {
-            const is = isexe.sync(cur, { pathExt: pathExtExe });
-            if (is) {
-              if (opt.all)
-                found.push(cur);
-              else
-                return cur;
-            }
-          } catch (ex) {
-          }
-        }
-      }
-      if (opt.all && found.length)
-        return found;
-      if (opt.nothrow)
-        return null;
-      throw getNotFoundError(cmd);
-    };
-    module2.exports = which2;
-    which2.sync = whichSync;
-  }
-});
-
-// node_modules/path-key/index.js
-var require_path_key = __commonJS({
-  "node_modules/path-key/index.js"(exports, module2) {
-    "use strict";
-    var pathKey = (options = {}) => {
-      const environment = options.env || process.env;
-      const platform3 = options.platform || process.platform;
-      if (platform3 !== "win32") {
-        return "PATH";
-      }
-      return Object.keys(environment).reverse().find((key) => key.toUpperCase() === "PATH") || "Path";
-    };
-    module2.exports = pathKey;
-    module2.exports.default = pathKey;
-  }
-});
-
-// node_modules/cross-spawn/lib/util/resolveCommand.js
-var require_resolveCommand = __commonJS({
-  "node_modules/cross-spawn/lib/util/resolveCommand.js"(exports, module2) {
-    "use strict";
-    var path8 = __require("path");
-    var which2 = require_which();
-    var getPathKey = require_path_key();
-    function getPathExt(env2) {
-      const key = Object.keys(env2).find((name) => name.toUpperCase() === "PATHEXT");
-      return key ? env2[key] : void 0;
-    }
-    function resolveCommandAttempt(parsed, withoutPathExt) {
-      const env2 = parsed.options.env || process.env;
-      const cwd = process.cwd();
-      const hasCustomCwd = parsed.options.cwd != null;
-      const shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
-      if (shouldSwitchCwd) {
-        try {
-          process.chdir(parsed.options.cwd);
-        } catch (err) {
-        }
-      }
-      let resolved;
-      try {
-        resolved = which2.sync(parsed.command, {
-          path: env2[getPathKey({ env: env2 })],
-          pathExt: withoutPathExt ? path8.delimiter : getPathExt(env2)
-        });
-      } catch (e) {
-      } finally {
-        if (shouldSwitchCwd) {
-          process.chdir(cwd);
-        }
-      }
-      if (resolved) {
-        resolved = path8.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved);
-      }
-      return resolved;
-    }
-    function resolveCommand(parsed) {
-      return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, true);
-    }
-    module2.exports = resolveCommand;
-  }
-});
-
-// node_modules/cross-spawn/lib/util/escape.js
-var require_escape = __commonJS({
-  "node_modules/cross-spawn/lib/util/escape.js"(exports, module2) {
-    "use strict";
-    var metaCharsRegExp = /([()\][!^"`<>&|;, *?])/g;
-    var lineBreakRegExp = /[\r\n]/;
-    function assertNoLineBreaks(arg) {
-      if (lineBreakRegExp.test(arg)) {
-        throw new TypeError("The command and its arguments cannot contain line breaks when executed through cmd.exe");
-      }
-    }
-    function escapePercent(arg) {
-      return arg.replace(/%/g, "%%cd:~,%");
-    }
-    function quoteArgument(arg, escapedQuote) {
-      let quoted = '"';
-      let backslashes = 0;
-      for (const char of arg) {
-        if (char === "\\") {
-          backslashes += 1;
-          continue;
-        }
-        if (char === '"') {
-          quoted += "\\".repeat(backslashes * 2) + escapedQuote;
-        } else {
-          quoted += "\\".repeat(backslashes) + char;
-        }
-        backslashes = 0;
-      }
-      return `${quoted}${"\\".repeat(backslashes * 2)}"`;
-    }
-    function escapeCommand(arg) {
-      assertNoLineBreaks(arg);
-      return `"${escapePercent(arg)}"`;
-    }
-    function escapeArgument(arg) {
-      arg = `${arg}`;
-      assertNoLineBreaks(arg);
-      arg = quoteArgument(arg, '\\"');
-      arg = escapePercent(arg.replace(metaCharsRegExp, "^$1"));
-      return arg;
-    }
-    function escapeBatchCommand(arg) {
-      assertNoLineBreaks(arg);
-      return `"${escapePercent(arg)}"`;
-    }
-    function escapeBatchArgument(arg) {
-      arg = `${arg}`;
-      assertNoLineBreaks(arg);
-      return escapePercent(quoteArgument(arg, '""'));
-    }
-    module2.exports.command = escapeCommand;
-    module2.exports.argument = escapeArgument;
-    module2.exports.batchCommand = escapeBatchCommand;
-    module2.exports.batchArgument = escapeBatchArgument;
-  }
-});
-
-// node_modules/shebang-regex/index.js
-var require_shebang_regex = __commonJS({
-  "node_modules/shebang-regex/index.js"(exports, module2) {
-    "use strict";
-    module2.exports = /^#!(.*)/;
-  }
-});
-
-// node_modules/shebang-command/index.js
-var require_shebang_command = __commonJS({
-  "node_modules/shebang-command/index.js"(exports, module2) {
-    "use strict";
-    var shebangRegex = require_shebang_regex();
-    module2.exports = (string4 = "") => {
-      const match = string4.match(shebangRegex);
-      if (!match) {
-        return null;
-      }
-      const [path8, argument] = match[0].replace(/#! ?/, "").split(" ");
-      const binary = path8.split("/").pop();
-      if (binary === "env") {
-        return argument;
-      }
-      return argument ? `${binary} ${argument}` : binary;
-    };
-  }
-});
-
-// node_modules/cross-spawn/lib/util/readShebang.js
-var require_readShebang = __commonJS({
-  "node_modules/cross-spawn/lib/util/readShebang.js"(exports, module2) {
-    "use strict";
-    var fs5 = __require("fs");
-    var shebangCommand = require_shebang_command();
-    function readShebang(command2) {
-      const size = 150;
-      const buffer = Buffer.alloc(size);
-      let fd;
-      try {
-        fd = fs5.openSync(command2, "r");
-        fs5.readSync(fd, buffer, 0, size, 0);
-      } catch (e) {
-      } finally {
-        if (fd !== void 0) {
-          try {
-            fs5.closeSync(fd);
-          } catch (e) {
-          }
-        }
-      }
-      return shebangCommand(buffer.toString());
-    }
-    module2.exports = readShebang;
-  }
-});
-
-// node_modules/cross-spawn/lib/parse.js
-var require_parse2 = __commonJS({
-  "node_modules/cross-spawn/lib/parse.js"(exports, module2) {
-    "use strict";
-    var path8 = __require("path");
-    var resolveCommand = require_resolveCommand();
-    var escape = require_escape();
-    var readShebang = require_readShebang();
-    var isWin2 = process.platform === "win32";
-    var isExecutableRegExp = /\.(?:com|exe)$/i;
-    var isBatchFileRegExp = /\.(?:bat|cmd)$/i;
-    var trailingDotsAndSpacesRegExp = /[.\s]+$/;
-    function detectShebang(parsed) {
-      parsed.file = resolveCommand(parsed);
-      const shebang = parsed.file && readShebang(parsed.file);
-      if (shebang) {
-        parsed.args.unshift(parsed.file);
-        parsed.command = shebang;
-        return resolveCommand(parsed);
-      }
-      return parsed.file;
-    }
-    function isBatchFile(parsed, commandFile) {
-      if (commandFile) {
-        return isBatchFileRegExp.test(commandFile.replace(trailingDotsAndSpacesRegExp, ""));
-      }
-      const command2 = parsed.command.replace(trailingDotsAndSpacesRegExp, "");
-      const file2 = command2 !== parsed.command ? resolveCommand(Object.assign({}, parsed, { command: command2 })) : null;
-      return isBatchFileRegExp.test(file2 || command2);
-    }
-    function parseNonShell(parsed) {
-      if (!isWin2) {
-        return parsed;
-      }
-      parsed.command = parsed.command.replace(/"/g, "");
-      const commandFile = detectShebang(parsed);
-      const needsShell = !isExecutableRegExp.test(commandFile);
-      if (parsed.options.forceShell || needsShell) {
-        parsed.command = path8.normalize(parsed.command);
-        if (isBatchFile(parsed, commandFile)) {
-          parsed.command = escape.batchCommand(commandFile ? path8.normalize(commandFile) : parsed.command);
-          parsed.args = parsed.args.map((arg) => escape.batchArgument(arg));
-        } else {
-          parsed.command = escape.command(parsed.command);
-          parsed.args = parsed.args.map((arg) => escape.argument(arg));
-        }
-        const shellCommand = [parsed.command].concat(parsed.args).join(" ");
-        parsed.args = ["/d", "/e:on", "/v:off", "/s", "/c", `"${shellCommand}"`];
-        parsed.command = process.env.comspec || "cmd.exe";
-        parsed.options.windowsVerbatimArguments = true;
-      }
-      return parsed;
-    }
-    function parse7(command2, args, options) {
-      if (args && !Array.isArray(args)) {
-        options = args;
-        args = null;
-      }
-      args = args ? args.slice(0) : [];
-      options = Object.assign({}, options);
-      const parsed = {
-        command: command2,
-        args,
-        options,
-        file: void 0,
-        original: {
-          command: command2,
-          args
-        }
-      };
-      return options.shell ? parsed : parseNonShell(parsed);
-    }
-    module2.exports = parse7;
-  }
-});
-
-// node_modules/cross-spawn/lib/enoent.js
-var require_enoent = __commonJS({
-  "node_modules/cross-spawn/lib/enoent.js"(exports, module2) {
-    "use strict";
-    var isWin2 = process.platform === "win32";
-    function notFoundError(original, syscall) {
-      return Object.assign(new Error(`${syscall} ${original.command} ENOENT`), {
-        code: "ENOENT",
-        errno: "ENOENT",
-        syscall: `${syscall} ${original.command}`,
-        path: original.command,
-        spawnargs: original.args
-      });
-    }
-    function hookChildProcess(cp, parsed) {
-      if (!isWin2) {
-        return;
-      }
-      const originalEmit = cp.emit;
-      cp.emit = function(name, arg1) {
-        if (name === "exit") {
-          const err = verifyENOENT(arg1, parsed);
-          if (err) {
-            return originalEmit.call(cp, "error", err);
-          }
-        }
-        return originalEmit.apply(cp, arguments);
-      };
-    }
-    function verifyENOENT(status2, parsed) {
-      if (isWin2 && status2 === 1 && !parsed.file) {
-        return notFoundError(parsed.original, "spawn");
-      }
-      return null;
-    }
-    function verifyENOENTSync(status2, parsed) {
-      if (isWin2 && status2 === 1 && !parsed.file) {
-        return notFoundError(parsed.original, "spawnSync");
-      }
-      return null;
-    }
-    module2.exports = {
-      hookChildProcess,
-      verifyENOENT,
-      verifyENOENTSync,
-      notFoundError
-    };
-  }
-});
-
-// node_modules/cross-spawn/index.js
-var require_cross_spawn = __commonJS({
-  "node_modules/cross-spawn/index.js"(exports, module2) {
-    "use strict";
-    var cp = __require("child_process");
-    var parse7 = require_parse2();
-    var enoent = require_enoent();
-    function spawn3(command2, args, options) {
-      const parsed = parse7(command2, args, options);
-      const spawned = cp.spawn(parsed.command, parsed.args, parsed.options);
-      enoent.hookChildProcess(spawned, parsed);
-      return spawned;
-    }
-    function spawnSync(command2, args, options) {
-      const parsed = parse7(command2, args, options);
-      const result = cp.spawnSync(parsed.command, parsed.args, parsed.options);
-      result.error = result.error || enoent.verifyENOENTSync(result.status, parsed);
-      return result;
-    }
-    module2.exports = spawn3;
-    module2.exports.spawn = spawn3;
-    module2.exports.sync = spawnSync;
-    module2.exports._parse = parse7;
-    module2.exports._enoent = enoent;
-  }
-});
-
-// require("../dist/**/*/ctrlc-windows.node") in node_modules/ctrlc-windows/lib/index.js
-var globRequire_dist_ctrlc_windows_node;
-var init_ = __esm({
-  'require("../dist/**/*/ctrlc-windows.node") in node_modules/ctrlc-windows/lib/index.js'() {
-    globRequire_dist_ctrlc_windows_node = __glob({
-      "../dist/arm64/ctrlc-windows.node": () => __require("./ctrlc-windows-P2XK3PAJ.node"),
-      "../dist/x64/ctrlc-windows.node": () => __require("./ctrlc-windows-MXGHUNWG.node")
-    });
-  }
-});
-
-// node_modules/ctrlc-windows/lib/posix.js
-var require_posix = __commonJS({
-  "node_modules/ctrlc-windows/lib/posix.js"(exports, module2) {
-    module2.exports = {
-      ctrlc() {
-        let error63 = new Error("tried to invoke windows-specific ctrlc on a non-windows platform");
-        error63.name = "PlatformError";
-        throw error63;
-      }
-    };
-  }
-});
-
-// node_modules/ctrlc-windows/lib/index.js
-var require_lib2 = __commonJS({
-  "node_modules/ctrlc-windows/lib/index.js"(exports, module2) {
-    init_();
-    var { platform: platform3, arch: arch2 } = __require("os");
-    var { join: join6 } = __require("path");
-    var archDistDirName = arch2() === "arm64" ? "arm64" : "x64";
-    var native = platform3() === "win32" ? globRequire_dist_ctrlc_windows_node(`../dist/${archDistDirName}/ctrlc-windows.node`) : require_posix();
-    module2.exports = {
-      ctrlc(pid) {
-        try {
-          if (process.kill(pid, 0)) {
-            const processKillerPath = join6(__dirname, "..", `dist/${archDistDirName}/process-killer.exe`);
-            native.ctrlc(pid, processKillerPath);
-          }
-        } catch (error63) {
-          if (error63.code !== "ESRCH") {
-            throw error63;
-          }
-        }
-      }
-    };
-  }
-});
-
-// node_modules/shellwords-ts/dist/shellwords.js
-var require_shellwords = __commonJS({
-  "node_modules/shellwords-ts/dist/shellwords.js"(exports) {
-    "use strict";
-    var __makeTemplateObject = exports && exports.__makeTemplateObject || function(cooked, raw) {
-      if (Object.defineProperty) {
-        Object.defineProperty(cooked, "raw", { value: raw });
-      } else {
-        cooked.raw = raw;
-      }
-      return cooked;
-    };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.join = exports.escape = exports.split = void 0;
-    function scan(line, pattern, callback2) {
-      var result = "";
-      var match;
-      while (!!line.length) {
-        match = line.match(pattern);
-        if (match) {
-          result += line.slice(0, match.index);
-          result += callback2(match);
-          line = line.slice(match.index + match[0].length);
-        } else {
-          result += line;
-          line = "";
-        }
-      }
-      return result;
-    }
-    function rgx(tmplObj) {
-      var regexText = tmplObj.raw[0];
-      var wsrgx = /^\s+|\s+\n|\s*#[\s\S]*?\n|\n/gm;
-      var txt2 = regexText.replace(wsrgx, "");
-      return new RegExp(txt2, "m");
-    }
-    var SHELL_PARSE_REGEX = rgx(templateObject_1 || (templateObject_1 = __makeTemplateObject([`
-s*                     # Leading whitespace
-(?=(                      # Mimic "(?>)" -> http://blog.stevenlevithan.com/archives/mimic-atomic-groups
-  ([^s\\'"]+)          # Normal words
-  |                       #
-  '([^']*)'              # Stuff in single quotes
-  |                       #
-  "((?:[^"\\]|\\.)*)"    # Stuff in double quotes
-  |                       #
-  (\\.?)                  # Escaped character
-  |                       #
-  (S)                    # Garbage
-))1                      #
-(s|$)?                 # Seperator
-`], [`
-\\s*                     # Leading whitespace
-(?=(                      # Mimic "(?>)" -> http://blog.stevenlevithan.com/archives/mimic-atomic-groups
-  ([^\\s\\\\\\'\\"]+)          # Normal words
-  |                       #
-  '([^\\']*)'              # Stuff in single quotes
-  |                       #
-  "((?:[^\\"\\\\]|\\\\.)*)"    # Stuff in double quotes
-  |                       #
-  (\\\\.?)                  # Escaped character
-  |                       #
-  (\\S)                    # Garbage
-))\\1                      #
-(\\s|$)?                 # Seperator
-`])));
-    function split(line, callback2) {
-      var words = [];
-      var field = "";
-      var rawParsed = "";
-      scan(line, SHELL_PARSE_REGEX, function(match) {
-        var raw = match[0], word = match[2], sq = match[3], dq = match[4], esc2 = match[5], garbage = match[6], separator = match[7];
-        if ("string" === typeof garbage) {
-          throw new Error("Unmatched quote");
-        }
-        rawParsed += raw;
-        field += word || sq || dq && dq.replace(/\\([$`"\\\n])/g, "$1") || (esc2 || "").replace(/\\(.)/g, "$1");
-        if ("string" === typeof separator || "" === sq || "" === dq) {
-          words.push(field);
-          if ("function" === typeof callback2) {
-            callback2(rawParsed);
-          }
-          rawParsed = "";
-          return field = "";
-        }
-      });
-      if (field) {
-        words.push(field);
-        if ("function" === typeof callback2) {
-          callback2(rawParsed);
-        }
-      }
-      return words;
-    }
-    exports.split = split;
-    function escape(raw) {
-      if (!raw) {
-        return "''";
-      }
-      return raw.replace(/[^A-Za-z0-9_\-.,:+\/@\n]/g, "\\$&").replace(/\n/g, "'\n'");
-    }
-    exports.escape = escape;
-    function join6(strings) {
-      var results = [];
-      for (var _i = 0, strings_1 = strings; _i < strings_1.length; _i++) {
-        var s = strings_1[_i];
-        results.push(escape(s));
-      }
-      return results.join(" ");
-    }
-    exports.join = join6;
-    var Shellwords = /* @__PURE__ */ (function() {
-      function Shellwords2() {
-        this.split = split;
-        this.escape = escape;
-        this.join = join6;
-      }
-      return Shellwords2;
-    })();
-    exports.default = new Shellwords();
-    var templateObject_1;
-  }
-});
-
-// node_modules/picomatch/lib/constants.js
-var require_constants6 = __commonJS({
-  "node_modules/picomatch/lib/constants.js"(exports, module2) {
-    "use strict";
-    var WIN_SLASH = "\\\\/";
-    var WIN_NO_SLASH = `[^${WIN_SLASH}]`;
-    var DEFAULT_MAX_EXTGLOB_RECURSION = 0;
-    var DOT_LITERAL = "\\.";
-    var PLUS_LITERAL = "\\+";
-    var QMARK_LITERAL = "\\?";
-    var SLASH_LITERAL = "\\/";
-    var ONE_CHAR = "(?=.)";
-    var QMARK = "[^/]";
-    var END_ANCHOR = `(?:${SLASH_LITERAL}|$)`;
-    var START_ANCHOR = `(?:^|${SLASH_LITERAL})`;
-    var DOTS_SLASH = `${DOT_LITERAL}{1,2}${END_ANCHOR}`;
-    var NO_DOT = `(?!${DOT_LITERAL})`;
-    var NO_DOTS = `(?!${START_ANCHOR}${DOTS_SLASH})`;
-    var NO_DOT_SLASH = `(?!${DOT_LITERAL}{0,1}${END_ANCHOR})`;
-    var NO_DOTS_SLASH = `(?!${DOTS_SLASH})`;
-    var QMARK_NO_DOT = `[^.${SLASH_LITERAL}]`;
-    var STAR = `${QMARK}*?`;
-    var SEP = "/";
-    var POSIX_CHARS = {
-      DOT_LITERAL,
-      PLUS_LITERAL,
-      QMARK_LITERAL,
-      SLASH_LITERAL,
-      ONE_CHAR,
-      QMARK,
-      END_ANCHOR,
-      DOTS_SLASH,
-      NO_DOT,
-      NO_DOTS,
-      NO_DOT_SLASH,
-      NO_DOTS_SLASH,
-      QMARK_NO_DOT,
-      STAR,
-      START_ANCHOR,
-      SEP
-    };
-    var WINDOWS_CHARS = {
-      ...POSIX_CHARS,
-      SLASH_LITERAL: `[${WIN_SLASH}]`,
-      QMARK: WIN_NO_SLASH,
-      STAR: `${WIN_NO_SLASH}*?`,
-      DOTS_SLASH: `${DOT_LITERAL}{1,2}(?:[${WIN_SLASH}]|$)`,
-      NO_DOT: `(?!${DOT_LITERAL})`,
-      NO_DOTS: `(?!(?:^|[${WIN_SLASH}])${DOT_LITERAL}{1,2}(?:[${WIN_SLASH}]|$))`,
-      NO_DOT_SLASH: `(?!${DOT_LITERAL}{0,1}(?:[${WIN_SLASH}]|$))`,
-      NO_DOTS_SLASH: `(?!${DOT_LITERAL}{1,2}(?:[${WIN_SLASH}]|$))`,
-      QMARK_NO_DOT: `[^.${WIN_SLASH}]`,
-      START_ANCHOR: `(?:^|[${WIN_SLASH}])`,
-      END_ANCHOR: `(?:[${WIN_SLASH}]|$)`,
-      SEP: "\\"
-    };
-    var POSIX_REGEX_SOURCE = {
-      __proto__: null,
-      alnum: "a-zA-Z0-9",
-      alpha: "a-zA-Z",
-      ascii: "\\x00-\\x7F",
-      blank: " \\t",
-      cntrl: "\\x00-\\x1F\\x7F",
-      digit: "0-9",
-      graph: "\\x21-\\x7E",
-      lower: "a-z",
-      print: "\\x20-\\x7E ",
-      punct: "\\-!\"#$%&'()\\*+,./:;<=>?@[\\]^_`{|}~",
-      space: " \\t\\r\\n\\v\\f",
-      upper: "A-Z",
-      word: "A-Za-z0-9_",
-      xdigit: "A-Fa-f0-9"
-    };
-    module2.exports = {
-      DEFAULT_MAX_EXTGLOB_RECURSION,
-      MAX_LENGTH: 1024 * 64,
-      POSIX_REGEX_SOURCE,
-      // regular expressions
-      REGEX_BACKSLASH: /\\(?![*+?^${}(|)[\]])/g,
-      REGEX_NON_SPECIAL_CHARS: /^[^@![\].,$*+?^{}()|\\/]+/,
-      REGEX_SPECIAL_CHARS: /[-*+?.^${}(|)[\]]/,
-      REGEX_SPECIAL_CHARS_BACKREF: /(\\?)((\W)(\3*))/g,
-      REGEX_SPECIAL_CHARS_GLOBAL: /([-*+?.^${}(|)[\]])/g,
-      REGEX_REMOVE_BACKSLASH: /(?:\[.*?[^\\]\]|\\(?=.))/g,
-      // Replace globs with equivalent patterns to reduce parsing time.
-      REPLACEMENTS: {
-        __proto__: null,
-        "***": "*",
-        "**/**": "**",
-        "**/**/**": "**"
-      },
-      // Digits
-      CHAR_0: 48,
-      /* 0 */
-      CHAR_9: 57,
-      /* 9 */
-      // Alphabet chars.
-      CHAR_UPPERCASE_A: 65,
-      /* A */
-      CHAR_LOWERCASE_A: 97,
-      /* a */
-      CHAR_UPPERCASE_Z: 90,
-      /* Z */
-      CHAR_LOWERCASE_Z: 122,
-      /* z */
-      CHAR_LEFT_PARENTHESES: 40,
-      /* ( */
-      CHAR_RIGHT_PARENTHESES: 41,
-      /* ) */
-      CHAR_ASTERISK: 42,
-      /* * */
-      // Non-alphabetic chars.
-      CHAR_AMPERSAND: 38,
-      /* & */
-      CHAR_AT: 64,
-      /* @ */
-      CHAR_BACKWARD_SLASH: 92,
-      /* \ */
-      CHAR_CARRIAGE_RETURN: 13,
-      /* \r */
-      CHAR_CIRCUMFLEX_ACCENT: 94,
-      /* ^ */
-      CHAR_COLON: 58,
-      /* : */
-      CHAR_COMMA: 44,
-      /* , */
-      CHAR_DOT: 46,
-      /* . */
-      CHAR_DOUBLE_QUOTE: 34,
-      /* " */
-      CHAR_EQUAL: 61,
-      /* = */
-      CHAR_EXCLAMATION_MARK: 33,
-      /* ! */
-      CHAR_FORM_FEED: 12,
-      /* \f */
-      CHAR_FORWARD_SLASH: 47,
-      /* / */
-      CHAR_GRAVE_ACCENT: 96,
-      /* ` */
-      CHAR_HASH: 35,
-      /* # */
-      CHAR_HYPHEN_MINUS: 45,
-      /* - */
-      CHAR_LEFT_ANGLE_BRACKET: 60,
-      /* < */
-      CHAR_LEFT_CURLY_BRACE: 123,
-      /* { */
-      CHAR_LEFT_SQUARE_BRACKET: 91,
-      /* [ */
-      CHAR_LINE_FEED: 10,
-      /* \n */
-      CHAR_NO_BREAK_SPACE: 160,
-      /* \u00A0 */
-      CHAR_PERCENT: 37,
-      /* % */
-      CHAR_PLUS: 43,
-      /* + */
-      CHAR_QUESTION_MARK: 63,
-      /* ? */
-      CHAR_RIGHT_ANGLE_BRACKET: 62,
-      /* > */
-      CHAR_RIGHT_CURLY_BRACE: 125,
-      /* } */
-      CHAR_RIGHT_SQUARE_BRACKET: 93,
-      /* ] */
-      CHAR_SEMICOLON: 59,
-      /* ; */
-      CHAR_SINGLE_QUOTE: 39,
-      /* ' */
-      CHAR_SPACE: 32,
-      /*   */
-      CHAR_TAB: 9,
-      /* \t */
-      CHAR_UNDERSCORE: 95,
-      /* _ */
-      CHAR_VERTICAL_LINE: 124,
-      /* | */
-      CHAR_ZERO_WIDTH_NOBREAK_SPACE: 65279,
-      /* \uFEFF */
-      /**
-       * Create EXTGLOB_CHARS
-       */
-      extglobChars(chars) {
-        return {
-          "!": { type: "negate", open: "(?:(?!(?:", close: `))${chars.STAR})` },
-          "?": { type: "qmark", open: "(?:", close: ")?" },
-          "+": { type: "plus", open: "(?:", close: ")+" },
-          "*": { type: "star", open: "(?:", close: ")*" },
-          "@": { type: "at", open: "(?:", close: ")" }
-        };
-      },
-      /**
-       * Create GLOB_CHARS
-       */
-      globChars(win322) {
-        return win322 === true ? WINDOWS_CHARS : POSIX_CHARS;
-      }
-    };
-  }
-});
-
-// node_modules/picomatch/lib/utils.js
-var require_utils2 = __commonJS({
-  "node_modules/picomatch/lib/utils.js"(exports) {
-    "use strict";
-    var {
-      REGEX_BACKSLASH,
-      REGEX_REMOVE_BACKSLASH,
-      REGEX_SPECIAL_CHARS,
-      REGEX_SPECIAL_CHARS_GLOBAL
-    } = require_constants6();
-    exports.isObject = (val) => val !== null && typeof val === "object" && !Array.isArray(val);
-    exports.hasRegexChars = (str) => REGEX_SPECIAL_CHARS.test(str);
-    exports.isRegexChar = (str) => str.length === 1 && exports.hasRegexChars(str);
-    exports.escapeRegex = (str) => str.replace(REGEX_SPECIAL_CHARS_GLOBAL, "\\$1");
-    exports.toPosixSlashes = (str) => str.replace(REGEX_BACKSLASH, "/");
-    exports.isWindows = () => {
-      if (typeof navigator !== "undefined" && navigator.platform) {
-        const platform3 = navigator.platform.toLowerCase();
-        return platform3 === "win32" || platform3 === "windows";
-      }
-      if (typeof process !== "undefined" && process.platform) {
-        return process.platform === "win32";
-      }
-      return false;
-    };
-    exports.removeBackslashes = (str) => {
-      return str.replace(REGEX_REMOVE_BACKSLASH, (match) => {
-        return match === "\\" ? "" : match;
-      });
-    };
-    exports.escapeLast = (input3, char, lastIdx) => {
-      const idx = input3.lastIndexOf(char, lastIdx);
-      if (idx === -1) return input3;
-      if (input3[idx - 1] === "\\") return exports.escapeLast(input3, char, idx - 1);
-      return `${input3.slice(0, idx)}\\${input3.slice(idx)}`;
-    };
-    exports.removePrefix = (input3, state = {}) => {
-      let output2 = input3;
-      if (output2.startsWith("./")) {
-        output2 = output2.slice(2);
-        state.prefix = "./";
-      }
-      return output2;
-    };
-    exports.wrapOutput = (input3, state = {}, options = {}) => {
-      const prepend = options.contains ? "" : "^";
-      const append2 = options.contains ? "" : "$";
-      let output2 = `${prepend}(?:${input3})${append2}`;
-      if (state.negated === true) {
-        output2 = `(?:^(?!${output2}).*$)`;
-      }
-      return output2;
-    };
-    exports.basename = (path8, { windows } = {}) => {
-      const segs = path8.split(windows ? /[\\/]/ : "/");
-      const last = segs[segs.length - 1];
-      if (last === "") {
-        return segs[segs.length - 2];
-      }
-      return last;
-    };
-  }
-});
-
-// node_modules/picomatch/lib/scan.js
-var require_scan = __commonJS({
-  "node_modules/picomatch/lib/scan.js"(exports, module2) {
-    "use strict";
-    var utils = require_utils2();
-    var {
-      CHAR_ASTERISK,
-      /* * */
-      CHAR_AT,
-      /* @ */
-      CHAR_BACKWARD_SLASH,
-      /* \ */
-      CHAR_COMMA,
-      /* , */
-      CHAR_DOT,
-      /* . */
-      CHAR_EXCLAMATION_MARK,
-      /* ! */
-      CHAR_FORWARD_SLASH,
-      /* / */
-      CHAR_LEFT_CURLY_BRACE,
-      /* { */
-      CHAR_LEFT_PARENTHESES,
-      /* ( */
-      CHAR_LEFT_SQUARE_BRACKET,
-      /* [ */
-      CHAR_PLUS,
-      /* + */
-      CHAR_QUESTION_MARK,
-      /* ? */
-      CHAR_RIGHT_CURLY_BRACE,
-      /* } */
-      CHAR_RIGHT_PARENTHESES,
-      /* ) */
-      CHAR_RIGHT_SQUARE_BRACKET
-      /* ] */
-    } = require_constants6();
-    var isPathSeparator = (code) => {
-      return code === CHAR_FORWARD_SLASH || code === CHAR_BACKWARD_SLASH;
-    };
-    var depth = (token) => {
-      if (token.isPrefix !== true) {
-        token.depth = token.isGlobstar ? Infinity : 1;
-      }
-    };
-    var scan = (input3, options) => {
-      const opts = options || {};
-      const length = input3.length - 1;
-      const scanToEnd = opts.parts === true || opts.tokens === true || opts.scanToEnd === true;
-      const slashes = [];
-      const tokens = [];
-      const parts = [];
-      let str = input3;
-      let index = -1;
-      let start = 0;
-      let lastIndex = 0;
-      let isBrace = false;
-      let isBracket = false;
-      let isGlob = false;
-      let isExtglob = false;
-      let isGlobstar = false;
-      let braceEscaped = false;
-      let backslashes = false;
-      let negated = false;
-      let negatedExtglob = false;
-      let finished = false;
-      let braces = 0;
-      let prev;
-      let code;
-      let token = { value: "", depth: 0, isGlob: false };
-      const eos = () => index >= length;
-      const peek = () => str.charCodeAt(index + 1);
-      const advance = () => {
-        prev = code;
-        return str.charCodeAt(++index);
-      };
-      while (index < length) {
-        code = advance();
-        let next2;
-        if (code === CHAR_BACKWARD_SLASH) {
-          backslashes = token.backslashes = true;
-          code = advance();
-          if (code === CHAR_LEFT_CURLY_BRACE) {
-            braceEscaped = true;
-          }
-          continue;
-        }
-        if (braceEscaped === true || code === CHAR_LEFT_CURLY_BRACE) {
-          braces++;
-          while (eos() !== true && (code = advance())) {
-            if (code === CHAR_BACKWARD_SLASH) {
-              backslashes = token.backslashes = true;
-              advance();
-              continue;
-            }
-            if (code === CHAR_LEFT_CURLY_BRACE) {
-              braces++;
-              continue;
-            }
-            if (braceEscaped !== true && code === CHAR_DOT && (code = advance()) === CHAR_DOT) {
-              isBrace = token.isBrace = true;
-              isGlob = token.isGlob = true;
-              finished = true;
-              if (scanToEnd === true) {
-                continue;
-              }
-              break;
-            }
-            if (braceEscaped !== true && code === CHAR_COMMA) {
-              isBrace = token.isBrace = true;
-              isGlob = token.isGlob = true;
-              finished = true;
-              if (scanToEnd === true) {
-                continue;
-              }
-              break;
-            }
-            if (code === CHAR_RIGHT_CURLY_BRACE) {
-              braces--;
-              if (braces === 0) {
-                braceEscaped = false;
-                isBrace = token.isBrace = true;
-                finished = true;
-                break;
-              }
-            }
-          }
-          if (scanToEnd === true) {
-            continue;
-          }
-          break;
-        }
-        if (code === CHAR_FORWARD_SLASH) {
-          slashes.push(index);
-          tokens.push(token);
-          token = { value: "", depth: 0, isGlob: false };
-          if (finished === true) continue;
-          if (prev === CHAR_DOT && index === start + 1) {
-            start += 2;
-            continue;
-          }
-          lastIndex = index + 1;
-          continue;
-        }
-        if (opts.noext !== true) {
-          const isExtglobChar = code === CHAR_PLUS || code === CHAR_AT || code === CHAR_ASTERISK || code === CHAR_QUESTION_MARK || code === CHAR_EXCLAMATION_MARK;
-          if (isExtglobChar === true && peek() === CHAR_LEFT_PARENTHESES) {
-            isGlob = token.isGlob = true;
-            isExtglob = token.isExtglob = true;
-            finished = true;
-            if (code === CHAR_EXCLAMATION_MARK && index === start) {
-              negatedExtglob = true;
-            }
-            if (scanToEnd === true) {
-              let parens = 0;
-              while (eos() !== true && (code = advance())) {
-                if (code === CHAR_BACKWARD_SLASH) {
-                  backslashes = token.backslashes = true;
-                  advance();
-                  continue;
-                }
-                if (code === CHAR_LEFT_PARENTHESES) {
-                  parens++;
-                  continue;
-                }
-                if (code === CHAR_RIGHT_PARENTHESES && --parens === 0) {
-                  finished = true;
-                  break;
-                }
-              }
-              continue;
-            }
-            break;
-          }
-        }
-        if (code === CHAR_ASTERISK) {
-          if (prev === CHAR_ASTERISK) isGlobstar = token.isGlobstar = true;
-          isGlob = token.isGlob = true;
-          finished = true;
-          if (scanToEnd === true) {
-            continue;
-          }
-          break;
-        }
-        if (code === CHAR_QUESTION_MARK) {
-          isGlob = token.isGlob = true;
-          finished = true;
-          if (scanToEnd === true) {
-            continue;
-          }
-          break;
-        }
-        if (code === CHAR_LEFT_SQUARE_BRACKET) {
-          while (eos() !== true && (next2 = advance())) {
-            if (next2 === CHAR_BACKWARD_SLASH) {
-              backslashes = token.backslashes = true;
-              advance();
-              continue;
-            }
-            if (next2 === CHAR_RIGHT_SQUARE_BRACKET) {
-              isBracket = token.isBracket = true;
-              isGlob = token.isGlob = true;
-              finished = true;
-              break;
-            }
-          }
-          if (scanToEnd === true) {
-            continue;
-          }
-          break;
-        }
-        if (opts.nonegate !== true && code === CHAR_EXCLAMATION_MARK && index === start) {
-          negated = token.negated = true;
-          start++;
-          continue;
-        }
-        if (opts.noparen !== true && code === CHAR_LEFT_PARENTHESES) {
-          isGlob = token.isGlob = true;
-          if (scanToEnd === true) {
-            let parens = 1;
-            while (eos() !== true && (code = advance())) {
-              if (code === CHAR_BACKWARD_SLASH) {
-                backslashes = token.backslashes = true;
-                advance();
-                continue;
-              }
-              if (code === CHAR_LEFT_PARENTHESES) {
-                parens++;
-                continue;
-              }
-              if (code === CHAR_RIGHT_PARENTHESES && --parens === 0) {
-                finished = true;
-                break;
-              }
-            }
-            continue;
-          }
-          break;
-        }
-        if (isGlob === true) {
-          finished = true;
-          if (scanToEnd === true) {
-            continue;
-          }
-          break;
-        }
-      }
-      if (opts.noext === true) {
-        isExtglob = false;
-        isGlob = false;
-      }
-      let base = str;
-      let prefix = "";
-      let glob2 = "";
-      if (start > 0) {
-        prefix = str.slice(0, start);
-        str = str.slice(start);
-        lastIndex -= start;
-      }
-      if (base && isGlob === true && lastIndex > 0) {
-        base = str.slice(0, lastIndex);
-        glob2 = str.slice(lastIndex);
-      } else if (isGlob === true) {
-        base = "";
-        glob2 = str;
-      } else {
-        base = str;
-      }
-      if (base && base !== "" && base !== "/" && base !== str) {
-        if (isPathSeparator(base.charCodeAt(base.length - 1))) {
-          base = base.slice(0, -1);
-        }
-      }
-      if (opts.unescape === true) {
-        if (glob2) glob2 = utils.removeBackslashes(glob2);
-        if (base && backslashes === true) {
-          base = utils.removeBackslashes(base);
-        }
-      }
-      const state = {
-        prefix,
-        input: input3,
-        start,
-        base,
-        glob: glob2,
-        isBrace,
-        isBracket,
-        isGlob,
-        isExtglob,
-        isGlobstar,
-        negated,
-        negatedExtglob
-      };
-      if (opts.tokens === true) {
-        state.maxDepth = 0;
-        if (!isPathSeparator(code)) {
-          tokens.push(token);
-        }
-        state.tokens = tokens;
-      }
-      if (opts.parts === true || opts.tokens === true) {
-        let prevIndex;
-        for (let idx = 0; idx < slashes.length; idx++) {
-          const n4 = prevIndex !== void 0 ? prevIndex + 1 : start;
-          const i2 = slashes[idx];
-          const value2 = input3.slice(n4, i2);
-          if (opts.tokens) {
-            if (idx === 0 && start !== 0) {
-              tokens[idx].isPrefix = true;
-              tokens[idx].value = prefix;
-            } else {
-              tokens[idx].value = value2;
-            }
-            depth(tokens[idx]);
-            state.maxDepth += tokens[idx].depth;
-          }
-          if (i2 >= start) {
-            parts.push(value2);
-            prevIndex = i2;
-          }
-        }
-        const n3 = prevIndex !== void 0 ? prevIndex + 1 : start;
-        const value = input3.slice(n3);
-        parts.push(value);
-        if (opts.tokens && prevIndex && prevIndex + 1 < input3.length) {
-          tokens[tokens.length - 1].value = value;
-          depth(tokens[tokens.length - 1]);
-          state.maxDepth += tokens[tokens.length - 1].depth;
-        }
-        state.slashes = slashes;
-        state.parts = parts;
-      }
-      return state;
-    };
-    module2.exports = scan;
-  }
-});
-
-// node_modules/picomatch/lib/parse.js
-var require_parse3 = __commonJS({
-  "node_modules/picomatch/lib/parse.js"(exports, module2) {
-    "use strict";
-    var constants3 = require_constants6();
-    var utils = require_utils2();
-    var {
-      MAX_LENGTH,
-      POSIX_REGEX_SOURCE,
-      REGEX_NON_SPECIAL_CHARS,
-      REGEX_SPECIAL_CHARS_BACKREF,
-      REPLACEMENTS
-    } = constants3;
-    var expandRange = (args, options) => {
-      if (typeof options.expandRange === "function") {
-        return options.expandRange(...args, options);
-      }
-      args.sort();
-      const value = `[${args.join("-")}]`;
-      try {
-        new RegExp(value);
-      } catch (ex) {
-        return args.map((v) => utils.escapeRegex(v)).join("..");
-      }
-      return value;
-    };
-    var syntaxError = (type, char) => {
-      return `Missing ${type}: "${char}" - use "\\\\${char}" to match literal characters`;
-    };
-    var splitTopLevel = (input3) => {
-      const parts = [];
-      let bracket = 0;
-      let paren = 0;
-      let quote = 0;
-      let value = "";
-      let escaped = false;
-      for (const ch of input3) {
-        if (escaped === true) {
-          value += ch;
-          escaped = false;
-          continue;
-        }
-        if (ch === "\\") {
-          value += ch;
-          escaped = true;
-          continue;
-        }
-        if (ch === '"') {
-          quote = quote === 1 ? 0 : 1;
-          value += ch;
-          continue;
-        }
-        if (quote === 0) {
-          if (ch === "[") {
-            bracket++;
-          } else if (ch === "]" && bracket > 0) {
-            bracket--;
-          } else if (bracket === 0) {
-            if (ch === "(") {
-              paren++;
-            } else if (ch === ")" && paren > 0) {
-              paren--;
-            } else if (ch === "|" && paren === 0) {
-              parts.push(value);
-              value = "";
-              continue;
-            }
-          }
-        }
-        value += ch;
-      }
-      parts.push(value);
-      return parts;
-    };
-    var isPlainBranch = (branch) => {
-      let escaped = false;
-      for (const ch of branch) {
-        if (escaped === true) {
-          escaped = false;
-          continue;
-        }
-        if (ch === "\\") {
-          escaped = true;
-          continue;
-        }
-        if (/[?*+@!()[\]{}]/.test(ch)) {
-          return false;
-        }
-      }
-      return true;
-    };
-    var normalizeSimpleBranch = (branch) => {
-      let value = branch.trim();
-      let changed = true;
-      while (changed === true) {
-        changed = false;
-        if (/^@\([^\\()[\]{}|]+\)$/.test(value)) {
-          value = value.slice(2, -1);
-          changed = true;
-        }
-      }
-      if (!isPlainBranch(value)) {
-        return;
-      }
-      return value.replace(/\\(.)/g, "$1");
-    };
-    var hasRepeatedCharPrefixOverlap = (branches) => {
-      const values = branches.map(normalizeSimpleBranch).filter(Boolean);
-      for (let i2 = 0; i2 < values.length; i2++) {
-        for (let j = i2 + 1; j < values.length; j++) {
-          const a2 = values[i2];
-          const b = values[j];
-          const char = a2[0];
-          if (!char || a2 !== char.repeat(a2.length) || b !== char.repeat(b.length)) {
-            continue;
-          }
-          if (a2 === b || a2.startsWith(b) || b.startsWith(a2)) {
-            return true;
-          }
-        }
-      }
-      return false;
-    };
-    var parseRepeatedExtglob = (pattern, requireEnd = true) => {
-      if (pattern[0] !== "+" && pattern[0] !== "*" || pattern[1] !== "(") {
-        return;
-      }
-      let bracket = 0;
-      let paren = 0;
-      let quote = 0;
-      let escaped = false;
-      for (let i2 = 1; i2 < pattern.length; i2++) {
-        const ch = pattern[i2];
-        if (escaped === true) {
-          escaped = false;
-          continue;
-        }
-        if (ch === "\\") {
-          escaped = true;
-          continue;
-        }
-        if (ch === '"') {
-          quote = quote === 1 ? 0 : 1;
-          continue;
-        }
-        if (quote === 1) {
-          continue;
-        }
-        if (ch === "[") {
-          bracket++;
-          continue;
-        }
-        if (ch === "]" && bracket > 0) {
-          bracket--;
-          continue;
-        }
-        if (bracket > 0) {
-          continue;
-        }
-        if (ch === "(") {
-          paren++;
-          continue;
-        }
-        if (ch === ")") {
-          paren--;
-          if (paren === 0) {
-            if (requireEnd === true && i2 !== pattern.length - 1) {
-              return;
-            }
-            return {
-              type: pattern[0],
-              body: pattern.slice(2, i2),
-              end: i2
-            };
-          }
-        }
-      }
-    };
-    var buildCharClassStar = (chars) => {
-      const source = chars.length === 1 ? utils.escapeRegex(chars[0]) : `[${chars.map((ch) => utils.escapeRegex(ch)).join("")}]`;
-      return `${source}*`;
-    };
-    var getStarExtglobSequenceChars = (pattern) => {
-      let index = 0;
-      const chars = [];
-      while (index < pattern.length) {
-        const match = parseRepeatedExtglob(pattern.slice(index), false);
-        if (!match || match.type !== "*") {
-          return;
-        }
-        const branches = splitTopLevel(match.body).map((branch2) => branch2.trim());
-        if (branches.length !== 1) {
-          return;
-        }
-        const branch = normalizeSimpleBranch(branches[0]);
-        if (!branch || branch.length !== 1) {
-          return;
-        }
-        chars.push(branch);
-        index += match.end + 1;
-      }
-      if (chars.length < 1) {
-        return;
-      }
-      return chars;
-    };
-    var repeatedExtglobRecursion = (pattern) => {
-      let depth = 0;
-      let value = pattern.trim();
-      let match = parseRepeatedExtglob(value);
-      while (match) {
-        depth++;
-        value = match.body.trim();
-        match = parseRepeatedExtglob(value);
-      }
-      return depth;
-    };
-    var analyzeRepeatedExtglob = (body, options) => {
-      if (options.maxExtglobRecursion === false) {
-        return { risky: false };
-      }
-      const max = typeof options.maxExtglobRecursion === "number" ? options.maxExtglobRecursion : constants3.DEFAULT_MAX_EXTGLOB_RECURSION;
-      const branches = splitTopLevel(body).map((branch) => branch.trim());
-      if (branches.length > 1) {
-        if (branches.some((branch) => branch === "") || branches.some((branch) => /^[*?]+$/.test(branch)) || hasRepeatedCharPrefixOverlap(branches)) {
-          return { risky: true };
-        }
-      }
-      const safeChars = [];
-      let sawStarSequence = false;
-      let combinable = true;
-      for (const branch of branches) {
-        const chars = getStarExtglobSequenceChars(branch);
-        if (chars) {
-          sawStarSequence = true;
-          safeChars.push(...chars);
-          continue;
-        }
-        const literal2 = normalizeSimpleBranch(branch);
-        if (literal2 && literal2.length === 1) {
-          safeChars.push(literal2);
-          continue;
-        }
-        combinable = false;
-        if (repeatedExtglobRecursion(branch) > max) {
-          return { risky: true };
-        }
-      }
-      if (sawStarSequence) {
-        return combinable ? { risky: true, safeOutput: buildCharClassStar([...new Set(safeChars)]) } : { risky: true };
-      }
-      return { risky: false };
-    };
-    var parse7 = (input3, options) => {
-      if (typeof input3 !== "string") {
-        throw new TypeError("Expected a string");
-      }
-      input3 = REPLACEMENTS[input3] || input3;
-      const opts = { ...options };
-      const max = typeof opts.maxLength === "number" ? Math.min(MAX_LENGTH, opts.maxLength) : MAX_LENGTH;
-      let len = input3.length;
-      if (len > max) {
-        throw new SyntaxError(`Input length: ${len}, exceeds maximum allowed length: ${max}`);
-      }
-      const bos = { type: "bos", value: "", output: opts.prepend || "" };
-      const tokens = [bos];
-      const capture = opts.capture ? "" : "?:";
-      const PLATFORM_CHARS = constants3.globChars(opts.windows);
-      const EXTGLOB_CHARS = constants3.extglobChars(PLATFORM_CHARS);
-      const {
-        DOT_LITERAL,
-        PLUS_LITERAL,
-        SLASH_LITERAL,
-        ONE_CHAR,
-        DOTS_SLASH,
-        NO_DOT,
-        NO_DOT_SLASH,
-        NO_DOTS_SLASH,
-        QMARK,
-        QMARK_NO_DOT,
-        STAR,
-        START_ANCHOR
-      } = PLATFORM_CHARS;
-      const globstar = (opts2) => {
-        return `(${capture}(?:(?!${START_ANCHOR}${opts2.dot ? DOTS_SLASH : DOT_LITERAL}).)*?)`;
-      };
-      const nodot = opts.dot ? "" : NO_DOT;
-      const qmarkNoDot = opts.dot ? QMARK : QMARK_NO_DOT;
-      let star = opts.bash === true ? globstar(opts) : STAR;
-      if (opts.capture) {
-        star = `(${star})`;
-      }
-      if (typeof opts.noext === "boolean") {
-        opts.noextglob = opts.noext;
-      }
-      const state = {
-        input: input3,
-        index: -1,
-        start: 0,
-        dot: opts.dot === true,
-        consumed: "",
-        output: "",
-        prefix: "",
-        backtrack: false,
-        negated: false,
-        brackets: 0,
-        braces: 0,
-        parens: 0,
-        quotes: 0,
-        globstar: false,
-        tokens
-      };
-      input3 = utils.removePrefix(input3, state);
-      len = input3.length;
-      const extglobs = [];
-      const braces = [];
-      const stack = [];
-      let prev = bos;
-      let value;
-      const eos = () => state.index === len - 1;
-      const peek = state.peek = (n3 = 1) => input3[state.index + n3];
-      const advance = state.advance = () => input3[++state.index] || "";
-      const remaining = () => input3.slice(state.index + 1);
-      const consume = (value2 = "", num = 0) => {
-        state.consumed += value2;
-        state.index += num;
-      };
-      const append2 = (token) => {
-        state.output += token.output != null ? token.output : token.value;
-        consume(token.value);
-      };
-      const negate = () => {
-        let count = 1;
-        while (peek() === "!" && (peek(2) !== "(" || peek(3) === "?")) {
-          advance();
-          state.start++;
-          count++;
-        }
-        if (count % 2 === 0) {
-          return false;
-        }
-        state.negated = true;
-        state.start++;
-        return true;
-      };
-      const increment2 = (type) => {
-        state[type]++;
-        stack.push(type);
-      };
-      const decrement = (type) => {
-        state[type]--;
-        stack.pop();
-      };
-      const push = (tok) => {
-        if (prev.type === "globstar") {
-          const isBrace = state.braces > 0 && (tok.type === "comma" || tok.type === "brace");
-          const isExtglob = tok.extglob === true || extglobs.length && (tok.type === "pipe" || tok.type === "paren");
-          if (tok.type !== "slash" && tok.type !== "paren" && !isBrace && !isExtglob) {
-            state.output = state.output.slice(0, -prev.output.length);
-            prev.type = "star";
-            prev.value = "*";
-            prev.output = star;
-            state.output += prev.output;
-          }
-        }
-        if (extglobs.length && tok.type !== "paren") {
-          extglobs[extglobs.length - 1].inner += tok.value;
-        }
-        if (tok.value || tok.output) append2(tok);
-        if (prev && prev.type === "text" && tok.type === "text") {
-          prev.output = (prev.output || prev.value) + tok.value;
-          prev.value += tok.value;
-          return;
-        }
-        tok.prev = prev;
-        tokens.push(tok);
-        prev = tok;
-      };
-      const extglobOpen = (type, value2) => {
-        const token = { ...EXTGLOB_CHARS[value2], conditions: 1, inner: "" };
-        token.prev = prev;
-        token.parens = state.parens;
-        token.output = state.output;
-        token.startIndex = state.index;
-        token.tokensIndex = tokens.length;
-        const output2 = (opts.capture ? "(" : "") + token.open;
-        increment2("parens");
-        push({ type, value: value2, output: state.output ? "" : ONE_CHAR });
-        push({ type: "paren", extglob: true, value: advance(), output: output2 });
-        extglobs.push(token);
-      };
-      const extglobClose = (token) => {
-        const literal2 = input3.slice(token.startIndex, state.index + 1);
-        const body = input3.slice(token.startIndex + 2, state.index);
-        const analysis = analyzeRepeatedExtglob(body, opts);
-        if ((token.type === "plus" || token.type === "star") && analysis.risky) {
-          const safeOutput = analysis.safeOutput ? (token.output ? "" : ONE_CHAR) + (opts.capture ? `(${analysis.safeOutput})` : analysis.safeOutput) : void 0;
-          const open4 = tokens[token.tokensIndex];
-          open4.type = "text";
-          open4.value = literal2;
-          open4.output = safeOutput || utils.escapeRegex(literal2);
-          for (let i2 = token.tokensIndex + 1; i2 < tokens.length; i2++) {
-            tokens[i2].value = "";
-            tokens[i2].output = "";
-            delete tokens[i2].suffix;
-          }
-          state.output = token.output + open4.output;
-          state.backtrack = true;
-          push({ type: "paren", extglob: true, value, output: "" });
-          decrement("parens");
-          return;
-        }
-        let output2 = token.close + (opts.capture ? ")" : "");
-        let rest;
-        if (token.type === "negate") {
-          let extglobStar = star;
-          if (token.inner && token.inner.length > 1 && token.inner.includes("/")) {
-            extglobStar = globstar(opts);
-          }
-          if (extglobStar !== star || eos() || /^\)+$/.test(remaining())) {
-            output2 = token.close = `)$))${extglobStar}`;
-          }
-          if (token.inner.includes("*") && (rest = remaining()) && /^\.[^\\/.]+$/.test(rest)) {
-            const expression = parse7(rest, { ...options, fastpaths: false }).output;
-            output2 = token.close = `)${expression})${extglobStar})`;
-          }
-          if (token.prev.type === "bos") {
-            state.negatedExtglob = true;
-          }
-        }
-        push({ type: "paren", extglob: true, value, output: output2 });
-        decrement("parens");
-      };
-      if (opts.fastpaths !== false && !/(^[*!]|[/()[\]{}"])/.test(input3)) {
-        let backslashes = false;
-        let output2 = input3.replace(REGEX_SPECIAL_CHARS_BACKREF, (m2, esc2, chars, first, rest, index) => {
-          if (first === "\\") {
-            backslashes = true;
-            return m2;
-          }
-          if (first === "?") {
-            if (esc2) {
-              return esc2 + first + (rest ? QMARK.repeat(rest.length) : "");
-            }
-            if (index === 0) {
-              return qmarkNoDot + (rest ? QMARK.repeat(rest.length) : "");
-            }
-            return QMARK.repeat(chars.length);
-          }
-          if (first === ".") {
-            return DOT_LITERAL.repeat(chars.length);
-          }
-          if (first === "*") {
-            if (esc2) {
-              return esc2 + first + (rest ? star : "");
-            }
-            return star;
-          }
-          return esc2 ? m2 : `\\${m2}`;
-        });
-        if (backslashes === true) {
-          if (opts.unescape === true) {
-            output2 = output2.replace(/\\/g, "");
-          } else {
-            output2 = output2.replace(/\\+/g, (m2) => {
-              return m2.length % 2 === 0 ? "\\\\" : m2 ? "\\" : "";
-            });
-          }
-        }
-        if (output2 === input3 && opts.contains === true) {
-          state.output = input3;
-          return state;
-        }
-        state.output = utils.wrapOutput(output2, state, options);
-        return state;
-      }
-      while (!eos()) {
-        value = advance();
-        if (value === "\0") {
-          continue;
-        }
-        if (value === "\\") {
-          const next2 = peek();
-          if (next2 === "/" && opts.bash !== true) {
-            continue;
-          }
-          if (next2 === "." || next2 === ";") {
-            continue;
-          }
-          if (!next2) {
-            value += "\\";
-            push({ type: "text", value });
-            continue;
-          }
-          const match = /^\\+/.exec(remaining());
-          let slashes = 0;
-          if (match && match[0].length > 2) {
-            slashes = match[0].length;
-            state.index += slashes;
-            if (slashes % 2 !== 0) {
-              value += "\\";
-            }
-          }
-          if (opts.unescape === true) {
-            value = advance();
-          } else {
-            value += advance();
-          }
-          if (state.brackets === 0) {
-            push({ type: "text", value });
-            continue;
-          }
-        }
-        if (state.brackets > 0 && (value !== "]" || prev.value === "[" || prev.value === "[^")) {
-          if (opts.posix !== false && value === ":") {
-            const inner = prev.value.slice(1);
-            if (inner.includes("[")) {
-              prev.posix = true;
-              if (inner.includes(":")) {
-                const idx = prev.value.lastIndexOf("[");
-                const pre = prev.value.slice(0, idx);
-                const rest2 = prev.value.slice(idx + 2);
-                const posix3 = POSIX_REGEX_SOURCE[rest2];
-                if (posix3) {
-                  prev.value = pre + posix3;
-                  state.backtrack = true;
-                  advance();
-                  if (!bos.output && tokens.indexOf(prev) === 1) {
-                    bos.output = ONE_CHAR;
-                  }
-                  continue;
-                }
-              }
-            }
-          }
-          if (value === "[" && peek() !== ":" || value === "-" && peek() === "]") {
-            value = `\\${value}`;
-          }
-          if (value === "]" && (prev.value === "[" || prev.value === "[^")) {
-            value = `\\${value}`;
-          }
-          if (opts.posix === true && value === "!" && prev.value === "[") {
-            value = "^";
-          }
-          prev.value += value;
-          append2({ value });
-          continue;
-        }
-        if (state.quotes === 1 && value !== '"') {
-          value = utils.escapeRegex(value);
-          prev.value += value;
-          append2({ value });
-          continue;
-        }
-        if (value === '"') {
-          state.quotes = state.quotes === 1 ? 0 : 1;
-          if (opts.keepQuotes === true) {
-            push({ type: "text", value });
-          }
-          continue;
-        }
-        if (value === "(") {
-          increment2("parens");
-          push({ type: "paren", value });
-          continue;
-        }
-        if (value === ")") {
-          if (state.parens === 0 && opts.strictBrackets === true) {
-            throw new SyntaxError(syntaxError("opening", "("));
-          }
-          const extglob = extglobs[extglobs.length - 1];
-          if (extglob && state.parens === extglob.parens + 1) {
-            extglobClose(extglobs.pop());
-            continue;
-          }
-          push({ type: "paren", value, output: state.parens ? ")" : "\\)" });
-          decrement("parens");
-          continue;
-        }
-        if (value === "[") {
-          if (opts.nobracket === true || !remaining().includes("]")) {
-            if (opts.nobracket !== true && opts.strictBrackets === true) {
-              throw new SyntaxError(syntaxError("closing", "]"));
-            }
-            value = `\\${value}`;
-          } else {
-            increment2("brackets");
-          }
-          push({ type: "bracket", value });
-          continue;
-        }
-        if (value === "]") {
-          if (opts.nobracket === true || prev && prev.type === "bracket" && prev.value.length === 1) {
-            push({ type: "text", value, output: `\\${value}` });
-            continue;
-          }
-          if (state.brackets === 0) {
-            if (opts.strictBrackets === true) {
-              throw new SyntaxError(syntaxError("opening", "["));
-            }
-            push({ type: "text", value, output: `\\${value}` });
-            continue;
-          }
-          decrement("brackets");
-          const prevValue = prev.value.slice(1);
-          if (prev.posix !== true && prevValue[0] === "^" && !prevValue.includes("/")) {
-            value = `/${value}`;
-          }
-          prev.value += value;
-          append2({ value });
-          if (opts.literalBrackets === false || utils.hasRegexChars(prevValue)) {
-            continue;
-          }
-          const escaped = utils.escapeRegex(prev.value);
-          state.output = state.output.slice(0, -prev.value.length);
-          if (opts.literalBrackets === true) {
-            state.output += escaped;
-            prev.value = escaped;
-            continue;
-          }
-          prev.value = `(${capture}${escaped}|${prev.value})`;
-          state.output += prev.value;
-          continue;
-        }
-        if (value === "{" && opts.nobrace !== true) {
-          increment2("braces");
-          const open4 = {
-            type: "brace",
-            value,
-            output: "(",
-            outputIndex: state.output.length,
-            tokensIndex: state.tokens.length
-          };
-          braces.push(open4);
-          push(open4);
-          continue;
-        }
-        if (value === "}") {
-          const brace = braces[braces.length - 1];
-          if (opts.nobrace === true || !brace) {
-            push({ type: "text", value, output: value });
-            continue;
-          }
-          let output2 = ")";
-          if (brace.dots === true) {
-            const arr = tokens.slice();
-            const range = [];
-            for (let i2 = arr.length - 1; i2 >= 0; i2--) {
-              tokens.pop();
-              if (arr[i2].type === "brace") {
-                break;
-              }
-              if (arr[i2].type !== "dots") {
-                range.unshift(arr[i2].value);
-              }
-            }
-            output2 = expandRange(range, opts);
-            state.backtrack = true;
-          }
-          if (brace.comma !== true && brace.dots !== true) {
-            const out = state.output.slice(0, brace.outputIndex);
-            const toks = state.tokens.slice(brace.tokensIndex);
-            brace.value = brace.output = "\\{";
-            value = output2 = "\\}";
-            state.output = out;
-            for (const t2 of toks) {
-              state.output += t2.output || t2.value;
-            }
-          }
-          push({ type: "brace", value, output: output2 });
-          decrement("braces");
-          braces.pop();
-          continue;
-        }
-        if (value === "|") {
-          if (extglobs.length > 0) {
-            extglobs[extglobs.length - 1].conditions++;
-          }
-          push({ type: "text", value });
-          continue;
-        }
-        if (value === ",") {
-          let output2 = value;
-          const brace = braces[braces.length - 1];
-          if (brace && stack[stack.length - 1] === "braces") {
-            brace.comma = true;
-            output2 = "|";
-          }
-          push({ type: "comma", value, output: output2 });
-          continue;
-        }
-        if (value === "/") {
-          if (prev.type === "dot" && state.index === state.start + 1) {
-            state.start = state.index + 1;
-            state.consumed = "";
-            state.output = "";
-            tokens.pop();
-            prev = bos;
-            continue;
-          }
-          push({ type: "slash", value, output: SLASH_LITERAL });
-          continue;
-        }
-        if (value === ".") {
-          if (state.braces > 0 && prev.type === "dot") {
-            if (prev.value === ".") prev.output = DOT_LITERAL;
-            const brace = braces[braces.length - 1];
-            prev.type = "dots";
-            prev.output += value;
-            prev.value += value;
-            brace.dots = true;
-            continue;
-          }
-          if (state.braces + state.parens === 0 && prev.type !== "bos" && prev.type !== "slash") {
-            push({ type: "text", value, output: DOT_LITERAL });
-            continue;
-          }
-          push({ type: "dot", value, output: DOT_LITERAL });
-          continue;
-        }
-        if (value === "?") {
-          const isGroup = prev && prev.value === "(";
-          if (!isGroup && opts.noextglob !== true && peek() === "(" && peek(2) !== "?") {
-            extglobOpen("qmark", value);
-            continue;
-          }
-          if (prev && prev.type === "paren") {
-            const next2 = peek();
-            let output2 = value;
-            if (prev.value === "(" && !/[!=<:]/.test(next2) || next2 === "<" && !/<([!=]|\w+>)/.test(remaining())) {
-              output2 = `\\${value}`;
-            }
-            push({ type: "text", value, output: output2 });
-            continue;
-          }
-          if (opts.dot !== true && (prev.type === "slash" || prev.type === "bos")) {
-            push({ type: "qmark", value, output: QMARK_NO_DOT });
-            continue;
-          }
-          push({ type: "qmark", value, output: QMARK });
-          continue;
-        }
-        if (value === "!") {
-          if (opts.noextglob !== true && peek() === "(") {
-            if (peek(2) !== "?" || !/[!=<:]/.test(peek(3))) {
-              extglobOpen("negate", value);
-              continue;
-            }
-          }
-          if (opts.nonegate !== true && state.index === 0) {
-            negate();
-            continue;
-          }
-        }
-        if (value === "+") {
-          if (opts.noextglob !== true && peek() === "(" && peek(2) !== "?") {
-            extglobOpen("plus", value);
-            continue;
-          }
-          if (prev && prev.value === "(" || opts.regex === false) {
-            push({ type: "plus", value, output: PLUS_LITERAL });
-            continue;
-          }
-          if (prev && (prev.type === "bracket" || prev.type === "paren" || prev.type === "brace") || state.parens > 0) {
-            push({ type: "plus", value });
-            continue;
-          }
-          push({ type: "plus", value: PLUS_LITERAL });
-          continue;
-        }
-        if (value === "@") {
-          if (opts.noextglob !== true && peek() === "(" && peek(2) !== "?") {
-            push({ type: "at", extglob: true, value, output: "" });
-            continue;
-          }
-          push({ type: "text", value });
-          continue;
-        }
-        if (value !== "*") {
-          if (value === "$" || value === "^") {
-            value = `\\${value}`;
-          }
-          const match = REGEX_NON_SPECIAL_CHARS.exec(remaining());
-          if (match) {
-            value += match[0];
-            state.index += match[0].length;
-          }
-          push({ type: "text", value });
-          continue;
-        }
-        if (prev && (prev.type === "globstar" || prev.star === true)) {
-          prev.type = "star";
-          prev.star = true;
-          prev.value += value;
-          prev.output = star;
-          state.backtrack = true;
-          state.globstar = true;
-          consume(value);
-          continue;
-        }
-        let rest = remaining();
-        if (opts.noextglob !== true && /^\([^?]/.test(rest)) {
-          extglobOpen("star", value);
-          continue;
-        }
-        if (prev.type === "star") {
-          if (opts.noglobstar === true) {
-            consume(value);
-            continue;
-          }
-          const prior = prev.prev;
-          const before = prior.prev;
-          const isStart = prior.type === "slash" || prior.type === "bos";
-          const afterStar = before && (before.type === "star" || before.type === "globstar");
-          if (opts.bash === true && (!isStart || rest[0] && rest[0] !== "/")) {
-            push({ type: "star", value, output: "" });
-            continue;
-          }
-          const isBrace = state.braces > 0 && (prior.type === "comma" || prior.type === "brace");
-          const isExtglob = extglobs.length && (prior.type === "pipe" || prior.type === "paren");
-          if (!isStart && prior.type !== "paren" && !isBrace && !isExtglob) {
-            push({ type: "star", value, output: "" });
-            continue;
-          }
-          while (rest.slice(0, 3) === "/**") {
-            const after = input3[state.index + 4];
-            if (after && after !== "/") {
-              break;
-            }
-            rest = rest.slice(3);
-            consume("/**", 3);
-          }
-          const isEnd = eos() || state.parens > 0 && rest === ")".repeat(state.parens) && !extglobs.some((extglob) => extglob.type === "negate");
-          if (prior.type === "bos" && eos()) {
-            prev.type = "globstar";
-            prev.value += value;
-            prev.output = globstar(opts);
-            state.output = prev.output;
-            state.globstar = true;
-            consume(value);
-            continue;
-          }
-          if (prior.type === "slash" && prior.prev.type !== "bos" && !afterStar && isEnd) {
-            state.output = state.output.slice(0, -(prior.output + prev.output).length);
-            prior.output = `(?:${prior.output}`;
-            prev.type = "globstar";
-            prev.output = globstar(opts) + (opts.strictSlashes ? ")" : "|$)");
-            prev.value += value;
-            state.globstar = true;
-            state.output += prior.output + prev.output;
-            consume(value);
-            continue;
-          }
-          if (prior.type === "slash" && prior.prev.type !== "bos" && rest[0] === "/") {
-            const end = rest[1] !== void 0 ? "|$" : "";
-            state.output = state.output.slice(0, -(prior.output + prev.output).length);
-            prior.output = `(?:${prior.output}`;
-            prev.type = "globstar";
-            prev.output = `${globstar(opts)}${SLASH_LITERAL}|${SLASH_LITERAL}${end})`;
-            prev.value += value;
-            state.output += prior.output + prev.output;
-            state.globstar = true;
-            consume(value + advance());
-            push({ type: "slash", value: "/", output: "" });
-            continue;
-          }
-          if (prior.type === "bos" && rest[0] === "/") {
-            prev.type = "globstar";
-            prev.value += value;
-            prev.output = `(?:^|${SLASH_LITERAL}|${globstar(opts)}${SLASH_LITERAL})`;
-            state.output = prev.output;
-            state.globstar = true;
-            consume(value + advance());
-            push({ type: "slash", value: "/", output: "" });
-            continue;
-          }
-          state.output = state.output.slice(0, -prev.output.length);
-          prev.type = "globstar";
-          prev.output = globstar(opts);
-          prev.value += value;
-          state.output += prev.output;
-          state.globstar = true;
-          consume(value);
-          continue;
-        }
-        const token = { type: "star", value, output: star };
-        if (opts.bash === true) {
-          token.output = ".*?";
-          if (prev.type === "bos" || prev.type === "slash") {
-            token.output = nodot + token.output;
-          }
-          push(token);
-          continue;
-        }
-        if (prev && (prev.type === "bracket" || prev.type === "paren") && opts.regex === true) {
-          token.output = value;
-          push(token);
-          continue;
-        }
-        if (state.index === state.start || prev.type === "slash" || prev.type === "dot") {
-          if (prev.type === "dot") {
-            state.output += NO_DOT_SLASH;
-            prev.output += NO_DOT_SLASH;
-          } else if (opts.dot === true) {
-            state.output += NO_DOTS_SLASH;
-            prev.output += NO_DOTS_SLASH;
-          } else {
-            state.output += nodot;
-            prev.output += nodot;
-          }
-          if (peek() !== "*") {
-            state.output += ONE_CHAR;
-            prev.output += ONE_CHAR;
-          }
-        }
-        push(token);
-      }
-      while (state.brackets > 0) {
-        if (opts.strictBrackets === true) throw new SyntaxError(syntaxError("closing", "]"));
-        state.output = utils.escapeLast(state.output, "[");
-        decrement("brackets");
-      }
-      while (state.parens > 0) {
-        if (opts.strictBrackets === true) throw new SyntaxError(syntaxError("closing", ")"));
-        state.output = utils.escapeLast(state.output, "(");
-        decrement("parens");
-      }
-      while (state.braces > 0) {
-        if (opts.strictBrackets === true) throw new SyntaxError(syntaxError("closing", "}"));
-        state.output = utils.escapeLast(state.output, "{");
-        decrement("braces");
-      }
-      if (opts.strictSlashes !== true && (prev.type === "star" || prev.type === "bracket")) {
-        push({ type: "maybe_slash", value: "", output: `${SLASH_LITERAL}?` });
-      }
-      if (state.backtrack === true) {
-        state.output = "";
-        for (const token of state.tokens) {
-          state.output += token.output != null ? token.output : token.value;
-          if (token.suffix) {
-            state.output += token.suffix;
-          }
-        }
-      }
-      return state;
-    };
-    parse7.fastpaths = (input3, options) => {
-      const opts = { ...options };
-      const max = typeof opts.maxLength === "number" ? Math.min(MAX_LENGTH, opts.maxLength) : MAX_LENGTH;
-      const len = input3.length;
-      if (len > max) {
-        throw new SyntaxError(`Input length: ${len}, exceeds maximum allowed length: ${max}`);
-      }
-      input3 = REPLACEMENTS[input3] || input3;
-      const {
-        DOT_LITERAL,
-        SLASH_LITERAL,
-        ONE_CHAR,
-        DOTS_SLASH,
-        NO_DOT,
-        NO_DOTS,
-        NO_DOTS_SLASH,
-        STAR,
-        START_ANCHOR
-      } = constants3.globChars(opts.windows);
-      const nodot = opts.dot ? NO_DOTS : NO_DOT;
-      const slashDot = opts.dot ? NO_DOTS_SLASH : NO_DOT;
-      const capture = opts.capture ? "" : "?:";
-      const state = { negated: false, prefix: "" };
-      let star = opts.bash === true ? ".*?" : STAR;
-      if (opts.capture) {
-        star = `(${star})`;
-      }
-      const globstar = (opts2) => {
-        if (opts2.noglobstar === true) return star;
-        return `(${capture}(?:(?!${START_ANCHOR}${opts2.dot ? DOTS_SLASH : DOT_LITERAL}).)*?)`;
-      };
-      const create = (str) => {
-        switch (str) {
-          case "*":
-            return `${nodot}${ONE_CHAR}${star}`;
-          case ".*":
-            return `${DOT_LITERAL}${ONE_CHAR}${star}`;
-          case "*.*":
-            return `${nodot}${star}${DOT_LITERAL}${ONE_CHAR}${star}`;
-          case "*/*":
-            return `${nodot}${star}${SLASH_LITERAL}${ONE_CHAR}${slashDot}${star}`;
-          case "**":
-            return nodot + globstar(opts);
-          case "**/*":
-            return `(?:${nodot}${globstar(opts)}${SLASH_LITERAL})?${slashDot}${ONE_CHAR}${star}`;
-          case "**/*.*":
-            return `(?:${nodot}${globstar(opts)}${SLASH_LITERAL})?${slashDot}${star}${DOT_LITERAL}${ONE_CHAR}${star}`;
-          case "**/.*":
-            return `(?:${nodot}${globstar(opts)}${SLASH_LITERAL})?${DOT_LITERAL}${ONE_CHAR}${star}`;
-          default: {
-            const match = /^(.*?)\.(\w+)$/.exec(str);
-            if (!match) return;
-            const source2 = create(match[1]);
-            if (!source2) return;
-            return source2 + DOT_LITERAL + match[2];
-          }
-        }
-      };
-      const output2 = utils.removePrefix(input3, state);
-      let source = create(output2);
-      if (source && opts.strictSlashes !== true) {
-        source += `${SLASH_LITERAL}?`;
-      }
-      return source;
-    };
-    module2.exports = parse7;
-  }
-});
-
-// node_modules/picomatch/lib/picomatch.js
-var require_picomatch = __commonJS({
-  "node_modules/picomatch/lib/picomatch.js"(exports, module2) {
-    "use strict";
-    var scan = require_scan();
-    var parse7 = require_parse3();
-    var utils = require_utils2();
-    var constants3 = require_constants6();
-    var isObject2 = (val) => val && typeof val === "object" && !Array.isArray(val);
-    var picomatch2 = (glob2, options, returnState = false) => {
-      if (Array.isArray(glob2)) {
-        const fns = glob2.map((input3) => picomatch2(input3, options, returnState));
-        const arrayMatcher = (str) => {
-          for (const isMatch of fns) {
-            const state2 = isMatch(str);
-            if (state2) return state2;
-          }
-          return false;
-        };
-        return arrayMatcher;
-      }
-      const isState = isObject2(glob2) && glob2.tokens && glob2.input;
-      if (glob2 === "" || typeof glob2 !== "string" && !isState) {
-        throw new TypeError("Expected pattern to be a non-empty string");
-      }
-      const opts = options || {};
-      const posix3 = opts.windows;
-      const regex = isState ? picomatch2.compileRe(glob2, options) : picomatch2.makeRe(glob2, options, false, true);
-      const state = regex.state;
-      delete regex.state;
-      let isIgnored = () => false;
-      if (opts.ignore) {
-        const ignoreOpts = { ...options, ignore: null, onMatch: null, onResult: null };
-        isIgnored = picomatch2(opts.ignore, ignoreOpts, returnState);
-      }
-      const matcher = (input3, returnObject = false) => {
-        const { isMatch, match, output: output2 } = picomatch2.test(input3, regex, options, { glob: glob2, posix: posix3 });
-        const result = { glob: glob2, state, regex, posix: posix3, input: input3, output: output2, match, isMatch };
-        if (typeof opts.onResult === "function") {
-          opts.onResult(result);
-        }
-        if (isMatch === false) {
-          result.isMatch = false;
-          return returnObject ? result : false;
-        }
-        if (isIgnored(input3)) {
-          if (typeof opts.onIgnore === "function") {
-            opts.onIgnore(result);
-          }
-          result.isMatch = false;
-          return returnObject ? result : false;
-        }
-        if (typeof opts.onMatch === "function") {
-          opts.onMatch(result);
-        }
-        return returnObject ? result : true;
-      };
-      if (returnState) {
-        matcher.state = state;
-      }
-      return matcher;
-    };
-    picomatch2.test = (input3, regex, options, { glob: glob2, posix: posix3 } = {}) => {
-      if (typeof input3 !== "string") {
-        throw new TypeError("Expected input to be a string");
-      }
-      if (input3 === "") {
-        return { isMatch: false, output: "" };
-      }
-      const opts = options || {};
-      const format3 = opts.format || (posix3 ? utils.toPosixSlashes : null);
-      let match = input3 === glob2;
-      let output2 = match && format3 ? format3(input3) : input3;
-      if (match === false) {
-        output2 = format3 ? format3(input3) : input3;
-        match = output2 === glob2;
-      }
-      if (match === false || opts.capture === true) {
-        if (opts.matchBase === true || opts.basename === true) {
-          match = picomatch2.matchBase(input3, regex, options, posix3);
-        } else {
-          match = regex.exec(output2);
-        }
-      }
-      return { isMatch: Boolean(match), match, output: output2 };
-    };
-    picomatch2.matchBase = (input3, glob2, options, posix3 = options && options.windows) => {
-      const regex = glob2 instanceof RegExp ? glob2 : picomatch2.makeRe(glob2, options);
-      return regex.test(utils.basename(input3, { windows: posix3 }));
-    };
-    picomatch2.isMatch = (str, patterns, options) => picomatch2(patterns, options)(str);
-    picomatch2.parse = (pattern, options) => {
-      if (Array.isArray(pattern)) return pattern.map((p) => picomatch2.parse(p, options));
-      return parse7(pattern, { ...options, fastpaths: false });
-    };
-    picomatch2.scan = (input3, options) => scan(input3, options);
-    picomatch2.compileRe = (state, options, returnOutput = false, returnState = false) => {
-      if (returnOutput === true) {
-        return state.output;
-      }
-      const opts = options || {};
-      const prepend = opts.contains ? "" : "^";
-      const append2 = opts.contains ? "" : "$";
-      let source = `${prepend}(?:${state.output})${append2}`;
-      if (state && state.negated === true) {
-        source = `^(?!${source}).*$`;
-      }
-      const regex = picomatch2.toRegex(source, options);
-      if (returnState === true) {
-        regex.state = state;
-      }
-      return regex;
-    };
-    picomatch2.makeRe = (input3, options = {}, returnOutput = false, returnState = false) => {
-      if (!input3 || typeof input3 !== "string") {
-        throw new TypeError("Expected a non-empty string");
-      }
-      let parsed = { negated: false, fastpaths: true };
-      if (options.fastpaths !== false && (input3[0] === "." || input3[0] === "*")) {
-        parsed.output = parse7.fastpaths(input3, options);
-      }
-      if (!parsed.output) {
-        parsed = parse7(input3, options);
-      }
-      return picomatch2.compileRe(parsed, options, returnOutput, returnState);
-    };
-    picomatch2.toRegex = (source, options) => {
-      try {
-        const opts = options || {};
-        return new RegExp(source, opts.flags || (opts.nocase ? "i" : ""));
-      } catch (err) {
-        if (options && options.debug === true) throw err;
-        return /$^/;
-      }
-    };
-    picomatch2.constants = constants3;
-    module2.exports = picomatch2;
-  }
-});
-
-// node_modules/picomatch/index.js
-var require_picomatch2 = __commonJS({
-  "node_modules/picomatch/index.js"(exports, module2) {
-    "use strict";
-    var pico = require_picomatch();
-    var utils = require_utils2();
-    function picomatch2(glob2, options, returnState = false) {
-      if (options && (options.windows === null || options.windows === void 0)) {
-        options = { ...options, windows: utils.isWindows() };
-      }
-      return pico(glob2, options, returnState);
-    }
-    Object.assign(picomatch2, pico);
-    module2.exports = picomatch2;
-  }
-});
-
 // node_modules/semver/internal/constants.js
 var require_constants7 = __commonJS({
   "node_modules/semver/internal/constants.js"(exports, module2) {
@@ -30312,7 +29586,7 @@ var require_semver = __commonJS({
 });
 
 // node_modules/semver/functions/parse.js
-var require_parse4 = __commonJS({
+var require_parse3 = __commonJS({
   "node_modules/semver/functions/parse.js"(exports, module2) {
     "use strict";
     var SemVer = require_semver();
@@ -30337,7 +29611,7 @@ var require_parse4 = __commonJS({
 var require_valid = __commonJS({
   "node_modules/semver/functions/valid.js"(exports, module2) {
     "use strict";
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var valid = (version3, options) => {
       const v = parse7(version3, options);
       return v ? v.version : null;
@@ -30350,7 +29624,7 @@ var require_valid = __commonJS({
 var require_clean = __commonJS({
   "node_modules/semver/functions/clean.js"(exports, module2) {
     "use strict";
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var clean = (version3, options) => {
       const s = parse7(version3.trim().replace(/^[=v]+/, ""), options);
       return s ? s.version : null;
@@ -30387,7 +29661,7 @@ var require_inc = __commonJS({
 var require_diff = __commonJS({
   "node_modules/semver/functions/diff.js"(exports, module2) {
     "use strict";
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var diff = (version1, version22) => {
       const v1 = parse7(version1, null, true);
       const v2 = parse7(version22, null, true);
@@ -30461,7 +29735,7 @@ var require_patch = __commonJS({
 var require_prerelease = __commonJS({
   "node_modules/semver/functions/prerelease.js"(exports, module2) {
     "use strict";
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var prerelease = (version3, options) => {
       const parsed = parse7(version3, options);
       return parsed && parsed.prerelease.length ? parsed.prerelease : null;
@@ -30649,7 +29923,7 @@ var require_coerce = __commonJS({
   "node_modules/semver/functions/coerce.js"(exports, module2) {
     "use strict";
     var SemVer = require_semver();
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var { safeRe: re, t: t2 } = require_re();
     var coerce = (version3, options) => {
       if (version3 instanceof SemVer) {
@@ -30694,7 +29968,7 @@ var require_coerce = __commonJS({
 var require_truncate = __commonJS({
   "node_modules/semver/functions/truncate.js"(exports, module2) {
     "use strict";
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var constants3 = require_constants7();
     var SemVer = require_semver();
     var truncate = (version3, truncation, options) => {
@@ -31941,7 +31215,7 @@ var require_semver2 = __commonJS({
     var constants3 = require_constants7();
     var SemVer = require_semver();
     var identifiers = require_identifiers();
-    var parse7 = require_parse4();
+    var parse7 = require_parse3();
     var valid = require_valid();
     var clean = require_clean();
     var inc = require_inc();
@@ -32027,6 +31301,732 @@ var require_semver2 = __commonJS({
       compareIdentifiers: identifiers.compareIdentifiers,
       rcompareIdentifiers: identifiers.rcompareIdentifiers
     };
+  }
+});
+
+// node_modules/isexe/windows.js
+var require_windows = __commonJS({
+  "node_modules/isexe/windows.js"(exports, module2) {
+    module2.exports = isexe;
+    isexe.sync = sync2;
+    var fs5 = __require("fs");
+    function checkPathExt(path8, options) {
+      var pathext = options.pathExt !== void 0 ? options.pathExt : process.env.PATHEXT;
+      if (!pathext) {
+        return true;
+      }
+      pathext = pathext.split(";");
+      if (pathext.indexOf("") !== -1) {
+        return true;
+      }
+      for (var i2 = 0; i2 < pathext.length; i2++) {
+        var p = pathext[i2].toLowerCase();
+        if (p && path8.substr(-p.length).toLowerCase() === p) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function checkStat(stat4, path8, options) {
+      if (!stat4.isSymbolicLink() && !stat4.isFile()) {
+        return false;
+      }
+      return checkPathExt(path8, options);
+    }
+    function isexe(path8, options, cb) {
+      fs5.stat(path8, function(er, stat4) {
+        cb(er, er ? false : checkStat(stat4, path8, options));
+      });
+    }
+    function sync2(path8, options) {
+      return checkStat(fs5.statSync(path8), path8, options);
+    }
+  }
+});
+
+// node_modules/isexe/mode.js
+var require_mode = __commonJS({
+  "node_modules/isexe/mode.js"(exports, module2) {
+    module2.exports = isexe;
+    isexe.sync = sync2;
+    var fs5 = __require("fs");
+    function isexe(path8, options, cb) {
+      fs5.stat(path8, function(er, stat4) {
+        cb(er, er ? false : checkStat(stat4, options));
+      });
+    }
+    function sync2(path8, options) {
+      return checkStat(fs5.statSync(path8), options);
+    }
+    function checkStat(stat4, options) {
+      return stat4.isFile() && checkMode(stat4, options);
+    }
+    function checkMode(stat4, options) {
+      var mod = stat4.mode;
+      var uid = stat4.uid;
+      var gid = stat4.gid;
+      var myUid = options.uid !== void 0 ? options.uid : process.getuid && process.getuid();
+      var myGid = options.gid !== void 0 ? options.gid : process.getgid && process.getgid();
+      var u3 = parseInt("100", 8);
+      var g = parseInt("010", 8);
+      var o = parseInt("001", 8);
+      var ug = u3 | g;
+      var ret = mod & o || mod & g && gid === myGid || mod & u3 && uid === myUid || mod & ug && myUid === 0;
+      return ret;
+    }
+  }
+});
+
+// node_modules/isexe/index.js
+var require_isexe = __commonJS({
+  "node_modules/isexe/index.js"(exports, module2) {
+    var fs5 = __require("fs");
+    var core;
+    if (process.platform === "win32" || global.TESTING_WINDOWS) {
+      core = require_windows();
+    } else {
+      core = require_mode();
+    }
+    module2.exports = isexe;
+    isexe.sync = sync2;
+    function isexe(path8, options, cb) {
+      if (typeof options === "function") {
+        cb = options;
+        options = {};
+      }
+      if (!cb) {
+        if (typeof Promise !== "function") {
+          throw new TypeError("callback not provided");
+        }
+        return new Promise(function(resolve9, reject) {
+          isexe(path8, options || {}, function(er, is) {
+            if (er) {
+              reject(er);
+            } else {
+              resolve9(is);
+            }
+          });
+        });
+      }
+      core(path8, options || {}, function(er, is) {
+        if (er) {
+          if (er.code === "EACCES" || options && options.ignoreErrors) {
+            er = null;
+            is = false;
+          }
+        }
+        cb(er, is);
+      });
+    }
+    function sync2(path8, options) {
+      try {
+        return core.sync(path8, options || {});
+      } catch (er) {
+        if (options && options.ignoreErrors || er.code === "EACCES") {
+          return false;
+        } else {
+          throw er;
+        }
+      }
+    }
+  }
+});
+
+// node_modules/which/which.js
+var require_which = __commonJS({
+  "node_modules/which/which.js"(exports, module2) {
+    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys";
+    var path8 = __require("path");
+    var COLON = isWindows ? ";" : ":";
+    var isexe = require_isexe();
+    var getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" });
+    var getPathInfo = (cmd, opt) => {
+      const colon = opt.colon || COLON;
+      const pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
+        // windows always checks the cwd first
+        ...isWindows ? [process.cwd()] : [],
+        ...(opt.path || process.env.PATH || /* istanbul ignore next: very unusual */
+        "").split(colon)
+      ];
+      const pathExtExe = isWindows ? opt.pathExt || process.env.PATHEXT || ".EXE;.CMD;.BAT;.COM" : "";
+      const pathExt = isWindows ? pathExtExe.split(colon) : [""];
+      if (isWindows) {
+        if (cmd.indexOf(".") !== -1 && pathExt[0] !== "")
+          pathExt.unshift("");
+      }
+      return {
+        pathEnv,
+        pathExt,
+        pathExtExe
+      };
+    };
+    var which2 = (cmd, opt, cb) => {
+      if (typeof opt === "function") {
+        cb = opt;
+        opt = {};
+      }
+      if (!opt)
+        opt = {};
+      const { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt);
+      const found = [];
+      const step = (i2) => new Promise((resolve9, reject) => {
+        if (i2 === pathEnv.length)
+          return opt.all && found.length ? resolve9(found) : reject(getNotFoundError(cmd));
+        const ppRaw = pathEnv[i2];
+        const pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw;
+        const pCmd = path8.join(pathPart, cmd);
+        const p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        resolve9(subStep(p, i2, 0));
+      });
+      const subStep = (p, i2, ii) => new Promise((resolve9, reject) => {
+        if (ii === pathExt.length)
+          return resolve9(step(i2 + 1));
+        const ext = pathExt[ii];
+        isexe(p + ext, { pathExt: pathExtExe }, (er, is) => {
+          if (!er && is) {
+            if (opt.all)
+              found.push(p + ext);
+            else
+              return resolve9(p + ext);
+          }
+          return resolve9(subStep(p, i2, ii + 1));
+        });
+      });
+      return cb ? step(0).then((res) => cb(null, res), cb) : step(0);
+    };
+    var whichSync = (cmd, opt) => {
+      opt = opt || {};
+      const { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt);
+      const found = [];
+      for (let i2 = 0; i2 < pathEnv.length; i2++) {
+        const ppRaw = pathEnv[i2];
+        const pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw;
+        const pCmd = path8.join(pathPart, cmd);
+        const p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        for (let j = 0; j < pathExt.length; j++) {
+          const cur = p + pathExt[j];
+          try {
+            const is = isexe.sync(cur, { pathExt: pathExtExe });
+            if (is) {
+              if (opt.all)
+                found.push(cur);
+              else
+                return cur;
+            }
+          } catch (ex) {
+          }
+        }
+      }
+      if (opt.all && found.length)
+        return found;
+      if (opt.nothrow)
+        return null;
+      throw getNotFoundError(cmd);
+    };
+    module2.exports = which2;
+    which2.sync = whichSync;
+  }
+});
+
+// node_modules/path-key/index.js
+var require_path_key = __commonJS({
+  "node_modules/path-key/index.js"(exports, module2) {
+    "use strict";
+    var pathKey = (options = {}) => {
+      const environment = options.env || process.env;
+      const platform3 = options.platform || process.platform;
+      if (platform3 !== "win32") {
+        return "PATH";
+      }
+      return Object.keys(environment).reverse().find((key) => key.toUpperCase() === "PATH") || "Path";
+    };
+    module2.exports = pathKey;
+    module2.exports.default = pathKey;
+  }
+});
+
+// node_modules/cross-spawn/lib/util/resolveCommand.js
+var require_resolveCommand = __commonJS({
+  "node_modules/cross-spawn/lib/util/resolveCommand.js"(exports, module2) {
+    "use strict";
+    var path8 = __require("path");
+    var which2 = require_which();
+    var getPathKey = require_path_key();
+    function getPathExt(env2) {
+      const key = Object.keys(env2).find((name) => name.toUpperCase() === "PATHEXT");
+      return key ? env2[key] : void 0;
+    }
+    function resolveCommandAttempt(parsed, withoutPathExt) {
+      const env2 = parsed.options.env || process.env;
+      const cwd = process.cwd();
+      const hasCustomCwd = parsed.options.cwd != null;
+      const shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
+      if (shouldSwitchCwd) {
+        try {
+          process.chdir(parsed.options.cwd);
+        } catch (err) {
+        }
+      }
+      let resolved;
+      try {
+        resolved = which2.sync(parsed.command, {
+          path: env2[getPathKey({ env: env2 })],
+          pathExt: withoutPathExt ? path8.delimiter : getPathExt(env2)
+        });
+      } catch (e) {
+      } finally {
+        if (shouldSwitchCwd) {
+          process.chdir(cwd);
+        }
+      }
+      if (resolved) {
+        resolved = path8.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved);
+      }
+      return resolved;
+    }
+    function resolveCommand(parsed) {
+      return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, true);
+    }
+    module2.exports = resolveCommand;
+  }
+});
+
+// node_modules/cross-spawn/lib/util/escape.js
+var require_escape = __commonJS({
+  "node_modules/cross-spawn/lib/util/escape.js"(exports, module2) {
+    "use strict";
+    var metaCharsRegExp = /([()\][!^"`<>&|;, *?])/g;
+    var lineBreakRegExp = /[\r\n]/;
+    function assertNoLineBreaks(arg) {
+      if (lineBreakRegExp.test(arg)) {
+        throw new TypeError("The command and its arguments cannot contain line breaks when executed through cmd.exe");
+      }
+    }
+    function escapePercent(arg) {
+      return arg.replace(/%/g, "%%cd:~,%");
+    }
+    function quoteArgument(arg, escapedQuote) {
+      let quoted = '"';
+      let backslashes = 0;
+      for (const char of arg) {
+        if (char === "\\") {
+          backslashes += 1;
+          continue;
+        }
+        if (char === '"') {
+          quoted += "\\".repeat(backslashes * 2) + escapedQuote;
+        } else {
+          quoted += "\\".repeat(backslashes) + char;
+        }
+        backslashes = 0;
+      }
+      return `${quoted}${"\\".repeat(backslashes * 2)}"`;
+    }
+    function escapeCommand(arg) {
+      assertNoLineBreaks(arg);
+      return `"${escapePercent(arg)}"`;
+    }
+    function escapeArgument(arg) {
+      arg = `${arg}`;
+      assertNoLineBreaks(arg);
+      arg = quoteArgument(arg, '\\"');
+      arg = escapePercent(arg.replace(metaCharsRegExp, "^$1"));
+      return arg;
+    }
+    function escapeBatchCommand(arg) {
+      assertNoLineBreaks(arg);
+      return `"${escapePercent(arg)}"`;
+    }
+    function escapeBatchArgument(arg) {
+      arg = `${arg}`;
+      assertNoLineBreaks(arg);
+      return escapePercent(quoteArgument(arg, '""'));
+    }
+    module2.exports.command = escapeCommand;
+    module2.exports.argument = escapeArgument;
+    module2.exports.batchCommand = escapeBatchCommand;
+    module2.exports.batchArgument = escapeBatchArgument;
+  }
+});
+
+// node_modules/shebang-regex/index.js
+var require_shebang_regex = __commonJS({
+  "node_modules/shebang-regex/index.js"(exports, module2) {
+    "use strict";
+    module2.exports = /^#!(.*)/;
+  }
+});
+
+// node_modules/shebang-command/index.js
+var require_shebang_command = __commonJS({
+  "node_modules/shebang-command/index.js"(exports, module2) {
+    "use strict";
+    var shebangRegex = require_shebang_regex();
+    module2.exports = (string4 = "") => {
+      const match = string4.match(shebangRegex);
+      if (!match) {
+        return null;
+      }
+      const [path8, argument] = match[0].replace(/#! ?/, "").split(" ");
+      const binary = path8.split("/").pop();
+      if (binary === "env") {
+        return argument;
+      }
+      return argument ? `${binary} ${argument}` : binary;
+    };
+  }
+});
+
+// node_modules/cross-spawn/lib/util/readShebang.js
+var require_readShebang = __commonJS({
+  "node_modules/cross-spawn/lib/util/readShebang.js"(exports, module2) {
+    "use strict";
+    var fs5 = __require("fs");
+    var shebangCommand = require_shebang_command();
+    function readShebang(command2) {
+      const size = 150;
+      const buffer = Buffer.alloc(size);
+      let fd;
+      try {
+        fd = fs5.openSync(command2, "r");
+        fs5.readSync(fd, buffer, 0, size, 0);
+      } catch (e) {
+      } finally {
+        if (fd !== void 0) {
+          try {
+            fs5.closeSync(fd);
+          } catch (e) {
+          }
+        }
+      }
+      return shebangCommand(buffer.toString());
+    }
+    module2.exports = readShebang;
+  }
+});
+
+// node_modules/cross-spawn/lib/parse.js
+var require_parse4 = __commonJS({
+  "node_modules/cross-spawn/lib/parse.js"(exports, module2) {
+    "use strict";
+    var path8 = __require("path");
+    var resolveCommand = require_resolveCommand();
+    var escape = require_escape();
+    var readShebang = require_readShebang();
+    var isWin2 = process.platform === "win32";
+    var isExecutableRegExp = /\.(?:com|exe)$/i;
+    var isBatchFileRegExp = /\.(?:bat|cmd)$/i;
+    var trailingDotsAndSpacesRegExp = /[.\s]+$/;
+    function detectShebang(parsed) {
+      parsed.file = resolveCommand(parsed);
+      const shebang = parsed.file && readShebang(parsed.file);
+      if (shebang) {
+        parsed.args.unshift(parsed.file);
+        parsed.command = shebang;
+        return resolveCommand(parsed);
+      }
+      return parsed.file;
+    }
+    function isBatchFile(parsed, commandFile) {
+      if (commandFile) {
+        return isBatchFileRegExp.test(commandFile.replace(trailingDotsAndSpacesRegExp, ""));
+      }
+      const command2 = parsed.command.replace(trailingDotsAndSpacesRegExp, "");
+      const file2 = command2 !== parsed.command ? resolveCommand(Object.assign({}, parsed, { command: command2 })) : null;
+      return isBatchFileRegExp.test(file2 || command2);
+    }
+    function parseNonShell(parsed) {
+      if (!isWin2) {
+        return parsed;
+      }
+      parsed.command = parsed.command.replace(/"/g, "");
+      const commandFile = detectShebang(parsed);
+      const needsShell = !isExecutableRegExp.test(commandFile);
+      if (parsed.options.forceShell || needsShell) {
+        parsed.command = path8.normalize(parsed.command);
+        if (isBatchFile(parsed, commandFile)) {
+          parsed.command = escape.batchCommand(commandFile ? path8.normalize(commandFile) : parsed.command);
+          parsed.args = parsed.args.map((arg) => escape.batchArgument(arg));
+        } else {
+          parsed.command = escape.command(parsed.command);
+          parsed.args = parsed.args.map((arg) => escape.argument(arg));
+        }
+        const shellCommand = [parsed.command].concat(parsed.args).join(" ");
+        parsed.args = ["/d", "/e:on", "/v:off", "/s", "/c", `"${shellCommand}"`];
+        parsed.command = process.env.comspec || "cmd.exe";
+        parsed.options.windowsVerbatimArguments = true;
+      }
+      return parsed;
+    }
+    function parse7(command2, args, options) {
+      if (args && !Array.isArray(args)) {
+        options = args;
+        args = null;
+      }
+      args = args ? args.slice(0) : [];
+      options = Object.assign({}, options);
+      const parsed = {
+        command: command2,
+        args,
+        options,
+        file: void 0,
+        original: {
+          command: command2,
+          args
+        }
+      };
+      return options.shell ? parsed : parseNonShell(parsed);
+    }
+    module2.exports = parse7;
+  }
+});
+
+// node_modules/cross-spawn/lib/enoent.js
+var require_enoent = __commonJS({
+  "node_modules/cross-spawn/lib/enoent.js"(exports, module2) {
+    "use strict";
+    var isWin2 = process.platform === "win32";
+    function notFoundError(original, syscall) {
+      return Object.assign(new Error(`${syscall} ${original.command} ENOENT`), {
+        code: "ENOENT",
+        errno: "ENOENT",
+        syscall: `${syscall} ${original.command}`,
+        path: original.command,
+        spawnargs: original.args
+      });
+    }
+    function hookChildProcess(cp, parsed) {
+      if (!isWin2) {
+        return;
+      }
+      const originalEmit = cp.emit;
+      cp.emit = function(name, arg1) {
+        if (name === "exit") {
+          const err = verifyENOENT(arg1, parsed);
+          if (err) {
+            return originalEmit.call(cp, "error", err);
+          }
+        }
+        return originalEmit.apply(cp, arguments);
+      };
+    }
+    function verifyENOENT(status2, parsed) {
+      if (isWin2 && status2 === 1 && !parsed.file) {
+        return notFoundError(parsed.original, "spawn");
+      }
+      return null;
+    }
+    function verifyENOENTSync(status2, parsed) {
+      if (isWin2 && status2 === 1 && !parsed.file) {
+        return notFoundError(parsed.original, "spawnSync");
+      }
+      return null;
+    }
+    module2.exports = {
+      hookChildProcess,
+      verifyENOENT,
+      verifyENOENTSync,
+      notFoundError
+    };
+  }
+});
+
+// node_modules/cross-spawn/index.js
+var require_cross_spawn = __commonJS({
+  "node_modules/cross-spawn/index.js"(exports, module2) {
+    "use strict";
+    var cp = __require("child_process");
+    var parse7 = require_parse4();
+    var enoent = require_enoent();
+    function spawn3(command2, args, options) {
+      const parsed = parse7(command2, args, options);
+      const spawned = cp.spawn(parsed.command, parsed.args, parsed.options);
+      enoent.hookChildProcess(spawned, parsed);
+      return spawned;
+    }
+    function spawnSync(command2, args, options) {
+      const parsed = parse7(command2, args, options);
+      const result = cp.spawnSync(parsed.command, parsed.args, parsed.options);
+      result.error = result.error || enoent.verifyENOENTSync(result.status, parsed);
+      return result;
+    }
+    module2.exports = spawn3;
+    module2.exports.spawn = spawn3;
+    module2.exports.sync = spawnSync;
+    module2.exports._parse = parse7;
+    module2.exports._enoent = enoent;
+  }
+});
+
+// require("../dist/**/*/ctrlc-windows.node") in node_modules/ctrlc-windows/lib/index.js
+var globRequire_dist_ctrlc_windows_node;
+var init_ = __esm({
+  'require("../dist/**/*/ctrlc-windows.node") in node_modules/ctrlc-windows/lib/index.js'() {
+    globRequire_dist_ctrlc_windows_node = __glob({
+      "../dist/arm64/ctrlc-windows.node": () => __require("./ctrlc-windows-P2XK3PAJ.node"),
+      "../dist/x64/ctrlc-windows.node": () => __require("./ctrlc-windows-MXGHUNWG.node")
+    });
+  }
+});
+
+// node_modules/ctrlc-windows/lib/posix.js
+var require_posix = __commonJS({
+  "node_modules/ctrlc-windows/lib/posix.js"(exports, module2) {
+    module2.exports = {
+      ctrlc() {
+        let error63 = new Error("tried to invoke windows-specific ctrlc on a non-windows platform");
+        error63.name = "PlatformError";
+        throw error63;
+      }
+    };
+  }
+});
+
+// node_modules/ctrlc-windows/lib/index.js
+var require_lib2 = __commonJS({
+  "node_modules/ctrlc-windows/lib/index.js"(exports, module2) {
+    init_();
+    var { platform: platform3, arch: arch2 } = __require("os");
+    var { join: join6 } = __require("path");
+    var archDistDirName = arch2() === "arm64" ? "arm64" : "x64";
+    var native = platform3() === "win32" ? globRequire_dist_ctrlc_windows_node(`../dist/${archDistDirName}/ctrlc-windows.node`) : require_posix();
+    module2.exports = {
+      ctrlc(pid) {
+        try {
+          if (process.kill(pid, 0)) {
+            const processKillerPath = join6(__dirname, "..", `dist/${archDistDirName}/process-killer.exe`);
+            native.ctrlc(pid, processKillerPath);
+          }
+        } catch (error63) {
+          if (error63.code !== "ESRCH") {
+            throw error63;
+          }
+        }
+      }
+    };
+  }
+});
+
+// node_modules/shellwords-ts/dist/shellwords.js
+var require_shellwords = __commonJS({
+  "node_modules/shellwords-ts/dist/shellwords.js"(exports) {
+    "use strict";
+    var __makeTemplateObject = exports && exports.__makeTemplateObject || function(cooked, raw) {
+      if (Object.defineProperty) {
+        Object.defineProperty(cooked, "raw", { value: raw });
+      } else {
+        cooked.raw = raw;
+      }
+      return cooked;
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.join = exports.escape = exports.split = void 0;
+    function scan(line, pattern, callback2) {
+      var result = "";
+      var match;
+      while (!!line.length) {
+        match = line.match(pattern);
+        if (match) {
+          result += line.slice(0, match.index);
+          result += callback2(match);
+          line = line.slice(match.index + match[0].length);
+        } else {
+          result += line;
+          line = "";
+        }
+      }
+      return result;
+    }
+    function rgx(tmplObj) {
+      var regexText = tmplObj.raw[0];
+      var wsrgx = /^\s+|\s+\n|\s*#[\s\S]*?\n|\n/gm;
+      var txt2 = regexText.replace(wsrgx, "");
+      return new RegExp(txt2, "m");
+    }
+    var SHELL_PARSE_REGEX = rgx(templateObject_1 || (templateObject_1 = __makeTemplateObject([`
+s*                     # Leading whitespace
+(?=(                      # Mimic "(?>)" -> http://blog.stevenlevithan.com/archives/mimic-atomic-groups
+  ([^s\\'"]+)          # Normal words
+  |                       #
+  '([^']*)'              # Stuff in single quotes
+  |                       #
+  "((?:[^"\\]|\\.)*)"    # Stuff in double quotes
+  |                       #
+  (\\.?)                  # Escaped character
+  |                       #
+  (S)                    # Garbage
+))1                      #
+(s|$)?                 # Seperator
+`], [`
+\\s*                     # Leading whitespace
+(?=(                      # Mimic "(?>)" -> http://blog.stevenlevithan.com/archives/mimic-atomic-groups
+  ([^\\s\\\\\\'\\"]+)          # Normal words
+  |                       #
+  '([^\\']*)'              # Stuff in single quotes
+  |                       #
+  "((?:[^\\"\\\\]|\\\\.)*)"    # Stuff in double quotes
+  |                       #
+  (\\\\.?)                  # Escaped character
+  |                       #
+  (\\S)                    # Garbage
+))\\1                      #
+(\\s|$)?                 # Seperator
+`])));
+    function split(line, callback2) {
+      var words = [];
+      var field = "";
+      var rawParsed = "";
+      scan(line, SHELL_PARSE_REGEX, function(match) {
+        var raw = match[0], word = match[2], sq = match[3], dq = match[4], esc2 = match[5], garbage = match[6], separator = match[7];
+        if ("string" === typeof garbage) {
+          throw new Error("Unmatched quote");
+        }
+        rawParsed += raw;
+        field += word || sq || dq && dq.replace(/\\([$`"\\\n])/g, "$1") || (esc2 || "").replace(/\\(.)/g, "$1");
+        if ("string" === typeof separator || "" === sq || "" === dq) {
+          words.push(field);
+          if ("function" === typeof callback2) {
+            callback2(rawParsed);
+          }
+          rawParsed = "";
+          return field = "";
+        }
+      });
+      if (field) {
+        words.push(field);
+        if ("function" === typeof callback2) {
+          callback2(rawParsed);
+        }
+      }
+      return words;
+    }
+    exports.split = split;
+    function escape(raw) {
+      if (!raw) {
+        return "''";
+      }
+      return raw.replace(/[^A-Za-z0-9_\-.,:+\/@\n]/g, "\\$&").replace(/\n/g, "'\n'");
+    }
+    exports.escape = escape;
+    function join6(strings) {
+      var results = [];
+      for (var _i = 0, strings_1 = strings; _i < strings_1.length; _i++) {
+        var s = strings_1[_i];
+        results.push(escape(s));
+      }
+      return results.join(" ");
+    }
+    exports.join = join6;
+    var Shellwords = /* @__PURE__ */ (function() {
+      function Shellwords2() {
+        this.split = split;
+        this.escape = escape;
+        this.join = join6;
+      }
+      return Shellwords2;
+    })();
+    exports.default = new Shellwords();
+    var templateObject_1;
   }
 });
 
@@ -37584,2452 +37584,7 @@ async function lookup(request2) {
 
 // src/covector.ts
 import { lstat as lstat2, mkdir as mkdir3, rm as rm2, rmdir as rmdir2, writeFile as writeFile6 } from "node:fs/promises";
-import { isAbsolute as isAbsolute2, join as join4, relative as relative4, resolve as resolve8, sep as sep4 } from "node:path";
-
-// node_modules/@covector/assemble/dist/index.mjs
-var import_yaml2 = __toESM(require_dist(), 1);
-
-// node_modules/@covector/command/dist/template.mjs
-import.meta.url;
-var reForbiddenIdentifierChars = /[()=,{}\[\]\/\s]/;
-var reEscape = /<%-([\s\S]+?)%>/g;
-var reEvaluate = /<%([\s\S]+?)%>/g;
-var reInterpolate = /<%=([\s\S]+?)%>/g;
-var reEsTemplate = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g;
-var reNoMatch = /($^)/;
-var reEmptyStringLeading = /\b__p \+= '';/g;
-var reEmptyStringMiddle = /\b(__p \+=) '' \+/g;
-var reEmptyStringTrailing = /(__e\(.*?\)|\b__t\)) \+\n'';/g;
-var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
-var stringEscapes = {
-  "\\": "\\",
-  "'": "'",
-  "\n": "n",
-  "\r": "r",
-  "\u2028": "u2028",
-  "\u2029": "u2029"
-};
-var templateSettings = {
-  escape: reEscape,
-  evaluate: reEvaluate,
-  interpolate: reInterpolate,
-  variable: ""
-};
-function template(string4, options = {}) {
-  options = Object.assign({}, options, templateSettings);
-  var isEscaping, isEvaluating, index = 0, interpolate = reInterpolate, source = "__p += '";
-  var reDelimiters = RegExp(reEscape.source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + reNoMatch.source + "|$", "g");
-  string4.replace(reDelimiters, function(match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset) {
-    interpolateValue || (interpolateValue = esTemplateValue);
-    source += string4.slice(index, offset).replace(reUnescapedString, (chr) => "\\" + stringEscapes[chr]);
-    if (escapeValue) {
-      isEscaping = true;
-      source += "' +\n__e(" + escapeValue + ") +\n'";
-    }
-    if (evaluateValue) {
-      isEvaluating = true;
-      source += "';\n" + evaluateValue + ";\n__p += '";
-    }
-    if (interpolateValue) source += "' +\n((__t = (" + interpolateValue + ")) == null ? '' : __t) +\n'";
-    index = offset + match.length;
-    return match;
-  });
-  source += "';\n";
-  const variable = "variable" in options && options.variable;
-  if (!variable) source = "with (obj) {\n" + source + "\n}\n";
-  else if (reForbiddenIdentifierChars.test(variable)) throw new Error("Invalid `variable` option passed into string `template`");
-  source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
-  source = "function(" + (variable || "obj") + ") {\n" + (variable ? "" : "obj || (obj = {});\n") + "var __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\nfunction print() { __p += __j.call(arguments, '') }\n" : ";\n") + source + "return __p\n}";
-  return Function("return " + source).apply(void 0);
-}
-
-// node_modules/effection/esm/lib/result.js
-function Ok(value) {
-  if (typeof value === "undefined") {
-    return Unit;
-  }
-  return { ok: true, value };
-}
-function Err(cause) {
-  let result = {
-    ok: false,
-    error: cause instanceof Error ? cause : new ThrownValueError(String(cause), { cause })
-  };
-  return Object.defineProperty(result, "cause", {
-    configurable: true,
-    get() {
-      return result.error;
-    }
-  });
-}
-var ThrownValueError = class extends Error {
-  constructor(message, options) {
-    super(message, options);
-    this.name = "ThrownValueError";
-  }
-};
-function unbox(result) {
-  if (result.ok) {
-    return result.value;
-  } else {
-    throw result.error instanceof ThrownValueError ? result.error.cause : result.error;
-  }
-}
-var Unit = Object.freeze({ ok: true });
-
-// node_modules/effection/esm/lib/do.js
-function Do(effect) {
-  return {
-    [Symbol.iterator]() {
-      let result = void 0;
-      let perform = {
-        description: `do <${effect.description}>`,
-        enter(resolve9, routine) {
-          return effect.enter((r2) => {
-            resolve9(result = r2);
-          }, routine);
-        }
-      };
-      return {
-        next() {
-          if (result) {
-            return { done: true, value: unbox(result) };
-          } else {
-            return { done: false, value: perform };
-          }
-        },
-        throw(error63) {
-          throw error63;
-        }
-      };
-    }
-  };
-}
-
-// node_modules/effection/esm/lib/action.js
-function action(executor, desc) {
-  return Do({
-    description: desc ?? "action",
-    enter: (settle2) => {
-      let resolve9 = (value) => {
-        settle2(Ok(value));
-      };
-      let reject = (error63) => {
-        settle2(Err(error63));
-      };
-      let discard = executor(resolve9, reject);
-      return (discarded) => {
-        try {
-          discard();
-          discarded(Ok());
-        } catch (error63) {
-          discarded(Err(error63));
-        }
-      };
-    }
-  });
-}
-
-// node_modules/effection/esm/lib/context.js
-function createContext(name, defaultValue) {
-  let context3 = {
-    name,
-    defaultValue,
-    get: () => Do(Get(context3)),
-    set: (value) => Do(Set2(context3, value)),
-    expect: () => Do(Expect(context3)),
-    delete: () => Do(Delete(context3)),
-    *with(value, operation) {
-      let scope = yield* Do(UseScope((scope2) => scope2, "useScope()"));
-      let original = scope.hasOwn(context3) ? scope.get(context3) : void 0;
-      try {
-        return yield* operation(scope.set(context3, value));
-      } finally {
-        if (typeof original === "undefined") {
-          scope.delete(context3);
-        } else {
-          scope.set(context3, original);
-        }
-      }
-    }
-  };
-  return context3;
-}
-var Get = (context3) => UseScope((scope) => scope.get(context3), `get(${context3.name})`);
-var Set2 = (context3, value) => UseScope((scope) => scope.set(context3, value), `set(${context3.name}, ${value})`);
-var Expect = (context3) => UseScope((scope) => scope.expect(context3), `expect(${context3.name})`);
-var Delete = (context3) => UseScope((scope) => scope.delete(context3), `delete(${context3.name})`);
-function UseScope(fn, description) {
-  return {
-    description,
-    enter: (resolve9, { scope }) => {
-      resolve9(Ok(fn(scope)));
-      return (resolve10) => {
-        resolve10(Ok());
-      };
-    }
-  };
-}
-
-// node_modules/effection/esm/lib/contexts.js
-var Routine = createContext("@effection/coroutine");
-var Priority = createContext("@effection/scope.generation", 0);
-var Children = createContext("@effection/scope.children");
-
-// node_modules/effection/esm/lib/api-internal.js
-function createApiInternal(name, core) {
-  let fields = Object.keys(core);
-  let context3 = createContext(`api::${name}`);
-  let api3 = {
-    core,
-    context: context3,
-    invoke: (scope, key, args) => {
-      let handle = scope.get(api3.context)?.handle ?? core;
-      let member = handle[key];
-      if (typeof member === "function") {
-        return member(...args);
-      } else {
-        return member;
-      }
-    },
-    around: (decorator, options = { at: "max" }) => ({
-      *[Symbol.iterator]() {
-        let scope = yield GetScope;
-        decorateApi(scope, api3, decorator, options);
-      }
-    }),
-    operations: fields.reduce((sum, field) => {
-      if (typeof core[field] === "function") {
-        return Object.assign(sum, {
-          [field]: (...args) => ({
-            *[Symbol.iterator]() {
-              let scope = yield GetScope;
-              let target = api3.invoke(scope, field, args);
-              return isOperation(target) ? yield* target : target;
-            }
-          })
-        });
-      } else {
-        return Object.assign(sum, {
-          [field]: {
-            *[Symbol.iterator]() {
-              let scope = yield GetScope;
-              let target = api3.invoke(scope, field, []);
-              return isOperation(target) ? yield* target : target;
-            }
-          }
-        });
-      }
-    }, {})
-  };
-  return api3;
-}
-function decorateApi(scope, api3, decorator, options) {
-  let current = scope.get(api3.context) ?? { total: {}, local: {} };
-  let hasOwnContext = scope.hasOwn(api3.context);
-  let total = hasOwnContext ? current.total : decorate2(current.total, current.local);
-  let local = decorate2(hasOwnContext ? current.local : {}, {
-    [options?.at ?? "max"]: decorator
-  });
-  if (!hasOwnContext) {
-    scope.set(api3.context, {
-      local,
-      total,
-      handle: api3.core
-    });
-  } else {
-    current.local = local;
-  }
-  install(scope, api3, total);
-}
-function decorate2(base, next2) {
-  return {
-    max: base.max ? next2.max ? append(base.max, next2.max) : base.max : next2.max,
-    min: next2.min ? base.min ? append(next2.min, base.min) : next2.min : base.min
-  };
-}
-function append(outer, inner) {
-  let result = { ...outer };
-  for (let key of Object.keys(inner)) {
-    let current = outer[key];
-    let decoration = inner[key];
-    if (!current) {
-      result[key] = decoration;
-    } else {
-      let pair = [current, decoration];
-      result[key] = combine(pair);
-    }
-  }
-  return result;
-}
-function install(scope, api3, total) {
-  if (scope.hasOwn(api3.context)) {
-    let context3 = scope.expect(api3.context);
-    context3.total = total;
-    total = decorate2(context3.total, context3.local);
-    context3.handle = createApiHandle(total, api3.core);
-  }
-  for (let child2 of scope.expect(Children)) {
-    install(child2, api3, total);
-  }
-}
-function createApiHandle(decoration, core) {
-  let around = decoration.max ? decoration.min ? append(decoration.max, decoration.min) : decoration.max : decoration.min;
-  if (!around) {
-    return core;
-  }
-  let handle = {};
-  for (let key of Object.keys(core)) {
-    let middleware = around[key];
-    if (middleware) {
-      if (typeof core[key] === "function") {
-        handle[key] = ((...args) => middleware(args, core[key]));
-      } else {
-        Object.defineProperty(handle, key, {
-          enumerable: true,
-          get() {
-            return middleware([], () => core[key]);
-          }
-        });
-      }
-    } else {
-      handle[key] = core[key];
-    }
-  }
-  return handle;
-}
-function isOperation(target) {
-  return target && !isNativeIterable(target) && typeof target[Symbol.iterator] === "function";
-}
-function isNativeIterable(target) {
-  return typeof target === "string" || Array.isArray(target) || target instanceof Map || target instanceof Set;
-}
-function combine(middlewares) {
-  if (middlewares.length === 0) {
-    return (args, next2) => next2(...args);
-  }
-  return middlewares.reduceRight((sum, middleware) => (args, next2) => middleware(args, (...args2) => sum(args2, next2)));
-}
-var GetScope = {
-  description: "Fast, non-typesafe lookup of co-routine scope",
-  enter: (resolve9, routine) => {
-    resolve9(Ok(routine.scope));
-    return (didExit) => didExit(Ok());
-  }
-};
-
-// node_modules/effection/esm/lib/api.js
-function createApi(name, core) {
-  return createApiInternal(name, core);
-}
-var api = {
-  Scope: createApi("Scope", {
-    create() {
-      throw new TypeError(`no handler for Scope.create()`);
-    },
-    destroy(scope) {
-      return scope.destroy();
-    },
-    set(scope, context3, value) {
-      return scope.contexts[context3.name] = value;
-    },
-    delete(scope, context3) {
-      return delete scope.contexts[context3.name];
-    }
-  }),
-  Main: createApi("Main", {
-    main() {
-      throw new TypeError(`missing handler for "main()"`);
-    }
-  })
-};
-
-// node_modules/effection/esm/lib/lazy-promise.js
-function lazyPromiseWithResolvers() {
-  let result = void 0;
-  let settle2 = (outcome) => {
-    if (!result) {
-      result = outcome;
-    }
-  };
-  let resolve9 = ((value) => settle2(Ok(value)));
-  let reject = (error63) => settle2(Err(error63));
-  let promise3 = lazyPromise((resolve10, reject2) => {
-    let record2 = (result2) => {
-      try {
-        resolve10(unbox(result2));
-      } catch (error63) {
-        reject2(error63);
-      }
-    };
-    if (result) {
-      record2(result);
-    } else {
-      settle2 = record2;
-    }
-  });
-  return { promise: promise3, resolve: resolve9, reject };
-}
-function lazyPromise(resolver) {
-  let _promise2 = void 0;
-  let reify = async () => {
-    if (!_promise2) {
-      _promise2 = new Promise(resolver);
-    }
-    return await _promise2;
-  };
-  let promise3 = Object.create(Promise.prototype, {
-    then: {
-      enumerable: false,
-      value: (...args) => reify().then(...args)
-    },
-    catch: {
-      enumerable: false,
-      value: (...args) => reify().catch(...args)
-    },
-    finally: {
-      enumerable: false,
-      value: (...args) => reify().finally(...args)
-    }
-  });
-  return promise3;
-}
-
-// node_modules/effection/esm/lib/with-resolvers.js
-function withResolvers(description) {
-  let continuations = /* @__PURE__ */ new Set();
-  let result = void 0;
-  let operation = action(function(resolve10, reject2) {
-    let settle3 = (outcome) => {
-      if (outcome.ok) {
-        resolve10(outcome.value);
-      } else {
-        reject2(outcome.error);
-      }
-    };
-    if (result) {
-      settle3(result);
-      return () => {
-      };
-    } else {
-      continuations.add(settle3);
-      return () => continuations.delete(settle3);
-    }
-  }, description);
-  let settle2 = (outcome) => {
-    if (!result) {
-      result = outcome;
-    }
-    for (let continuation of continuations) {
-      continuation(result);
-    }
-  };
-  let resolve9 = (value) => settle2(Ok(value));
-  let reject = (error63) => settle2(Err(error63));
-  return { operation, resolve: resolve9, reject };
-}
-
-// node_modules/effection/esm/lib/future.js
-function createFuture() {
-  let promise3 = lazyPromiseWithResolvers();
-  let operation = withResolvers();
-  let resolve9 = (value) => {
-    promise3.resolve(value);
-    operation.resolve(value);
-  };
-  let reject = (error63) => {
-    promise3.reject(error63);
-    operation.reject(error63);
-  };
-  let future = Object.defineProperties(promise3.promise, {
-    [Symbol.iterator]: {
-      enumerable: false,
-      value: operation.operation[Symbol.iterator]
-    },
-    [Symbol.toStringTag]: {
-      enumerable: false,
-      configurable: true,
-      value: "Future"
-    }
-  });
-  return { future, resolve: resolve9, reject };
-}
-
-// node_modules/effection/esm/lib/maybe.js
-function Just(value) {
-  if (typeof value === "undefined") {
-    return { exists: true };
-  } else {
-    return { exists: true, value };
-  }
-}
-function Nothing() {
-  return nothing;
-}
-var nothing = { exists: false };
-
-// node_modules/effection/esm/lib/priority-queue.js
-var PriorityQueue = class {
-  constructor() {
-    Object.defineProperty(this, "tiers", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: []
-    });
-    Object.defineProperty(this, "min", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: 0
-    });
-    Object.defineProperty(this, "max", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: 0
-    });
-  }
-  push(priority, item) {
-    let tier = this.tiers[priority];
-    if (!tier) {
-      tier = this.tiers[priority] = new Tier();
-    }
-    tier.push(item);
-    if (priority < this.min) {
-      this.min = priority;
-    }
-    if (priority > this.max) {
-      this.max = priority;
-    }
-  }
-  pop() {
-    for (let current = this.min; current <= this.max; current++) {
-      let items = this.tiers[current];
-      if (items && items.length > 0) {
-        let value = items.shift();
-        this.min = items.length === 0 ? current + 1 : current;
-        return value;
-      }
-    }
-    this.min = 0;
-    this.max = 0;
-  }
-};
-var Tier = class {
-  constructor(maxDeadSlots = 1024) {
-    Object.defineProperty(this, "maxDeadSlots", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: maxDeadSlots
-    });
-    Object.defineProperty(this, "items", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: []
-    });
-    Object.defineProperty(this, "head", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: 0
-    });
-  }
-  push(item) {
-    this.items.push(item);
-  }
-  shift() {
-    if (this.head < this.items.length) {
-      let item = this.items[this.head];
-      this.items[this.head] = void 0;
-      this.head++;
-      if (this.head > this.maxDeadSlots) {
-        this.items = this.items.slice(this.head);
-        this.head = 0;
-      }
-      return item;
-    }
-  }
-  get length() {
-    return this.items.length - this.head;
-  }
-};
-
-// node_modules/effection/esm/lib/reducer.js
-var Reducer = class {
-  constructor() {
-    Object.defineProperty(this, "reducing", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: false
-    });
-    Object.defineProperty(this, "queue", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: new InstructionQueue()
-    });
-    Object.defineProperty(this, "schedule", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: (routine) => {
-        let { queue } = this;
-        queue.enqueue(routine, routine.scope.expect(Priority));
-        if (this.reducing)
-          return;
-        try {
-          this.reducing = true;
-          for (let routine2 = queue.dequeue(); routine2; routine2 = queue.dequeue()) {
-            try {
-              let next2 = routine2.step();
-              if (next2.done) {
-                let settle2 = routine2.scope.expect(SettleContext);
-                settle2(Just(Ok(next2.value)), routine2.settle);
-              } else {
-                routine2.perform(next2.value);
-              }
-            } catch (error63) {
-              let settle2 = routine2.scope.expect(SettleContext);
-              settle2(Just(Err(error63)), routine2.settle);
-            }
-          }
-        } finally {
-          this.reducing = false;
-        }
-      }
-    });
-  }
-};
-var InstructionQueue = class extends PriorityQueue {
-  enqueue(routine, priority) {
-    if (!routine.data.enqueued) {
-      routine.data.enqueued = true;
-      this.push(priority, routine);
-    }
-  }
-  dequeue() {
-    let routine = this.pop();
-    if (routine) {
-      routine.data.enqueued = false;
-      return routine;
-    }
-  }
-};
-var ReducerContext = createContext("@effection/reducer", new Reducer());
-
-// node_modules/effection/esm/lib/coroutine.js
-function createCoroutine({ operation, scope }) {
-  let reducer = scope.expect(ReducerContext);
-  let iterator2 = void 0;
-  let { future, resolve: settle2 } = createFuture();
-  let resolver = null;
-  let routine = {
-    scope,
-    future,
-    settle: (outcome) => {
-      resolver = null;
-      settle2(outcome);
-    },
-    data: {
-      get iterator() {
-        if (!iterator2) {
-          iterator2 = operation()[Symbol.iterator]();
-        }
-        return iterator2;
-      },
-      set iterator(value) {
-        iterator2 = value;
-      },
-      exit: noopExit,
-      resumeWith: Ok(),
-      enqueued: false,
-      critical: false,
-      unwinding: false
-    },
-    resume(result) {
-      resolver = null;
-      routine.data.exit((exitResult) => {
-        routine.data.exit = noopExit;
-        routine.data.resumeWith = exitResult.ok ? result : exitResult;
-        reducer.schedule(routine);
-      });
-    },
-    unwind() {
-      routine.data.unwinding = true;
-      if (!routine.data.critical) {
-        routine.resume(Ok());
-      }
-    },
-    step() {
-      if (!iterator2) {
-        iterator2 = operation()[Symbol.iterator]();
-      }
-      let { data } = this;
-      let { resumeWith } = routine.data;
-      if (!resumeWith.ok) {
-        data.unwinding = false;
-        let error63 = resumeWith.error;
-        try {
-          unbox(resumeWith);
-        } catch (cause) {
-          error63 = cause;
-        }
-        if (iterator2.throw) {
-          return iterator2.throw(error63);
-        } else {
-          throw error63;
-        }
-      } else if (data.unwinding && !data.critical) {
-        data.unwinding = false;
-        return iterator2.return ? iterator2.return() : { done: true, value: void 0 };
-      }
-      return iterator2.next(resumeWith.value);
-    },
-    perform(effect) {
-      let resolve9 = resolver = (result) => {
-        if (resolver === resolve9) {
-          resolver = null;
-          routine.resume(result);
-        }
-      };
-      try {
-        routine.data.exit = effect.enter(resolve9, routine);
-      } catch (error63) {
-        routine.resume(Err(error63));
-      }
-    }
-  };
-  return routine;
-}
-function* useCoroutine() {
-  return yield {
-    description: "useCoroutine()",
-    enter: (resolve9, routine) => {
-      resolve9(Ok(routine));
-      return (uninstalled) => uninstalled(Ok());
-    }
-  };
-}
-var SettleContext = createContext("@effection/coroutine.settle", (outcome, next2) => next2(outcome));
-function* critical(operation) {
-  let routine = yield* useCoroutine();
-  let original = routine.data.critical;
-  routine.data.critical = true;
-  try {
-    return yield* operation();
-  } finally {
-    routine.data.critical = original;
-  }
-}
-var noopExit = (didExit) => didExit(Ok());
-
-// node_modules/effection/esm/lib/box.js
-function* box(op) {
-  try {
-    return Ok(yield* op());
-  } catch (error63) {
-    return Err(error63);
-  }
-}
-
-// node_modules/effection/esm/lib/task-group.js
-var TaskGroup = class {
-  constructor() {
-    Object.defineProperty(this, "tasks", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: /* @__PURE__ */ new Set()
-    });
-  }
-  *halt() {
-    let set2 = this.tasks;
-    let total = Ok();
-    while (set2.size > 0) {
-      let tasks = [...set2];
-      set2.clear();
-      for (let i2 = tasks.length - 1; i2 >= 0; i2--) {
-        let task = tasks[i2];
-        let result = yield* box(task.halt);
-        if (!result.ok) {
-          total = result;
-        }
-      }
-    }
-    unbox(total);
-  }
-};
-var TaskGroupContext = createContext("@effection/task-group", new TaskGroup());
-function encapsulate(operation) {
-  return TaskGroupContext.with(new TaskGroup(), function* TaskGroup2(group2) {
-    try {
-      return yield* operation();
-    } finally {
-      yield* critical(() => group2.halt());
-    }
-  });
-}
-
-// node_modules/effection/esm/lib/trap.js
-function* trap(operation) {
-  let scope = yield* useScope();
-  let original = scope.expect(ErrorContext);
-  let routine = yield* useCoroutine();
-  let trap2 = new Trap(routine);
-  scope.set(ErrorContext, trap2);
-  try {
-    let value = yield* operation();
-    if (!trap2.outcome.exists) {
-      trap2.outcome = Just(Ok(value));
-    }
-  } catch (error63) {
-    trap2.outcome = Just(Err(error63));
-  } finally {
-    scope.set(ErrorContext, original);
-    return yield trap2.exit();
-  }
-}
-var Trap = class {
-  constructor(routine) {
-    Object.defineProperty(this, "routine", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: routine
-    });
-    Object.defineProperty(this, "outcome", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: Nothing()
-    });
-  }
-  raise(error63) {
-    this.outcome = Just(Err(error63));
-    this.routine.unwind();
-  }
-  exit() {
-    return {
-      description: "exit this trap. throw if a background error was raised",
-      enter: (resolve9, routine) => {
-        if (this.outcome.exists) {
-          let result = this.outcome.value;
-          resolve9(result);
-        } else {
-          routine.unwind();
-        }
-        return (didExit) => didExit(Ok());
-      }
-    };
-  }
-};
-var ErrorContext = createContext("@effection/error-boundary", {
-  raise() {
-  }
-});
-
-// node_modules/effection/esm/lib/task.js
-var _a;
-function createTask(options) {
-  let { owner, operation } = options;
-  let [scope, destroy] = createScopeInternal(owner);
-  let routine = createCoroutine({
-    scope,
-    *operation() {
-      try {
-        return yield* trap(() => encapsulate(operation));
-      } finally {
-        yield* critical(destroy);
-      }
-    }
-  });
-  let internal = new TaskInternal(routine, owner);
-  let task = Object.create(Task, {
-    halt: { value: () => internal.halt() },
-    then: { value: (...args) => internal.then(...args) },
-    catch: { value: (...args) => internal.catch(...args) },
-    finally: { value: (...args) => internal.finally(...args) },
-    [Symbol.asyncDispose]: { value: () => internal[Symbol.asyncDispose]() },
-    [Symbol.iterator]: { value: () => internal[Symbol.iterator]() },
-    [Symbol.toStringTag]: { value: internal[Symbol.toStringTag] }
-  });
-  let group2 = scope.expect(TaskGroupContext);
-  group2.tasks.add(task);
-  let unbind = owner.ensure(task.halt);
-  scope.ensure(function* () {
-    unbind();
-    group2.tasks.delete(task);
-  });
-  if (options.prioritize) {
-    scope.set(Priority, owner.get(Priority));
-  }
-  routine.resume(Ok());
-  return task;
-}
-var Task = Object.create(Promise.prototype, {
-  constructor: { value: function Task2() {
-  } },
-  [Symbol.toStringTag]: { value: "Task" }
-});
-var TaskInternal = class {
-  constructor(routine, owner) {
-    Object.defineProperty(this, "routine", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: routine
-    });
-    Object.defineProperty(this, "_promise", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: void 0
-    });
-    Object.defineProperty(this, "scope", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: void 0
-    });
-    Object.defineProperty(this, "control", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: void 0
-    });
-    Object.defineProperty(this, _a, {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Task"
-    });
-    this.control = new TaskControl(routine, owner);
-    this.scope = this.routine.scope;
-    this.scope.set(SettleContext, this.control.settle.bind(this.control));
-  }
-  then(...args) {
-    return this.promise.then(...args);
-  }
-  catch(...args) {
-    return this.promise.catch(...args);
-  }
-  finally(...args) {
-    return this.promise.finally(...args);
-  }
-  halt() {
-    let { future } = this.routine;
-    let { control } = this;
-    let signal = () => {
-      this.control.interrupt();
-      return future;
-    };
-    let halted = async () => {
-      let outcome = await signal();
-      if (control.interrupted && outcome.exists && !outcome.value.ok) {
-        unbox(outcome.value);
-      }
-    };
-    return Object.create(future, {
-      [Symbol.iterator]: {
-        value: function* halt() {
-          let outcome = yield* signal();
-          if (control.interrupted && outcome.exists && !outcome.value.ok) {
-            unbox(outcome.value);
-          }
-        }
-      },
-      then: { value: (...args) => halted().then(...args) },
-      catch: { value: (...args) => halted().catch(...args) },
-      finally: { value: (...args) => halted().finally(...args) }
-    });
-  }
-  [Symbol.asyncDispose]() {
-    return this.halt();
-  }
-  *[Symbol.iterator]() {
-    let outcome = yield* this.routine.future;
-    if (outcome.exists) {
-      return unbox(outcome.value);
-    } else {
-      throw new Error(`halted`);
-    }
-  }
-  get promise() {
-    if (this._promise) {
-      return this._promise;
-    }
-    return this._promise = this.routine.future.then((outcome) => {
-      if (outcome.exists) {
-        return unbox(outcome.value);
-      } else {
-        throw new Error("halted");
-      }
-    });
-  }
-};
-_a = Symbol.toStringTag;
-var TaskControl = class {
-  constructor(routine, owner) {
-    Object.defineProperty(this, "routine", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: routine
-    });
-    Object.defineProperty(this, "owner", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: owner
-    });
-    Object.defineProperty(this, "interrupted", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: false
-    });
-    Object.defineProperty(this, "settled", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: false
-    });
-  }
-  interrupt() {
-    if (this.settled || this.interrupted)
-      return;
-    this.interrupted = true;
-    this.routine.unwind();
-  }
-  settle(outcome, next2) {
-    this.settled = true;
-    let final;
-    if (outcome.exists && !outcome.value.ok) {
-      final = outcome;
-    } else if (outcome.exists && this.interrupted) {
-      final = Nothing();
-    } else {
-      final = outcome;
-    }
-    next2(final);
-    if (final.exists && !final.value.ok && !this.interrupted) {
-      this.owner.expect(ErrorContext).raise(final.value.error);
-    }
-  }
-};
-
-// node_modules/effection/esm/lib/scope-internal.js
-var api2 = api.Scope;
-function createScopeInternal(parent) {
-  if (!parent) {
-    let [global3, destroy] = buildScopeInternal();
-    global3.around(api2, {
-      create([parent2]) {
-        return buildScopeInternal(parent2);
-      }
-    }, { at: "min" });
-    return [global3, destroy];
-  } else {
-    return api2.invoke(parent, "create", [parent]);
-  }
-}
-function buildScopeInternal(parent) {
-  let destructors = /* @__PURE__ */ new Set();
-  let destruction = createFuture();
-  let signaled = false;
-  let unbind = parent ? parent.ensure(() => destroy()) : () => {
-  };
-  let contexts = Object.create(parent ? parent.contexts : null);
-  let scope = /* @__PURE__ */ Object.create({
-    [Symbol.toStringTag]: "Scope",
-    contexts,
-    get(context3) {
-      return contexts[context3.name] ?? context3.defaultValue;
-    },
-    set(context3, value) {
-      return api2.invoke(scope, "set", [scope, context3, value]);
-    },
-    expect(context3) {
-      let value = scope.get(context3);
-      if (typeof value === "undefined") {
-        let error63 = new Error(context3.name);
-        error63.name = `MissingContextError`;
-        throw error63;
-      }
-      return value;
-    },
-    delete(context3) {
-      return api2.invoke(scope, "delete", [scope, context3]);
-    },
-    hasOwn(context3) {
-      return !!Reflect.getOwnPropertyDescriptor(contexts, context3.name);
-    },
-    run(operation) {
-      return createTask({ owner: scope, operation });
-    },
-    spawn(operation) {
-      return {
-        *[Symbol.iterator]() {
-          return createTask({ owner: scope, operation });
-        }
-      };
-    },
-    around(api3, ...params) {
-      decorateApi(scope, api3, ...params);
-    },
-    ensure(op) {
-      destructors.add(op);
-      return () => destructors.delete(op);
-    },
-    *destroy() {
-      if (signaled) {
-        return yield* destruction.future;
-      }
-      signaled = true;
-      parent?.expect(Children).delete(scope);
-      unbind();
-      let outcome = Ok();
-      try {
-        while (destructors.size > 0) {
-          let current = [...destructors];
-          destructors.clear();
-          for (let i2 = current.length - 1; i2 >= 0; i2--) {
-            let destructor = current[i2];
-            try {
-              yield* destructor();
-            } catch (error63) {
-              outcome = Err(error63);
-            }
-          }
-        }
-      } finally {
-        if (outcome.ok) {
-          destruction.resolve();
-        } else {
-          destruction.reject(outcome.error);
-        }
-      }
-      unbox(outcome);
-    }
-  });
-  scope.set(Priority, scope.expect(Priority) + 1);
-  scope.set(Children, /* @__PURE__ */ new Set());
-  parent?.expect(Children).add(scope);
-  let destroy = () => api2.invoke(scope, "destroy", [scope]);
-  return [scope, destroy];
-}
-
-// node_modules/effection/esm/lib/scope.js
-var global2 = createScopeInternal()[0];
-function* useScope() {
-  return yield {
-    description: `useScope()`,
-    enter(resolve9, { scope }) {
-      resolve9(Ok(scope));
-      return (resolve10) => resolve10(Ok());
-    }
-  };
-}
-
-// node_modules/effection/esm/lib/suspend.js
-function suspend() {
-  return action(() => () => {
-  }, "suspend");
-}
-
-// node_modules/effection/esm/lib/sleep.js
-function sleep2(duration3) {
-  return action((resolve9) => {
-    let timeoutId = setTimeout(resolve9, duration3);
-    return () => clearTimeout(timeoutId);
-  }, `sleep(${duration3})`);
-}
-
-// node_modules/effection/esm/lib/resource.js
-function resource(op) {
-  return {
-    *[Symbol.iterator]() {
-      let ready = withResolvers();
-      function* provide(value) {
-        ready.resolve(value);
-        yield* suspend();
-      }
-      let caller = yield* useScope();
-      return yield* trap(function* () {
-        createTask({
-          owner: caller,
-          operation: () => op(provide),
-          prioritize: true
-        });
-        return yield* ready.operation;
-      });
-    }
-  };
-}
-
-// node_modules/effection/esm/lib/queue.js
-function createQueue() {
-  let items = [];
-  let consumers = /* @__PURE__ */ new Set();
-  function enqueue(item) {
-    items.unshift(item);
-    while (items.length > 0 && consumers.size > 0) {
-      let [consume] = consumers;
-      let top2 = items.pop();
-      consume(top2);
-    }
-  }
-  return {
-    add: (value) => enqueue({ done: false, value }),
-    close: (value) => enqueue({ done: true, value }),
-    *next() {
-      let item = items.pop();
-      if (item) {
-        return item;
-      } else {
-        return yield* action((resolve9) => {
-          consumers.add(resolve9);
-          return () => consumers.delete(resolve9);
-        });
-      }
-    }
-  };
-}
-
-// node_modules/effection/esm/lib/signal.js
-var SignalQueueFactory = createContext("Signal.createQueue", createQueue);
-function createSignal() {
-  let subscribers = /* @__PURE__ */ new Set();
-  let subscribe = resource(function* (provide) {
-    let newQueue = yield* SignalQueueFactory.expect();
-    let queue = newQueue();
-    subscribers.add(queue);
-    try {
-      yield* provide({ next: queue.next });
-    } finally {
-      subscribers.delete(queue);
-    }
-  });
-  function send(value) {
-    for (let queue of [...subscribers]) {
-      queue.add(value);
-    }
-  }
-  function close(value) {
-    for (let queue of [...subscribers]) {
-      queue.close(value);
-    }
-  }
-  return { ...subscribe, send, close };
-}
-
-// node_modules/effection/esm/lib/run.js
-function run(operation) {
-  return global2.run(operation);
-}
-
-// node_modules/effection/esm/lib/spawn.js
-function spawn2(op) {
-  return {
-    *[Symbol.iterator]() {
-      let scope = yield* useScope();
-      return scope.run(op);
-    }
-  };
-}
-
-// node_modules/effection/esm/lib/constant.js
-function constant(value) {
-  return {
-    [Symbol.iterator]: () => ({ next: () => ({ done: true, value }) })
-  };
-}
-
-// node_modules/effection/esm/lib/call.js
-function call(callable, ...args) {
-  return {
-    [Symbol.iterator]() {
-      let target = callable.call(void 0, ...args);
-      if (typeof target === "string" || Array.isArray(target) || target instanceof Map || target instanceof Set) {
-        return constant(target)[Symbol.iterator]();
-      } else if (isPromiseLike(target)) {
-        return action(function wait(resolve9, reject) {
-          target.then(resolve9, reject);
-          return () => {
-          };
-        }, `async call ${callable.name}()`)[Symbol.iterator]();
-      } else if (isOperation2(target)) {
-        return target[Symbol.iterator]();
-      } else {
-        return constant(target)[Symbol.iterator]();
-      }
-    }
-  };
-}
-function isPromiseLike(target) {
-  return target && typeof target.then === "function";
-}
-function isOperation2(target) {
-  return target && typeof target[Symbol.iterator] === "function";
-}
-
-// node_modules/effection/esm/lib/race.js
-function* race(operations) {
-  let winner = withResolvers("await winner");
-  let tasks = [];
-  let result = yield* trap(function* () {
-    for (let operation of operations.slice()) {
-      tasks.push(yield* spawn2(function* candidate() {
-        try {
-          let value = yield* operation;
-          winner.resolve(Ok(value));
-        } catch (error63) {
-          winner.resolve(Err(error63));
-        }
-      }));
-    }
-    return yield* winner.operation;
-  });
-  let shutdown = [];
-  for (let task of tasks) {
-    shutdown.push(yield* spawn2(task.halt));
-  }
-  for (let task of shutdown) {
-    yield* task;
-  }
-  return unbox(result);
-}
-
-// node_modules/effection/esm/lib/all.js
-function* all(ops) {
-  let tasks = [];
-  try {
-    return yield* trap(function* () {
-      for (let operation of ops) {
-        let member = () => operation;
-        tasks.push(yield* spawn2(member));
-      }
-      let results = [];
-      for (let task of tasks) {
-        let result = yield* task;
-        results.push(result);
-      }
-      return results;
-    });
-  } catch (error63) {
-    for (let task of tasks) {
-      yield* task.halt();
-    }
-    throw error63;
-  }
-}
-
-// node_modules/effection/esm/lib/lift.js
-function lift(fn) {
-  return (...args) => {
-    return action((resolve9, reject) => {
-      try {
-        resolve9(fn(...args));
-      } catch (error63) {
-        reject(error63);
-      }
-      return () => {
-      };
-    });
-  };
-}
-
-// node_modules/effection/esm/lib/channel.js
-function createChannel() {
-  let signal = createSignal();
-  return {
-    send: lift(signal.send),
-    close: lift(signal.close),
-    [Symbol.iterator]: signal[Symbol.iterator]
-  };
-}
-
-// node_modules/effection/esm/lib/each.js
-function each(source) {
-  return {
-    *[Symbol.iterator]() {
-      let stream = typeof source.next === "function" ? constant(source) : source;
-      let scope = yield* useScope();
-      if (!scope.hasOwn(EachStack)) {
-        scope.set(EachStack, []);
-      }
-      let done = withResolvers();
-      let cxt = withResolvers();
-      yield* spawn2(function* () {
-        let subscription = yield* stream;
-        let current = yield* subscription.next();
-        let stack = scope.expect(EachStack);
-        let context4 = {
-          subscription,
-          current,
-          finish() {
-            context4.finish = () => {
-            };
-            stack.pop();
-            done.resolve();
-          }
-        };
-        stack.push(context4);
-        cxt.resolve(context4);
-        yield* done.operation;
-      });
-      let context3 = yield* cxt.operation;
-      return {
-        [Symbol.iterator]: () => ({
-          next() {
-            if (context3.stale) {
-              let error63 = new Error(`for each loop did not use each.next() operation before continuing`);
-              error63.name = "IterationError";
-              throw error63;
-            } else {
-              context3.stale = true;
-              return context3.current;
-            }
-          },
-          return() {
-            context3.finish();
-            return { done: true, value: void 0 };
-          }
-        })
-      };
-    }
-  };
-}
-each.next = function next() {
-  return {
-    name: "each.next()",
-    *[Symbol.iterator]() {
-      let stack = yield* EachStack.expect();
-      let context3 = stack[stack.length - 1];
-      if (!context3) {
-        let error63 = new Error(`cannot call next() outside of an iteration`);
-        error63.name = "IterationError";
-        throw error63;
-      }
-      let current = yield* context3.subscription.next();
-      delete context3.stale;
-      context3.current = current;
-      if (current.done) {
-        context3.finish();
-      }
-    }
-  };
-};
-var EachStack = createContext("each");
-
-// node_modules/effection/esm/lib/ensure.js
-function ensure(fn) {
-  return resource(function* (provide) {
-    try {
-      yield* provide();
-    } finally {
-      let result = fn();
-      if (result && typeof result[Symbol.iterator] === "function") {
-        yield* result;
-      }
-    }
-  });
-}
-
-// node_modules/effection/esm/_dnt.shims.js
-var dntGlobals = {};
-var dntGlobalThis = createMergeProxy(globalThis, dntGlobals);
-function createMergeProxy(baseObj, extObj) {
-  return new Proxy(baseObj, {
-    get(_target, prop, _receiver) {
-      if (prop in extObj) {
-        return extObj[prop];
-      } else {
-        return baseObj[prop];
-      }
-    },
-    set(_target, prop, value) {
-      if (prop in extObj) {
-        delete extObj[prop];
-      }
-      baseObj[prop] = value;
-      return true;
-    },
-    deleteProperty(_target, prop) {
-      let success2 = false;
-      if (prop in extObj) {
-        delete extObj[prop];
-        success2 = true;
-      }
-      if (prop in baseObj) {
-        delete baseObj[prop];
-        success2 = true;
-      }
-      return success2;
-    },
-    ownKeys(_target) {
-      const baseKeys = Reflect.ownKeys(baseObj);
-      const extKeys = Reflect.ownKeys(extObj);
-      const extKeysSet = new Set(extKeys);
-      return [...baseKeys.filter((k) => !extKeysSet.has(k)), ...extKeys];
-    },
-    defineProperty(_target, prop, desc) {
-      if (prop in extObj) {
-        delete extObj[prop];
-      }
-      Reflect.defineProperty(baseObj, prop, desc);
-      return true;
-    },
-    getOwnPropertyDescriptor(_target, prop) {
-      if (prop in extObj) {
-        return Reflect.getOwnPropertyDescriptor(extObj, prop);
-      } else {
-        return Reflect.getOwnPropertyDescriptor(baseObj, prop);
-      }
-    },
-    has(_target, prop) {
-      return prop in extObj || prop in baseObj;
-    }
-  });
-}
-
-// node_modules/effection/esm/lib/callcc.js
-function* callcc(op) {
-  let result = withResolvers();
-  let resolve9 = lift((value) => result.resolve(Ok(value)));
-  let reject = lift((error63) => result.resolve(Err(error63)));
-  return yield* encapsulate(function* () {
-    yield* spawn2(() => op(resolve9, reject));
-    return unbox(yield* result.operation);
-  });
-}
-
-// node_modules/effection/esm/lib/main.js
-function* exit(status2, message) {
-  let escape = yield* ExitContext.expect();
-  yield* escape({ status: status2, message });
-}
-global2.around(api.Main, {
-  async main([body]) {
-    let hardexit = (_status) => {
-    };
-    let result = await run(() => callcc(function* (resolve9) {
-      yield* ExitContext.set(resolve9);
-      let interval = setInterval(() => {
-      }, Math.pow(2, 30));
-      let scope = yield* useScope();
-      try {
-        let interrupt = {
-          SIGINT: () => scope.run(() => resolve9({ status: 130, signal: "SIGINT" })),
-          SIGTERM: () => scope.run(() => resolve9({ status: 143, signal: "SIGTERM" }))
-        };
-        yield* withHost({
-          *deno() {
-            hardexit = (status2) => Deno.exit(status2);
-            try {
-              Deno.addSignalListener("SIGINT", interrupt.SIGINT);
-              if (Deno.build.os !== "windows") {
-                Deno.addSignalListener("SIGTERM", interrupt.SIGTERM);
-              }
-              yield* body(Deno.args.slice());
-            } finally {
-              Deno.removeSignalListener("SIGINT", interrupt.SIGINT);
-              if (Deno.build.os !== "windows") {
-                Deno.removeSignalListener("SIGTERM", interrupt.SIGTERM);
-              }
-            }
-          },
-          *node() {
-            let { default: process3 } = yield* call(() => import(
-              /* webpackIgnore: true */
-              "node:process"
-            ));
-            hardexit = (status2) => process3.exit(status2);
-            try {
-              process3.on("SIGINT", interrupt.SIGINT);
-              if (process3.platform !== "win32") {
-                process3.on("SIGTERM", interrupt.SIGTERM);
-              }
-              yield* body(process3.argv.slice(2));
-            } finally {
-              process3.off("SIGINT", interrupt.SIGINT);
-              if (process3.platform !== "win32") {
-                process3.off("SIGTERM", interrupt.SIGINT);
-              }
-            }
-          },
-          *browser() {
-            try {
-              self.addEventListener("unload", interrupt.SIGINT);
-              yield* body([]);
-            } finally {
-              self.removeEventListener("unload", interrupt.SIGINT);
-            }
-          }
-        });
-        yield* exit(0);
-      } catch (error63) {
-        yield* resolve9({ status: 1, error: error63 });
-      } finally {
-        clearInterval(interval);
-      }
-    }));
-    if (result.message) {
-      if (result.status === 0) {
-        console.log(result.message);
-      } else {
-        console.error(result.message);
-      }
-    }
-    if ("error" in result) {
-      console.error(result.error);
-    }
-    hardexit(result.status);
-  }
-}, { at: "min" });
-var ExitContext = createContext("exit");
-function* withHost(op) {
-  let global3 = dntGlobalThis;
-  if (typeof global3.Deno !== "undefined") {
-    return yield* op.deno();
-  } else if (Object.prototype.toString.call(typeof global3.process !== "undefined" ? global3.process : 0) === "[object process]") {
-    return yield* op.node();
-  } else {
-    return yield* op.browser();
-  }
-}
-
-// node_modules/effection/esm/lib/until.js
-function until(promise3) {
-  return action((resolve9, reject) => {
-    promise3.then(resolve9, reject);
-    return () => {
-    };
-  });
-}
-
-// node_modules/@effectionx/middleware/dist/middleware.js
-function combine2(middlewares) {
-  if (middlewares.length === 0) {
-    return (args, next2) => next2(...args);
-  }
-  return middlewares.reduceRight((inner, middleware) => (args, next2) => middleware(args, (...args2) => inner(args2, next2)));
-}
-
-// node_modules/@effectionx/context-api/dist/mod.js
-function createApi2(name, handler2) {
-  let fields = Object.keys(handler2);
-  let context3 = createContext(`$api:${name}`, {
-    max: [],
-    min: []
-  });
-  let operations = fields.reduce((api3, field) => {
-    let handle = handler2[field];
-    if (typeof handle === "function") {
-      let fn = handle;
-      return Object.assign(api3, {
-        [field]: (...args) => ({
-          *[Symbol.iterator]() {
-            let scope = yield* useScope();
-            let { max, min } = collectMiddleware(scope, context3, field);
-            let stack = combine2([...max, ...min]);
-            let result = stack(args, fn);
-            return isOperation3(result) ? yield* result : result;
-          }
-        })
-      });
-    }
-    return Object.assign(api3, {
-      [field]: {
-        *[Symbol.iterator]() {
-          let scope = yield* useScope();
-          let { max, min } = collectMiddleware(scope, context3, field);
-          let stack = combine2([...max, ...min]);
-          let result = stack([], () => handle);
-          return isOperation3(result) ? yield* result : result;
-        }
-      }
-    });
-  }, {});
-  function* around(middlewares, options = { at: "max" }) {
-    let hasAny = fields.some((field) => Boolean(middlewares[field]));
-    if (!hasAny) {
-      return;
-    }
-    let scope = yield* useScope();
-    let current = scope.hasOwn(context3) ? scope.expect(context3) : { max: [], min: [] };
-    let next2 = {
-      max: [...current.max],
-      min: [...current.min]
-    };
-    if (options.at === "min") {
-      next2.min = [middlewares, ...next2.min];
-    } else {
-      next2.max.push(middlewares);
-    }
-    scope.set(context3, next2);
-  }
-  return { operations, around };
-}
-function collectMiddleware(scope, context3, field) {
-  let key = contextName(context3);
-  let window = contextWindow(scope);
-  return reducePrototypeChain(window, (sum, current) => {
-    if (!Object.prototype.hasOwnProperty.call(current, key)) {
-      return sum;
-    }
-    let state = current[key];
-    let max = state.max.flatMap((around) => {
-      let middleware = around[field];
-      return middleware ? [middleware] : [];
-    });
-    let min = state.min.flatMap((around) => {
-      let middleware = around[field];
-      return middleware ? [middleware] : [];
-    });
-    sum.max.unshift(...max);
-    sum.min.push(...min);
-    return sum;
-  }, { max: [], min: [] });
-}
-function reducePrototypeChain(start, reducer, initial) {
-  let sum = initial;
-  let current = start;
-  while (current) {
-    sum = reducer(sum, current);
-    current = Object.getPrototypeOf(current);
-  }
-  return sum;
-}
-function contextName(context3) {
-  return context3.name ?? context3.key ?? "";
-}
-function contextWindow(scope) {
-  let maybe = scope;
-  if (isRecord(maybe.contexts)) {
-    return maybe.contexts;
-  }
-  if (isRecord(maybe.frame?.context)) {
-    return maybe.frame.context;
-  }
-  throw new Error("Unsupported Effection scope internals: expected scope.contexts (v4) or scope.frame.context (v3)");
-}
-function isRecord(value) {
-  return typeof value === "object" && value !== null;
-}
-function isOperation3(target) {
-  return target != null && !isNativeIterable2(target) && typeof target[Symbol.iterator] === "function";
-}
-function isNativeIterable2(target) {
-  return typeof target === "string" || Array.isArray(target) || target instanceof Map || target instanceof Set;
-}
-
-// node_modules/@effectionx/process/dist/src/exec/error.js
-var ExecError = class extends Error {
-  status;
-  command;
-  options;
-  constructor(status2, command2, options) {
-    super();
-    this.status = status2;
-    this.command = command2;
-    this.options = options;
-  }
-  name = "ExecError";
-  get message() {
-    let code = this.status.code ? `code: ${this.status.code}` : null;
-    let signal = this.status.signal ? `signal: ${this.status.signal}` : null;
-    let env2 = `env: ${JSON.stringify(this.options.env || {})}`;
-    let shell = this.options.shell ? `shell: ${this.options.shell}` : null;
-    let cwd = this.options.cwd ? `cwd: ${this.options.cwd}` : null;
-    let command2 = `$ ${this.command} ${this.options.arguments?.join(" ")}`.trim();
-    return [code, signal, env2, shell, cwd, command2].filter((item) => !!item).join("\n");
-  }
-};
-var DaemonExitError = class extends ExecError {
-  name = "DaemonExitError";
-  get message() {
-    return `daemon process quit unexpectedly
-${super.message}`;
-  }
-};
-
-// node_modules/@effectionx/process/dist/src/exec/posix.js
-import { spawn as spawnProcess } from "node:child_process";
-import process2 from "node:process";
-
-// node_modules/@effectionx/scope-eval/dist/box.js
-function box2(content) {
-  return {
-    *[Symbol.iterator]() {
-      try {
-        return Ok(yield* content());
-      } catch (error63) {
-        return Err(error63);
-      }
-    }
-  };
-}
-function unbox2(result) {
-  if (result.ok) {
-    return result.value;
-  }
-  throw result.error;
-}
-
-// node_modules/@effectionx/scope-eval/dist/eval-scope.js
-function* useEvalScope() {
-  const scopeResolver = withResolvers();
-  const readyResolver = withResolvers();
-  const operations = createChannel();
-  yield* spawn2(function* () {
-    scopeResolver.resolve(yield* useScope());
-    const subscription = yield* operations;
-    readyResolver.resolve();
-    while (true) {
-      const next2 = yield* subscription.next();
-      if (next2.done) {
-        break;
-      }
-      const call2 = next2.value;
-      const result = yield* box2(call2.operation);
-      call2.resolve(result);
-    }
-  });
-  const scope = yield* scopeResolver.operation;
-  yield* readyResolver.operation;
-  return {
-    scope,
-    *eval(operation) {
-      const resolver = withResolvers();
-      yield* operations.send({
-        resolve: resolver.resolve,
-        operation
-      });
-      return yield* resolver.operation;
-    }
-  };
-}
-
-// node_modules/@effectionx/node/dist/events.js
-function isEventTarget(target) {
-  return "addEventListener" in target;
-}
-function once(target, eventName) {
-  return {
-    *[Symbol.iterator]() {
-      const result = withResolvers();
-      if (!target) {
-        return yield* result.operation;
-      }
-      if (isEventTarget(target)) {
-        const listener2 = (event) => result.resolve([event]);
-        target.addEventListener(eventName, listener2);
-        try {
-          return yield* result.operation;
-        } finally {
-          target.removeEventListener(eventName, listener2);
-        }
-      }
-      const listener = (...args) => result.resolve(args);
-      target.on(eventName, listener);
-      try {
-        return yield* result.operation;
-      } finally {
-        target.off(eventName, listener);
-      }
-    }
-  };
-}
-
-// node_modules/@effectionx/node/dist/stream.js
-function fromReadable(target) {
-  return resource(function* (provide) {
-    const signal = createSignal();
-    let ended = false;
-    const listener = (chunk) => {
-      signal.send(chunk);
-    };
-    const endHandler = () => {
-      ended = true;
-      signal.close();
-    };
-    const closeHandler = () => {
-      if (!ended) {
-        signal.close();
-      }
-    };
-    const errorHandler = (error63) => {
-      if (error63.code === "EPIPE") {
-        signal.close();
-      }
-    };
-    target.on("data", listener);
-    target.on("end", endHandler);
-    target.on("close", closeHandler);
-    target.on("error", errorHandler);
-    try {
-      yield* provide(yield* signal);
-    } finally {
-      target.off("data", listener);
-      target.off("end", endHandler);
-      target.off("close", closeHandler);
-      target.off("error", errorHandler);
-      signal.close();
-    }
-  });
-}
-
-// node_modules/@effectionx/process/dist/src/api.js
-var Stdio = createApi2("@effectionx/process:io", {
-  *stdout(line) {
-    process.stdout.write(line);
-  },
-  *stderr(line) {
-    process.stderr.write(line);
-  }
-});
-
-// node_modules/@effectionx/process/dist/src/exec/posix.js
-function* createPosixProcess(command2, options) {
-  let processResult = withResolvers();
-  const evalScope = yield* useEvalScope();
-  const result = yield* evalScope.eval(function* () {
-    let childProcess = spawnProcess(command2, options.arguments || [], {
-      detached: true,
-      shell: options.shell,
-      env: options.env,
-      cwd: options.cwd,
-      stdio: "pipe"
-    });
-    let { pid } = childProcess;
-    if (!childProcess.stdout || !childProcess.stderr) {
-      throw new Error("stdout and stderr must be available with stdio: pipe");
-    }
-    let io = {
-      stdout: yield* fromReadable(childProcess.stdout),
-      stderr: yield* fromReadable(childProcess.stderr),
-      stdoutDone: withResolvers(),
-      stderrDone: withResolvers()
-    };
-    let stdout2 = createSignal();
-    let stderr = createSignal();
-    yield* spawn2(function* () {
-      let next2 = yield* io.stdout.next();
-      while (!next2.done) {
-        yield* Stdio.operations.stdout(next2.value);
-        stdout2.send(next2.value);
-        next2 = yield* io.stdout.next();
-      }
-      stdout2.close();
-      io.stdoutDone.resolve();
-    });
-    yield* spawn2(function* () {
-      let next2 = yield* io.stderr.next();
-      while (!next2.done) {
-        yield* Stdio.operations.stderr(next2.value);
-        stderr.send(next2.value);
-        next2 = yield* io.stderr.next();
-      }
-      stderr.close();
-      io.stderrDone.resolve();
-    });
-    let stdin2 = {
-      send(data) {
-        childProcess.stdin.write(data);
-      }
-    };
-    yield* spawn2(function* trapError() {
-      let [error63] = yield* once(childProcess, "error");
-      processResult.resolve(Err(error63));
-    });
-    yield* spawn2(function* () {
-      let value = yield* once(childProcess, "close");
-      processResult.resolve(Ok(value));
-    });
-    function* join6() {
-      let result2 = yield* processResult.operation;
-      if (result2.ok) {
-        let [code, signal] = result2.value;
-        return { command: command2, options, code, signal };
-      }
-      throw result2.error;
-    }
-    function* expect() {
-      let status2 = yield* join6();
-      if (status2.code !== 0) {
-        throw new ExecError(status2, command2, options);
-      }
-      return status2;
-    }
-    yield* ensure(function* () {
-      try {
-        if (typeof childProcess.pid === "undefined") {
-          throw new Error("no pid for childProcess");
-        }
-        process2.kill(-childProcess.pid, "SIGTERM");
-        yield* all([io.stdoutDone.operation, io.stderrDone.operation]);
-      } catch (_e) {
-      }
-    });
-    return {
-      pid,
-      *around(...args) {
-        const result2 = yield* evalScope.eval(() => Stdio.around(...args));
-        return unbox2(result2);
-      },
-      stdin: stdin2,
-      stdout: stdout2,
-      stderr,
-      join: join6,
-      expect
-    };
-  });
-  return unbox2(result);
-}
-
-// node_modules/@effectionx/process/dist/src/exec/win32.js
-import { platform as platform2 } from "node:os";
-var import_cross_spawn = __toESM(require_cross_spawn(), 1);
-var import_ctrlc_windows = __toESM(require_lib2(), 1);
-function* killTree(pid) {
-  try {
-    const killer = (0, import_cross_spawn.spawn)("cmd.exe", ["/c", "taskkill", "/PID", String(pid), "/T", "/F"], { windowsHide: true, stdio: "ignore" });
-    yield* once(killer, "close");
-  } catch (_) {
-  }
-}
-function* createWin32Process(command2, options) {
-  let processResult = withResolvers();
-  const evalScope = yield* useEvalScope();
-  const result = yield* evalScope.eval(function* () {
-    let childProcess = (0, import_cross_spawn.spawn)(command2, options.arguments || [], {
-      // We lose exit information and events if this is detached in windows
-      // and it opens a window in windows+powershell.
-      detached: false,
-      // The `shell` option is passed to `cross-spawn` to control whether a shell is used.
-      // On Windows, `shell: true` is necessary to run command strings, as it uses
-      // `cmd.exe` to parse the command and find executables in the PATH.
-      // Using a boolean `true` was previously disabled, causing ENOENT errors for
-      // commands that were not a direct path to an executable.
-      shell: options.shell || false,
-      // With stdio as pipe, windows gets stuck where neither the child nor the
-      // parent wants to close the stream, so we call it ourselves in the exit event.
-      stdio: "pipe",
-      // Hide the child window so that killing it will not block the parent
-      // with a Terminate Batch Process (Y/n)
-      windowsHide: true,
-      env: options.env,
-      cwd: options.cwd
-    });
-    let { pid } = childProcess;
-    if (!childProcess.stdout || !childProcess.stderr) {
-      throw new Error("stdout and stderr must be available with stdio: pipe");
-    }
-    let io = {
-      stdout: yield* fromReadable(childProcess.stdout),
-      stderr: yield* fromReadable(childProcess.stderr),
-      stdoutDone: withResolvers(),
-      stderrDone: withResolvers()
-    };
-    const stdout2 = createSignal();
-    const stderr = createSignal();
-    yield* spawn2(function* () {
-      let next2 = yield* io.stdout.next();
-      while (!next2.done) {
-        yield* Stdio.operations.stdout(next2.value);
-        stdout2.send(next2.value);
-        next2 = yield* io.stdout.next();
-      }
-      stdout2.close();
-      io.stdoutDone.resolve();
-    });
-    yield* spawn2(function* () {
-      let next2 = yield* io.stderr.next();
-      while (!next2.done) {
-        yield* Stdio.operations.stderr(next2.value);
-        stderr.send(next2.value);
-        next2 = yield* io.stderr.next();
-      }
-      stderr.close();
-      io.stderrDone.resolve();
-    });
-    let stdin2 = {
-      send(data) {
-        childProcess.stdin.write(data);
-      }
-    };
-    yield* spawn2(function* trapError() {
-      const [error63] = yield* once(childProcess, "error");
-      processResult.resolve(Err(error63));
-    });
-    yield* spawn2(function* () {
-      let value = yield* once(childProcess, "close");
-      yield* all([io.stdoutDone.operation, io.stderrDone.operation]);
-      processResult.resolve(Ok(value));
-    });
-    function* join6() {
-      let result2 = yield* processResult.operation;
-      if (result2.ok) {
-        let [code, signal] = result2.value;
-        return { command: command2, options, code, signal };
-      }
-      throw result2.error;
-    }
-    function* expect() {
-      let status2 = yield* join6();
-      if (status2.code !== 0) {
-        throw new ExecError(status2, command2, options);
-      }
-      return status2;
-    }
-    childProcess.stdin.on("error", (err) => {
-      if (err.code !== "EPIPE") {
-        throw err;
-      }
-    });
-    yield* ensure(function* () {
-      if (pid) {
-        try {
-          (0, import_ctrlc_windows.ctrlc)(pid);
-        } catch (_) {
-        }
-        let stdin3 = childProcess.stdin;
-        if (stdin3.writable) {
-          try {
-            stdin3.write("Y\n");
-          } catch (_err) {
-          }
-        }
-        stdin3.end();
-      }
-      yield* all([io.stdoutDone.operation, io.stderrDone.operation]);
-      if (pid && childProcess.exitCode === null) {
-        yield* killTree(pid);
-      }
-    });
-    return {
-      pid,
-      *around(...args) {
-        const result2 = yield* evalScope.eval(() => Stdio.around(...args));
-        return unbox2(result2);
-      },
-      stdin: stdin2,
-      stdout: stdout2,
-      stderr,
-      join: join6,
-      expect
-    };
-  });
-  return unbox2(result);
-}
-var isWin32 = () => platform2() === "win32";
-
-// node_modules/@effectionx/process/dist/api.js
-var ProcessApi = createApi2("@effectionx/process", {
-  *exec(command2, options) {
-    if (isWin32()) {
-      return yield* createWin32Process(command2, options);
-    }
-    return yield* createPosixProcess(command2, options);
-  },
-  *daemon(command2, options) {
-    return yield* resource(function* (provide) {
-      let process3 = yield* ProcessApi.operations.exec(command2, options);
-      yield* spawn2(function* supervise() {
-        let status2 = yield* process3.join();
-        throw new DaemonExitError(status2, command2, options);
-      });
-      yield* provide(process3);
-    });
-  }
-});
-
-// node_modules/@effectionx/process/dist/src/exec.js
-var import_shellwords_ts = __toESM(require_shellwords(), 1);
-function exec2(command2, options = {}) {
-  let [cmd, ...args] = options.shell ? [command2] : import_shellwords_ts.default.split(command2);
-  let opts = { ...options, arguments: args.concat(options.arguments || []) };
-  return {
-    *[Symbol.iterator]() {
-      return yield* ProcessApi.operations.exec(cmd, opts);
-    },
-    *join() {
-      const process3 = yield* ProcessApi.operations.exec(cmd, opts);
-      let stdout2 = "";
-      let stderr = "";
-      yield* spawn2(function* () {
-        let subscription = yield* process3.stdout;
-        let next2 = yield* subscription.next();
-        while (!next2.done) {
-          stdout2 += next2.value;
-          next2 = yield* subscription.next();
-        }
-      });
-      yield* spawn2(function* () {
-        let subscription = yield* process3.stderr;
-        let next2 = yield* subscription.next();
-        while (!next2.done) {
-          stderr += next2.value;
-          next2 = yield* subscription.next();
-        }
-      });
-      let status2 = yield* process3.join();
-      return { ...status2, stdout: stdout2, stderr };
-    },
-    *expect() {
-      const process3 = yield* ProcessApi.operations.exec(cmd, opts);
-      let stdout2 = "";
-      let stderr = "";
-      yield* spawn2(function* () {
-        let subscription = yield* process3.stdout;
-        let next2 = yield* subscription.next();
-        while (!next2.done) {
-          stdout2 += next2.value;
-          next2 = yield* subscription.next();
-        }
-      });
-      yield* spawn2(function* () {
-        let subscription = yield* process3.stderr;
-        let next2 = yield* subscription.next();
-        while (!next2.done) {
-          stderr += next2.value;
-          next2 = yield* subscription.next();
-        }
-      });
-      let status2 = yield* process3.expect();
-      return { ...status2, stdout: stdout2, stderr };
-    }
-  };
-}
-
-// node_modules/@effectionx/timebox/dist/mod.js
-function timebox(limitMS, operation) {
-  return race([complete(operation), deadline(limitMS)]);
-}
-function* deadline(limitMS) {
-  let start = performance.now();
-  yield* sleep2(limitMS);
-  return { timeout: true, start, end: performance.now() };
-}
-function* complete(op) {
-  let start = performance.now();
-  return { timeout: false, value: yield* op(), start, end: performance.now() };
-}
-
-// node_modules/@covector/command/dist/index.mjs
-import path4 from "path";
-import.meta.url;
-function* attemptCommands({ logger: logger2, cwd, commands, command: command2, commandPrefix = "", pkgCommandsRan, dryRun }) {
-  let pkgCommandsRun = { ...pkgCommandsRan };
-  for (let pkg of commands) {
-    const c3 = pkg[`${commandPrefix}command`];
-    if (!c3) continue;
-    const initialStdout = pkgCommandsRan?.[pkg.pkg][`${commandPrefix}command`] && typeof pkgCommandsRan[pkg.pkg][`${commandPrefix}command`] === "string" ? pkgCommandsRan[pkg.pkg][`${commandPrefix}command`] : false;
-    const pubCommands = typeof c3 === "string" || typeof c3 === "function" || !Array.isArray(c3) ? [c3] : c3;
-    let stdout2 = initialStdout ? `${initialStdout}
-` : "";
-    stdout2 = yield* executeEachCommand({
-      logger: logger2,
-      cwd,
-      stdout: stdout2,
-      dryRun,
-      pkg,
-      pubCommands,
-      pkgCommandsRun,
-      commandPrefix,
-      command: command2
-    });
-    if (!!pkgCommandsRan) pkgCommandsRun[pkg.pkg][`${commandPrefix}command`] = stdout2 !== "" ? stdout2 : true;
-    if (!!pkgCommandsRan && command2 === "publish" && !commandPrefix) pkgCommandsRun[pkg.pkg]["published"] = true;
-  }
-  return pkgCommandsRun;
-}
-function* executeEachCommand({ logger: logger2, cwd, stdout: stdout2, dryRun, pkg, pubCommands, pkgCommandsRun, command: command2, commandPrefix }) {
-  for (let pubCommand of pubCommands) {
-    const runningCommand = { ...typeof pubCommand === "object" ? { runFromRoot: pubCommand.runFromRoot } : {} };
-    if (typeof pubCommand === "object" && pubCommand.dryRunCommand === false) {
-      runningCommand.command = pubCommand.command;
-      runningCommand.shouldRunCommand = !dryRun;
-      runningCommand.retries = pubCommand.retries;
-      runningCommand.use = pubCommand.use;
-      runningCommand.options = pubCommand.options;
-    } else if (typeof pubCommand === "object") if (pubCommand.dryRunCommand === true) {
-      runningCommand.command = pubCommand.command;
-      runningCommand.shouldRunCommand = true;
-    } else if (typeof pubCommand.dryRunCommand === "string" && dryRun) {
-      runningCommand.command = pubCommand.dryRunCommand;
-      runningCommand.shouldRunCommand = true;
-    } else {
-      runningCommand.command = pubCommand.command;
-      runningCommand.shouldRunCommand = !dryRun;
-      runningCommand.retries = pubCommand.retries;
-      runningCommand.use = pubCommand.use;
-      runningCommand.options = pubCommand.options;
-    }
-    else {
-      runningCommand.command = pubCommand;
-      runningCommand.shouldRunCommand = !dryRun;
-    }
-    if (runningCommand.shouldRunCommand && (runningCommand.command || runningCommand.use)) {
-      let commandBackoff = (runningCommand?.retries ?? []).concat([0]);
-      for (let [index, attemptTimeout] of commandBackoff.entries()) try {
-        stdout2 = yield* callCommand({
-          logger: logger2,
-          cwd,
-          pkg,
-          runningCommand,
-          pubCommand,
-          command: command2,
-          commandPrefix,
-          stdout: stdout2,
-          pkgCommandsRun
-        });
-        break;
-      } catch (e) {
-        if (index + 1 >= commandBackoff.length) throw e;
-        else yield* logger2.error(e);
-        yield* sleep2(attemptTimeout);
-      }
-    } else yield* logger2.info(`dryRun >> ${pkg.pkg} [${commandPrefix}${command2}${runningCommand.runFromRoot === true ? " run from the cwd" : ""}]: ${runningCommand.command}`);
-  }
-  return stdout2;
-}
-function* useFunction({ pkg, use, options }) {
-  if (use === "fetch:check") {
-    if (options?.url) {
-      const url2 = template(options.url)({ pkg });
-      let request2 = yield* until(fetch(url2, { headers: { ["user-agent"]: "covector/0 github.com/jbolda/covector" } }));
-      if (request2.status >= 400) {
-        const errorText = yield* until(request2.text());
-        throw new CommandError(`${pkg.pkg} request to ${url2} returned code ${request2.status} ${request2.statusText}: ${errorText}`);
-      }
-      const response = yield* until(request2.json());
-      if (response.errors) throw new CommandError(`${pkg.pkg} request to ${url2} returned errors: ${JSON.stringify(response.errors, null, 2)}`);
-      if (url2.startsWith("https://crates.io")) return response.version.num;
-      return response.version;
-    }
-  }
-  return "";
-}
-function* callCommand({ logger: logger2, cwd, pkg, runningCommand, pkgCommandsRun, pubCommand, stdout: stdout2, command: command2, commandPrefix }) {
-  const commandFn = runningCommand?.command;
-  if (commandFn && typeof commandFn === "function") {
-    yield* commandFn({
-      ...pkg,
-      pkgCommandsRan: {
-        ...pkgCommandsRun[pkg.pkg],
-        [`${commandPrefix}command`]: stdout2
-      }
-    });
-    if (typeof pubCommand === "object" && pubCommand.pipe) yield* logger2.error(`We cannot pipe the function command in ${pkg.pkg}`);
-  } else if (typeof runningCommand.command === "string") {
-    const ranCommand = yield* runCommand({
-      logger: logger2,
-      command: runningCommand.command,
-      cwd,
-      pkg: pkg.pkg,
-      pkgPath: runningCommand.runFromRoot === true ? "" : pkg.path || "",
-      log: `${pkg.pkg} [${commandPrefix}${command2}${runningCommand.runFromRoot === true ? " run from the cwd" : ""}]: ${runningCommand.command}`
-    });
-    if (typeof pubCommand === "object" && pubCommand.pipe) stdout2 = `${stdout2}${ranCommand}
-`;
-  } else if (runningCommand.use) {
-    const used = yield* useFunction({
-      pkg,
-      use: runningCommand.use,
-      options: runningCommand.options
-    });
-    stdout2 = `${stdout2}${used}
-`;
-  }
-  return stdout2;
-}
-function* confirmCommandsToRun({ logger: logger2, cwd, commands, command: command2 }) {
-  let subPublishCommand = command2.slice(7, 999);
-  let commandsToRun = [];
-  for (let pkg of commands) {
-    const getPublishedVersion = pkg[`getPublishedVersion${subPublishCommand}`];
-    if (!!getPublishedVersion) {
-      let version3 = "";
-      if (typeof getPublishedVersion === "string") version3 = yield* runCommand({
-        logger: logger2,
-        command: getPublishedVersion,
-        cwd,
-        pkg: pkg.pkg,
-        pkgPath: pkg.path || "",
-        log: `Checking if ${pkg.pkg}${!pkg.pkgFile ? "" : `@${pkg.pkgFile.version}`} is already published with: ${getPublishedVersion}`
-      });
-      else if (typeof getPublishedVersion === "object") if (getPublishedVersion.use === "fetch:check") {
-        yield* logger2.info(`Checking if ${pkg.pkg}${!pkg.pkgFile ? "" : `@${pkg.pkgFile.version}`} is already published with built-in ${getPublishedVersion.use}`);
-        try {
-          version3 = yield* useFunction({
-            pkg,
-            use: getPublishedVersion.use,
-            options: getPublishedVersion.options
-          });
-        } catch (error63) {
-        }
-      } else throw new CommandError(`This configuration is not supported for getPublishedVersion on ${pkg.pkg}: ${JSON.stringify(getPublishedVersion, null, 2)}`);
-      version3 = version3.trim();
-      if (pkg.pkgFile && pkg.pkgFile.version === version3) {
-        yield* logger2.info(`${pkg.pkg}@${pkg.pkgFile.version} is already published. Skipping.`);
-        continue;
-      }
-    }
-    commandsToRun = commandsToRun.concat([pkg]);
-  }
-  return commandsToRun;
-}
-function* runCommand({ logger: logger2, pkg = "package", command: command2, cwd, pkgPath, log: log3 = `running command for ${pkg}`, options = {} }) {
-  if (log3 !== false) yield* logger2.info(log3);
-  const workingOptions = {
-    ...options,
-    cwd: path4.join(cwd, pkgPath)
-  };
-  if (command2.includes(" | ") && !options?.shell) {
-    workingOptions.shell = true;
-    yield* logger2.warn(`"|" detected in command, setting shell to true: ${command2}`);
-  }
-  let out = "";
-  const timeoutPeriod = 12e5;
-  if ((yield* timebox(timeoutPeriod, function* () {
-    yield* Stdio.around({
-      *stdout(line, next2) {
-        const [bytes] = line;
-        const text2 = bytes.toString();
-        out += text2;
-        if (log3 !== false) {
-          const message = text2.trim();
-          if (message !== "") yield* logger2.stdout(message);
-        }
-      },
-      *stderr(line, next2) {
-        const [bytes] = line;
-        const text2 = bytes.toString();
-        out += text2;
-        if (log3 !== false) {
-          const message = text2.trim();
-          if (message !== "") yield* logger2.stderr(message);
-        }
-      }
-    });
-    return yield* (yield* exec2(command2, workingOptions)).expect();
-  })).timeout) throw new Error(`timeout waiting ${timeoutPeriod / 1e3}s for command: ${command2}`);
-  return out.trim();
-}
-var CommandError = class extends Error {
-  name = "CommandError";
-  exitCode;
-  constructor(options) {
-    super(typeof options === "string" ? options : options?.message || "");
-    this.exitCode = typeof options === "string" ? -1 : options?.exitCode || -1;
-  }
-};
+import { basename as basename5, dirname as dirname6, isAbsolute as isAbsolute2, join as join4, relative as relative4, resolve as resolve8, sep as sep4 } from "node:path";
 
 // node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -41468,7 +39023,7 @@ function constantCatch(value) {
 }
 
 // node_modules/zod/v4/core/core.js
-var _a2;
+var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
 });
@@ -41581,7 +39136,7 @@ var $ZodEncodeError = class extends Error {
     this.name = "ZodEncodeError";
   }
 };
-(_a2 = globalThis).__zod_globalConfig ?? (_a2.__zod_globalConfig = {});
+(_a = globalThis).__zod_globalConfig ?? (_a.__zod_globalConfig = {});
 var globalConfig = globalThis.__zod_globalConfig;
 function config(newConfig) {
   if (newConfig)
@@ -52924,7 +50479,7 @@ function yo_default() {
 }
 
 // node_modules/zod/v4/core/registries.js
-var _a3;
+var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
 var $ZodRegistry = class {
@@ -52970,7 +50525,7 @@ var $ZodRegistry = class {
 function registry() {
   return new $ZodRegistry();
 }
-(_a3 = globalThis).__zod_globalRegistry ?? (_a3.__zod_globalRegistry = registry());
+(_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
 // node_modules/zod/v4/core/compile.js
@@ -59750,7 +57305,7 @@ function date4(params) {
 
 // node_modules/@covector/files/dist/schema.mjs
 import { statSync } from "fs";
-import path5 from "path";
+import path4 from "path";
 import.meta.url;
 var fileSchema = external_exports.object({
   content: external_exports.string(),
@@ -59804,9 +57359,9 @@ var packageConfigSchema = (cwd = ".") => allCommandsSchema.extend({
   packageFileName: external_exports.string().optional()
 }).transform((packageConfig) => {
   if (!packageConfig.path || !cwd) return packageConfig;
-  if (statSync(path5.join(cwd, packageConfig.path)).isFile()) {
-    const dirName = path5.dirname(packageConfig.path);
-    const packageFileName = path5.basename(packageConfig.path);
+  if (statSync(path4.join(cwd, packageConfig.path)).isFile()) {
+    const dirName = path4.dirname(packageConfig.path);
+    const packageFileName = path4.basename(packageConfig.path);
     return {
       ...packageConfig,
       path: dirName,
@@ -59827,7 +57382,1578 @@ var configFileSchema = (cwd = ".") => external_exports.object({
 
 // node_modules/@covector/files/dist/index.mjs
 import * as fs3 from "fs/promises";
-import path6 from "path";
+
+// node_modules/effection/esm/lib/result.js
+function Ok(value) {
+  if (typeof value === "undefined") {
+    return Unit;
+  }
+  return { ok: true, value };
+}
+function Err(cause) {
+  let result = {
+    ok: false,
+    error: cause instanceof Error ? cause : new ThrownValueError(String(cause), { cause })
+  };
+  return Object.defineProperty(result, "cause", {
+    configurable: true,
+    get() {
+      return result.error;
+    }
+  });
+}
+var ThrownValueError = class extends Error {
+  constructor(message, options) {
+    super(message, options);
+    this.name = "ThrownValueError";
+  }
+};
+function unbox(result) {
+  if (result.ok) {
+    return result.value;
+  } else {
+    throw result.error instanceof ThrownValueError ? result.error.cause : result.error;
+  }
+}
+var Unit = Object.freeze({ ok: true });
+
+// node_modules/effection/esm/lib/do.js
+function Do(effect) {
+  return {
+    [Symbol.iterator]() {
+      let result = void 0;
+      let perform = {
+        description: `do <${effect.description}>`,
+        enter(resolve9, routine) {
+          return effect.enter((r2) => {
+            resolve9(result = r2);
+          }, routine);
+        }
+      };
+      return {
+        next() {
+          if (result) {
+            return { done: true, value: unbox(result) };
+          } else {
+            return { done: false, value: perform };
+          }
+        },
+        throw(error63) {
+          throw error63;
+        }
+      };
+    }
+  };
+}
+
+// node_modules/effection/esm/lib/action.js
+function action(executor, desc) {
+  return Do({
+    description: desc ?? "action",
+    enter: (settle2) => {
+      let resolve9 = (value) => {
+        settle2(Ok(value));
+      };
+      let reject = (error63) => {
+        settle2(Err(error63));
+      };
+      let discard = executor(resolve9, reject);
+      return (discarded) => {
+        try {
+          discard();
+          discarded(Ok());
+        } catch (error63) {
+          discarded(Err(error63));
+        }
+      };
+    }
+  });
+}
+
+// node_modules/effection/esm/lib/context.js
+function createContext(name, defaultValue) {
+  let context3 = {
+    name,
+    defaultValue,
+    get: () => Do(Get(context3)),
+    set: (value) => Do(Set2(context3, value)),
+    expect: () => Do(Expect(context3)),
+    delete: () => Do(Delete(context3)),
+    *with(value, operation) {
+      let scope = yield* Do(UseScope((scope2) => scope2, "useScope()"));
+      let original = scope.hasOwn(context3) ? scope.get(context3) : void 0;
+      try {
+        return yield* operation(scope.set(context3, value));
+      } finally {
+        if (typeof original === "undefined") {
+          scope.delete(context3);
+        } else {
+          scope.set(context3, original);
+        }
+      }
+    }
+  };
+  return context3;
+}
+var Get = (context3) => UseScope((scope) => scope.get(context3), `get(${context3.name})`);
+var Set2 = (context3, value) => UseScope((scope) => scope.set(context3, value), `set(${context3.name}, ${value})`);
+var Expect = (context3) => UseScope((scope) => scope.expect(context3), `expect(${context3.name})`);
+var Delete = (context3) => UseScope((scope) => scope.delete(context3), `delete(${context3.name})`);
+function UseScope(fn, description) {
+  return {
+    description,
+    enter: (resolve9, { scope }) => {
+      resolve9(Ok(fn(scope)));
+      return (resolve10) => {
+        resolve10(Ok());
+      };
+    }
+  };
+}
+
+// node_modules/effection/esm/lib/contexts.js
+var Routine = createContext("@effection/coroutine");
+var Priority = createContext("@effection/scope.generation", 0);
+var Children = createContext("@effection/scope.children");
+
+// node_modules/effection/esm/lib/api-internal.js
+function createApiInternal(name, core) {
+  let fields = Object.keys(core);
+  let context3 = createContext(`api::${name}`);
+  let api3 = {
+    core,
+    context: context3,
+    invoke: (scope, key, args) => {
+      let handle = scope.get(api3.context)?.handle ?? core;
+      let member = handle[key];
+      if (typeof member === "function") {
+        return member(...args);
+      } else {
+        return member;
+      }
+    },
+    around: (decorator, options = { at: "max" }) => ({
+      *[Symbol.iterator]() {
+        let scope = yield GetScope;
+        decorateApi(scope, api3, decorator, options);
+      }
+    }),
+    operations: fields.reduce((sum, field) => {
+      if (typeof core[field] === "function") {
+        return Object.assign(sum, {
+          [field]: (...args) => ({
+            *[Symbol.iterator]() {
+              let scope = yield GetScope;
+              let target = api3.invoke(scope, field, args);
+              return isOperation(target) ? yield* target : target;
+            }
+          })
+        });
+      } else {
+        return Object.assign(sum, {
+          [field]: {
+            *[Symbol.iterator]() {
+              let scope = yield GetScope;
+              let target = api3.invoke(scope, field, []);
+              return isOperation(target) ? yield* target : target;
+            }
+          }
+        });
+      }
+    }, {})
+  };
+  return api3;
+}
+function decorateApi(scope, api3, decorator, options) {
+  let current = scope.get(api3.context) ?? { total: {}, local: {} };
+  let hasOwnContext = scope.hasOwn(api3.context);
+  let total = hasOwnContext ? current.total : decorate2(current.total, current.local);
+  let local = decorate2(hasOwnContext ? current.local : {}, {
+    [options?.at ?? "max"]: decorator
+  });
+  if (!hasOwnContext) {
+    scope.set(api3.context, {
+      local,
+      total,
+      handle: api3.core
+    });
+  } else {
+    current.local = local;
+  }
+  install(scope, api3, total);
+}
+function decorate2(base, next2) {
+  return {
+    max: base.max ? next2.max ? append(base.max, next2.max) : base.max : next2.max,
+    min: next2.min ? base.min ? append(next2.min, base.min) : next2.min : base.min
+  };
+}
+function append(outer, inner) {
+  let result = { ...outer };
+  for (let key of Object.keys(inner)) {
+    let current = outer[key];
+    let decoration = inner[key];
+    if (!current) {
+      result[key] = decoration;
+    } else {
+      let pair = [current, decoration];
+      result[key] = combine(pair);
+    }
+  }
+  return result;
+}
+function install(scope, api3, total) {
+  if (scope.hasOwn(api3.context)) {
+    let context3 = scope.expect(api3.context);
+    context3.total = total;
+    total = decorate2(context3.total, context3.local);
+    context3.handle = createApiHandle(total, api3.core);
+  }
+  for (let child2 of scope.expect(Children)) {
+    install(child2, api3, total);
+  }
+}
+function createApiHandle(decoration, core) {
+  let around = decoration.max ? decoration.min ? append(decoration.max, decoration.min) : decoration.max : decoration.min;
+  if (!around) {
+    return core;
+  }
+  let handle = {};
+  for (let key of Object.keys(core)) {
+    let middleware = around[key];
+    if (middleware) {
+      if (typeof core[key] === "function") {
+        handle[key] = ((...args) => middleware(args, core[key]));
+      } else {
+        Object.defineProperty(handle, key, {
+          enumerable: true,
+          get() {
+            return middleware([], () => core[key]);
+          }
+        });
+      }
+    } else {
+      handle[key] = core[key];
+    }
+  }
+  return handle;
+}
+function isOperation(target) {
+  return target && !isNativeIterable(target) && typeof target[Symbol.iterator] === "function";
+}
+function isNativeIterable(target) {
+  return typeof target === "string" || Array.isArray(target) || target instanceof Map || target instanceof Set;
+}
+function combine(middlewares) {
+  if (middlewares.length === 0) {
+    return (args, next2) => next2(...args);
+  }
+  return middlewares.reduceRight((sum, middleware) => (args, next2) => middleware(args, (...args2) => sum(args2, next2)));
+}
+var GetScope = {
+  description: "Fast, non-typesafe lookup of co-routine scope",
+  enter: (resolve9, routine) => {
+    resolve9(Ok(routine.scope));
+    return (didExit) => didExit(Ok());
+  }
+};
+
+// node_modules/effection/esm/lib/api.js
+function createApi(name, core) {
+  return createApiInternal(name, core);
+}
+var api = {
+  Scope: createApi("Scope", {
+    create() {
+      throw new TypeError(`no handler for Scope.create()`);
+    },
+    destroy(scope) {
+      return scope.destroy();
+    },
+    set(scope, context3, value) {
+      return scope.contexts[context3.name] = value;
+    },
+    delete(scope, context3) {
+      return delete scope.contexts[context3.name];
+    }
+  }),
+  Main: createApi("Main", {
+    main() {
+      throw new TypeError(`missing handler for "main()"`);
+    }
+  })
+};
+
+// node_modules/effection/esm/lib/lazy-promise.js
+function lazyPromiseWithResolvers() {
+  let result = void 0;
+  let settle2 = (outcome) => {
+    if (!result) {
+      result = outcome;
+    }
+  };
+  let resolve9 = ((value) => settle2(Ok(value)));
+  let reject = (error63) => settle2(Err(error63));
+  let promise3 = lazyPromise((resolve10, reject2) => {
+    let record2 = (result2) => {
+      try {
+        resolve10(unbox(result2));
+      } catch (error63) {
+        reject2(error63);
+      }
+    };
+    if (result) {
+      record2(result);
+    } else {
+      settle2 = record2;
+    }
+  });
+  return { promise: promise3, resolve: resolve9, reject };
+}
+function lazyPromise(resolver) {
+  let _promise2 = void 0;
+  let reify = async () => {
+    if (!_promise2) {
+      _promise2 = new Promise(resolver);
+    }
+    return await _promise2;
+  };
+  let promise3 = Object.create(Promise.prototype, {
+    then: {
+      enumerable: false,
+      value: (...args) => reify().then(...args)
+    },
+    catch: {
+      enumerable: false,
+      value: (...args) => reify().catch(...args)
+    },
+    finally: {
+      enumerable: false,
+      value: (...args) => reify().finally(...args)
+    }
+  });
+  return promise3;
+}
+
+// node_modules/effection/esm/lib/with-resolvers.js
+function withResolvers(description) {
+  let continuations = /* @__PURE__ */ new Set();
+  let result = void 0;
+  let operation = action(function(resolve10, reject2) {
+    let settle3 = (outcome) => {
+      if (outcome.ok) {
+        resolve10(outcome.value);
+      } else {
+        reject2(outcome.error);
+      }
+    };
+    if (result) {
+      settle3(result);
+      return () => {
+      };
+    } else {
+      continuations.add(settle3);
+      return () => continuations.delete(settle3);
+    }
+  }, description);
+  let settle2 = (outcome) => {
+    if (!result) {
+      result = outcome;
+    }
+    for (let continuation of continuations) {
+      continuation(result);
+    }
+  };
+  let resolve9 = (value) => settle2(Ok(value));
+  let reject = (error63) => settle2(Err(error63));
+  return { operation, resolve: resolve9, reject };
+}
+
+// node_modules/effection/esm/lib/future.js
+function createFuture() {
+  let promise3 = lazyPromiseWithResolvers();
+  let operation = withResolvers();
+  let resolve9 = (value) => {
+    promise3.resolve(value);
+    operation.resolve(value);
+  };
+  let reject = (error63) => {
+    promise3.reject(error63);
+    operation.reject(error63);
+  };
+  let future = Object.defineProperties(promise3.promise, {
+    [Symbol.iterator]: {
+      enumerable: false,
+      value: operation.operation[Symbol.iterator]
+    },
+    [Symbol.toStringTag]: {
+      enumerable: false,
+      configurable: true,
+      value: "Future"
+    }
+  });
+  return { future, resolve: resolve9, reject };
+}
+
+// node_modules/effection/esm/lib/maybe.js
+function Just(value) {
+  if (typeof value === "undefined") {
+    return { exists: true };
+  } else {
+    return { exists: true, value };
+  }
+}
+function Nothing() {
+  return nothing;
+}
+var nothing = { exists: false };
+
+// node_modules/effection/esm/lib/priority-queue.js
+var PriorityQueue = class {
+  constructor() {
+    Object.defineProperty(this, "tiers", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: []
+    });
+    Object.defineProperty(this, "min", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: 0
+    });
+    Object.defineProperty(this, "max", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: 0
+    });
+  }
+  push(priority, item) {
+    let tier = this.tiers[priority];
+    if (!tier) {
+      tier = this.tiers[priority] = new Tier();
+    }
+    tier.push(item);
+    if (priority < this.min) {
+      this.min = priority;
+    }
+    if (priority > this.max) {
+      this.max = priority;
+    }
+  }
+  pop() {
+    for (let current = this.min; current <= this.max; current++) {
+      let items = this.tiers[current];
+      if (items && items.length > 0) {
+        let value = items.shift();
+        this.min = items.length === 0 ? current + 1 : current;
+        return value;
+      }
+    }
+    this.min = 0;
+    this.max = 0;
+  }
+};
+var Tier = class {
+  constructor(maxDeadSlots = 1024) {
+    Object.defineProperty(this, "maxDeadSlots", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: maxDeadSlots
+    });
+    Object.defineProperty(this, "items", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: []
+    });
+    Object.defineProperty(this, "head", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: 0
+    });
+  }
+  push(item) {
+    this.items.push(item);
+  }
+  shift() {
+    if (this.head < this.items.length) {
+      let item = this.items[this.head];
+      this.items[this.head] = void 0;
+      this.head++;
+      if (this.head > this.maxDeadSlots) {
+        this.items = this.items.slice(this.head);
+        this.head = 0;
+      }
+      return item;
+    }
+  }
+  get length() {
+    return this.items.length - this.head;
+  }
+};
+
+// node_modules/effection/esm/lib/reducer.js
+var Reducer = class {
+  constructor() {
+    Object.defineProperty(this, "reducing", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: false
+    });
+    Object.defineProperty(this, "queue", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: new InstructionQueue()
+    });
+    Object.defineProperty(this, "schedule", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: (routine) => {
+        let { queue } = this;
+        queue.enqueue(routine, routine.scope.expect(Priority));
+        if (this.reducing)
+          return;
+        try {
+          this.reducing = true;
+          for (let routine2 = queue.dequeue(); routine2; routine2 = queue.dequeue()) {
+            try {
+              let next2 = routine2.step();
+              if (next2.done) {
+                let settle2 = routine2.scope.expect(SettleContext);
+                settle2(Just(Ok(next2.value)), routine2.settle);
+              } else {
+                routine2.perform(next2.value);
+              }
+            } catch (error63) {
+              let settle2 = routine2.scope.expect(SettleContext);
+              settle2(Just(Err(error63)), routine2.settle);
+            }
+          }
+        } finally {
+          this.reducing = false;
+        }
+      }
+    });
+  }
+};
+var InstructionQueue = class extends PriorityQueue {
+  enqueue(routine, priority) {
+    if (!routine.data.enqueued) {
+      routine.data.enqueued = true;
+      this.push(priority, routine);
+    }
+  }
+  dequeue() {
+    let routine = this.pop();
+    if (routine) {
+      routine.data.enqueued = false;
+      return routine;
+    }
+  }
+};
+var ReducerContext = createContext("@effection/reducer", new Reducer());
+
+// node_modules/effection/esm/lib/coroutine.js
+function createCoroutine({ operation, scope }) {
+  let reducer = scope.expect(ReducerContext);
+  let iterator2 = void 0;
+  let { future, resolve: settle2 } = createFuture();
+  let resolver = null;
+  let routine = {
+    scope,
+    future,
+    settle: (outcome) => {
+      resolver = null;
+      settle2(outcome);
+    },
+    data: {
+      get iterator() {
+        if (!iterator2) {
+          iterator2 = operation()[Symbol.iterator]();
+        }
+        return iterator2;
+      },
+      set iterator(value) {
+        iterator2 = value;
+      },
+      exit: noopExit,
+      resumeWith: Ok(),
+      enqueued: false,
+      critical: false,
+      unwinding: false
+    },
+    resume(result) {
+      resolver = null;
+      routine.data.exit((exitResult) => {
+        routine.data.exit = noopExit;
+        routine.data.resumeWith = exitResult.ok ? result : exitResult;
+        reducer.schedule(routine);
+      });
+    },
+    unwind() {
+      routine.data.unwinding = true;
+      if (!routine.data.critical) {
+        routine.resume(Ok());
+      }
+    },
+    step() {
+      if (!iterator2) {
+        iterator2 = operation()[Symbol.iterator]();
+      }
+      let { data } = this;
+      let { resumeWith } = routine.data;
+      if (!resumeWith.ok) {
+        data.unwinding = false;
+        let error63 = resumeWith.error;
+        try {
+          unbox(resumeWith);
+        } catch (cause) {
+          error63 = cause;
+        }
+        if (iterator2.throw) {
+          return iterator2.throw(error63);
+        } else {
+          throw error63;
+        }
+      } else if (data.unwinding && !data.critical) {
+        data.unwinding = false;
+        return iterator2.return ? iterator2.return() : { done: true, value: void 0 };
+      }
+      return iterator2.next(resumeWith.value);
+    },
+    perform(effect) {
+      let resolve9 = resolver = (result) => {
+        if (resolver === resolve9) {
+          resolver = null;
+          routine.resume(result);
+        }
+      };
+      try {
+        routine.data.exit = effect.enter(resolve9, routine);
+      } catch (error63) {
+        routine.resume(Err(error63));
+      }
+    }
+  };
+  return routine;
+}
+function* useCoroutine() {
+  return yield {
+    description: "useCoroutine()",
+    enter: (resolve9, routine) => {
+      resolve9(Ok(routine));
+      return (uninstalled) => uninstalled(Ok());
+    }
+  };
+}
+var SettleContext = createContext("@effection/coroutine.settle", (outcome, next2) => next2(outcome));
+function* critical(operation) {
+  let routine = yield* useCoroutine();
+  let original = routine.data.critical;
+  routine.data.critical = true;
+  try {
+    return yield* operation();
+  } finally {
+    routine.data.critical = original;
+  }
+}
+var noopExit = (didExit) => didExit(Ok());
+
+// node_modules/effection/esm/lib/box.js
+function* box(op) {
+  try {
+    return Ok(yield* op());
+  } catch (error63) {
+    return Err(error63);
+  }
+}
+
+// node_modules/effection/esm/lib/task-group.js
+var TaskGroup = class {
+  constructor() {
+    Object.defineProperty(this, "tasks", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: /* @__PURE__ */ new Set()
+    });
+  }
+  *halt() {
+    let set2 = this.tasks;
+    let total = Ok();
+    while (set2.size > 0) {
+      let tasks = [...set2];
+      set2.clear();
+      for (let i2 = tasks.length - 1; i2 >= 0; i2--) {
+        let task = tasks[i2];
+        let result = yield* box(task.halt);
+        if (!result.ok) {
+          total = result;
+        }
+      }
+    }
+    unbox(total);
+  }
+};
+var TaskGroupContext = createContext("@effection/task-group", new TaskGroup());
+function encapsulate(operation) {
+  return TaskGroupContext.with(new TaskGroup(), function* TaskGroup2(group2) {
+    try {
+      return yield* operation();
+    } finally {
+      yield* critical(() => group2.halt());
+    }
+  });
+}
+
+// node_modules/effection/esm/lib/trap.js
+function* trap(operation) {
+  let scope = yield* useScope();
+  let original = scope.expect(ErrorContext);
+  let routine = yield* useCoroutine();
+  let trap2 = new Trap(routine);
+  scope.set(ErrorContext, trap2);
+  try {
+    let value = yield* operation();
+    if (!trap2.outcome.exists) {
+      trap2.outcome = Just(Ok(value));
+    }
+  } catch (error63) {
+    trap2.outcome = Just(Err(error63));
+  } finally {
+    scope.set(ErrorContext, original);
+    return yield trap2.exit();
+  }
+}
+var Trap = class {
+  constructor(routine) {
+    Object.defineProperty(this, "routine", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: routine
+    });
+    Object.defineProperty(this, "outcome", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: Nothing()
+    });
+  }
+  raise(error63) {
+    this.outcome = Just(Err(error63));
+    this.routine.unwind();
+  }
+  exit() {
+    return {
+      description: "exit this trap. throw if a background error was raised",
+      enter: (resolve9, routine) => {
+        if (this.outcome.exists) {
+          let result = this.outcome.value;
+          resolve9(result);
+        } else {
+          routine.unwind();
+        }
+        return (didExit) => didExit(Ok());
+      }
+    };
+  }
+};
+var ErrorContext = createContext("@effection/error-boundary", {
+  raise() {
+  }
+});
+
+// node_modules/effection/esm/lib/task.js
+var _a3;
+function createTask(options) {
+  let { owner, operation } = options;
+  let [scope, destroy] = createScopeInternal(owner);
+  let routine = createCoroutine({
+    scope,
+    *operation() {
+      try {
+        return yield* trap(() => encapsulate(operation));
+      } finally {
+        yield* critical(destroy);
+      }
+    }
+  });
+  let internal = new TaskInternal(routine, owner);
+  let task = Object.create(Task, {
+    halt: { value: () => internal.halt() },
+    then: { value: (...args) => internal.then(...args) },
+    catch: { value: (...args) => internal.catch(...args) },
+    finally: { value: (...args) => internal.finally(...args) },
+    [Symbol.asyncDispose]: { value: () => internal[Symbol.asyncDispose]() },
+    [Symbol.iterator]: { value: () => internal[Symbol.iterator]() },
+    [Symbol.toStringTag]: { value: internal[Symbol.toStringTag] }
+  });
+  let group2 = scope.expect(TaskGroupContext);
+  group2.tasks.add(task);
+  let unbind = owner.ensure(task.halt);
+  scope.ensure(function* () {
+    unbind();
+    group2.tasks.delete(task);
+  });
+  if (options.prioritize) {
+    scope.set(Priority, owner.get(Priority));
+  }
+  routine.resume(Ok());
+  return task;
+}
+var Task = Object.create(Promise.prototype, {
+  constructor: { value: function Task2() {
+  } },
+  [Symbol.toStringTag]: { value: "Task" }
+});
+var TaskInternal = class {
+  constructor(routine, owner) {
+    Object.defineProperty(this, "routine", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: routine
+    });
+    Object.defineProperty(this, "_promise", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: void 0
+    });
+    Object.defineProperty(this, "scope", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: void 0
+    });
+    Object.defineProperty(this, "control", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: void 0
+    });
+    Object.defineProperty(this, _a3, {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Task"
+    });
+    this.control = new TaskControl(routine, owner);
+    this.scope = this.routine.scope;
+    this.scope.set(SettleContext, this.control.settle.bind(this.control));
+  }
+  then(...args) {
+    return this.promise.then(...args);
+  }
+  catch(...args) {
+    return this.promise.catch(...args);
+  }
+  finally(...args) {
+    return this.promise.finally(...args);
+  }
+  halt() {
+    let { future } = this.routine;
+    let { control } = this;
+    let signal = () => {
+      this.control.interrupt();
+      return future;
+    };
+    let halted = async () => {
+      let outcome = await signal();
+      if (control.interrupted && outcome.exists && !outcome.value.ok) {
+        unbox(outcome.value);
+      }
+    };
+    return Object.create(future, {
+      [Symbol.iterator]: {
+        value: function* halt() {
+          let outcome = yield* signal();
+          if (control.interrupted && outcome.exists && !outcome.value.ok) {
+            unbox(outcome.value);
+          }
+        }
+      },
+      then: { value: (...args) => halted().then(...args) },
+      catch: { value: (...args) => halted().catch(...args) },
+      finally: { value: (...args) => halted().finally(...args) }
+    });
+  }
+  [Symbol.asyncDispose]() {
+    return this.halt();
+  }
+  *[Symbol.iterator]() {
+    let outcome = yield* this.routine.future;
+    if (outcome.exists) {
+      return unbox(outcome.value);
+    } else {
+      throw new Error(`halted`);
+    }
+  }
+  get promise() {
+    if (this._promise) {
+      return this._promise;
+    }
+    return this._promise = this.routine.future.then((outcome) => {
+      if (outcome.exists) {
+        return unbox(outcome.value);
+      } else {
+        throw new Error("halted");
+      }
+    });
+  }
+};
+_a3 = Symbol.toStringTag;
+var TaskControl = class {
+  constructor(routine, owner) {
+    Object.defineProperty(this, "routine", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: routine
+    });
+    Object.defineProperty(this, "owner", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: owner
+    });
+    Object.defineProperty(this, "interrupted", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: false
+    });
+    Object.defineProperty(this, "settled", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: false
+    });
+  }
+  interrupt() {
+    if (this.settled || this.interrupted)
+      return;
+    this.interrupted = true;
+    this.routine.unwind();
+  }
+  settle(outcome, next2) {
+    this.settled = true;
+    let final;
+    if (outcome.exists && !outcome.value.ok) {
+      final = outcome;
+    } else if (outcome.exists && this.interrupted) {
+      final = Nothing();
+    } else {
+      final = outcome;
+    }
+    next2(final);
+    if (final.exists && !final.value.ok && !this.interrupted) {
+      this.owner.expect(ErrorContext).raise(final.value.error);
+    }
+  }
+};
+
+// node_modules/effection/esm/lib/scope-internal.js
+var api2 = api.Scope;
+function createScopeInternal(parent) {
+  if (!parent) {
+    let [global3, destroy] = buildScopeInternal();
+    global3.around(api2, {
+      create([parent2]) {
+        return buildScopeInternal(parent2);
+      }
+    }, { at: "min" });
+    return [global3, destroy];
+  } else {
+    return api2.invoke(parent, "create", [parent]);
+  }
+}
+function buildScopeInternal(parent) {
+  let destructors = /* @__PURE__ */ new Set();
+  let destruction = createFuture();
+  let signaled = false;
+  let unbind = parent ? parent.ensure(() => destroy()) : () => {
+  };
+  let contexts = Object.create(parent ? parent.contexts : null);
+  let scope = /* @__PURE__ */ Object.create({
+    [Symbol.toStringTag]: "Scope",
+    contexts,
+    get(context3) {
+      return contexts[context3.name] ?? context3.defaultValue;
+    },
+    set(context3, value) {
+      return api2.invoke(scope, "set", [scope, context3, value]);
+    },
+    expect(context3) {
+      let value = scope.get(context3);
+      if (typeof value === "undefined") {
+        let error63 = new Error(context3.name);
+        error63.name = `MissingContextError`;
+        throw error63;
+      }
+      return value;
+    },
+    delete(context3) {
+      return api2.invoke(scope, "delete", [scope, context3]);
+    },
+    hasOwn(context3) {
+      return !!Reflect.getOwnPropertyDescriptor(contexts, context3.name);
+    },
+    run(operation) {
+      return createTask({ owner: scope, operation });
+    },
+    spawn(operation) {
+      return {
+        *[Symbol.iterator]() {
+          return createTask({ owner: scope, operation });
+        }
+      };
+    },
+    around(api3, ...params) {
+      decorateApi(scope, api3, ...params);
+    },
+    ensure(op) {
+      destructors.add(op);
+      return () => destructors.delete(op);
+    },
+    *destroy() {
+      if (signaled) {
+        return yield* destruction.future;
+      }
+      signaled = true;
+      parent?.expect(Children).delete(scope);
+      unbind();
+      let outcome = Ok();
+      try {
+        while (destructors.size > 0) {
+          let current = [...destructors];
+          destructors.clear();
+          for (let i2 = current.length - 1; i2 >= 0; i2--) {
+            let destructor = current[i2];
+            try {
+              yield* destructor();
+            } catch (error63) {
+              outcome = Err(error63);
+            }
+          }
+        }
+      } finally {
+        if (outcome.ok) {
+          destruction.resolve();
+        } else {
+          destruction.reject(outcome.error);
+        }
+      }
+      unbox(outcome);
+    }
+  });
+  scope.set(Priority, scope.expect(Priority) + 1);
+  scope.set(Children, /* @__PURE__ */ new Set());
+  parent?.expect(Children).add(scope);
+  let destroy = () => api2.invoke(scope, "destroy", [scope]);
+  return [scope, destroy];
+}
+
+// node_modules/effection/esm/lib/scope.js
+var global2 = createScopeInternal()[0];
+function* useScope() {
+  return yield {
+    description: `useScope()`,
+    enter(resolve9, { scope }) {
+      resolve9(Ok(scope));
+      return (resolve10) => resolve10(Ok());
+    }
+  };
+}
+
+// node_modules/effection/esm/lib/suspend.js
+function suspend() {
+  return action(() => () => {
+  }, "suspend");
+}
+
+// node_modules/effection/esm/lib/sleep.js
+function sleep2(duration3) {
+  return action((resolve9) => {
+    let timeoutId = setTimeout(resolve9, duration3);
+    return () => clearTimeout(timeoutId);
+  }, `sleep(${duration3})`);
+}
+
+// node_modules/effection/esm/lib/resource.js
+function resource(op) {
+  return {
+    *[Symbol.iterator]() {
+      let ready = withResolvers();
+      function* provide(value) {
+        ready.resolve(value);
+        yield* suspend();
+      }
+      let caller = yield* useScope();
+      return yield* trap(function* () {
+        createTask({
+          owner: caller,
+          operation: () => op(provide),
+          prioritize: true
+        });
+        return yield* ready.operation;
+      });
+    }
+  };
+}
+
+// node_modules/effection/esm/lib/queue.js
+function createQueue() {
+  let items = [];
+  let consumers = /* @__PURE__ */ new Set();
+  function enqueue(item) {
+    items.unshift(item);
+    while (items.length > 0 && consumers.size > 0) {
+      let [consume] = consumers;
+      let top2 = items.pop();
+      consume(top2);
+    }
+  }
+  return {
+    add: (value) => enqueue({ done: false, value }),
+    close: (value) => enqueue({ done: true, value }),
+    *next() {
+      let item = items.pop();
+      if (item) {
+        return item;
+      } else {
+        return yield* action((resolve9) => {
+          consumers.add(resolve9);
+          return () => consumers.delete(resolve9);
+        });
+      }
+    }
+  };
+}
+
+// node_modules/effection/esm/lib/signal.js
+var SignalQueueFactory = createContext("Signal.createQueue", createQueue);
+function createSignal() {
+  let subscribers = /* @__PURE__ */ new Set();
+  let subscribe = resource(function* (provide) {
+    let newQueue = yield* SignalQueueFactory.expect();
+    let queue = newQueue();
+    subscribers.add(queue);
+    try {
+      yield* provide({ next: queue.next });
+    } finally {
+      subscribers.delete(queue);
+    }
+  });
+  function send(value) {
+    for (let queue of [...subscribers]) {
+      queue.add(value);
+    }
+  }
+  function close(value) {
+    for (let queue of [...subscribers]) {
+      queue.close(value);
+    }
+  }
+  return { ...subscribe, send, close };
+}
+
+// node_modules/effection/esm/lib/run.js
+function run(operation) {
+  return global2.run(operation);
+}
+
+// node_modules/effection/esm/lib/spawn.js
+function spawn2(op) {
+  return {
+    *[Symbol.iterator]() {
+      let scope = yield* useScope();
+      return scope.run(op);
+    }
+  };
+}
+
+// node_modules/effection/esm/lib/constant.js
+function constant(value) {
+  return {
+    [Symbol.iterator]: () => ({ next: () => ({ done: true, value }) })
+  };
+}
+
+// node_modules/effection/esm/lib/call.js
+function call(callable, ...args) {
+  return {
+    [Symbol.iterator]() {
+      let target = callable.call(void 0, ...args);
+      if (typeof target === "string" || Array.isArray(target) || target instanceof Map || target instanceof Set) {
+        return constant(target)[Symbol.iterator]();
+      } else if (isPromiseLike(target)) {
+        return action(function wait(resolve9, reject) {
+          target.then(resolve9, reject);
+          return () => {
+          };
+        }, `async call ${callable.name}()`)[Symbol.iterator]();
+      } else if (isOperation2(target)) {
+        return target[Symbol.iterator]();
+      } else {
+        return constant(target)[Symbol.iterator]();
+      }
+    }
+  };
+}
+function isPromiseLike(target) {
+  return target && typeof target.then === "function";
+}
+function isOperation2(target) {
+  return target && typeof target[Symbol.iterator] === "function";
+}
+
+// node_modules/effection/esm/lib/race.js
+function* race(operations) {
+  let winner = withResolvers("await winner");
+  let tasks = [];
+  let result = yield* trap(function* () {
+    for (let operation of operations.slice()) {
+      tasks.push(yield* spawn2(function* candidate() {
+        try {
+          let value = yield* operation;
+          winner.resolve(Ok(value));
+        } catch (error63) {
+          winner.resolve(Err(error63));
+        }
+      }));
+    }
+    return yield* winner.operation;
+  });
+  let shutdown = [];
+  for (let task of tasks) {
+    shutdown.push(yield* spawn2(task.halt));
+  }
+  for (let task of shutdown) {
+    yield* task;
+  }
+  return unbox(result);
+}
+
+// node_modules/effection/esm/lib/all.js
+function* all(ops) {
+  let tasks = [];
+  try {
+    return yield* trap(function* () {
+      for (let operation of ops) {
+        let member = () => operation;
+        tasks.push(yield* spawn2(member));
+      }
+      let results = [];
+      for (let task of tasks) {
+        let result = yield* task;
+        results.push(result);
+      }
+      return results;
+    });
+  } catch (error63) {
+    for (let task of tasks) {
+      yield* task.halt();
+    }
+    throw error63;
+  }
+}
+
+// node_modules/effection/esm/lib/lift.js
+function lift(fn) {
+  return (...args) => {
+    return action((resolve9, reject) => {
+      try {
+        resolve9(fn(...args));
+      } catch (error63) {
+        reject(error63);
+      }
+      return () => {
+      };
+    });
+  };
+}
+
+// node_modules/effection/esm/lib/channel.js
+function createChannel() {
+  let signal = createSignal();
+  return {
+    send: lift(signal.send),
+    close: lift(signal.close),
+    [Symbol.iterator]: signal[Symbol.iterator]
+  };
+}
+
+// node_modules/effection/esm/lib/each.js
+function each(source) {
+  return {
+    *[Symbol.iterator]() {
+      let stream = typeof source.next === "function" ? constant(source) : source;
+      let scope = yield* useScope();
+      if (!scope.hasOwn(EachStack)) {
+        scope.set(EachStack, []);
+      }
+      let done = withResolvers();
+      let cxt = withResolvers();
+      yield* spawn2(function* () {
+        let subscription = yield* stream;
+        let current = yield* subscription.next();
+        let stack = scope.expect(EachStack);
+        let context4 = {
+          subscription,
+          current,
+          finish() {
+            context4.finish = () => {
+            };
+            stack.pop();
+            done.resolve();
+          }
+        };
+        stack.push(context4);
+        cxt.resolve(context4);
+        yield* done.operation;
+      });
+      let context3 = yield* cxt.operation;
+      return {
+        [Symbol.iterator]: () => ({
+          next() {
+            if (context3.stale) {
+              let error63 = new Error(`for each loop did not use each.next() operation before continuing`);
+              error63.name = "IterationError";
+              throw error63;
+            } else {
+              context3.stale = true;
+              return context3.current;
+            }
+          },
+          return() {
+            context3.finish();
+            return { done: true, value: void 0 };
+          }
+        })
+      };
+    }
+  };
+}
+each.next = function next() {
+  return {
+    name: "each.next()",
+    *[Symbol.iterator]() {
+      let stack = yield* EachStack.expect();
+      let context3 = stack[stack.length - 1];
+      if (!context3) {
+        let error63 = new Error(`cannot call next() outside of an iteration`);
+        error63.name = "IterationError";
+        throw error63;
+      }
+      let current = yield* context3.subscription.next();
+      delete context3.stale;
+      context3.current = current;
+      if (current.done) {
+        context3.finish();
+      }
+    }
+  };
+};
+var EachStack = createContext("each");
+
+// node_modules/effection/esm/lib/ensure.js
+function ensure(fn) {
+  return resource(function* (provide) {
+    try {
+      yield* provide();
+    } finally {
+      let result = fn();
+      if (result && typeof result[Symbol.iterator] === "function") {
+        yield* result;
+      }
+    }
+  });
+}
+
+// node_modules/effection/esm/_dnt.shims.js
+var dntGlobals = {};
+var dntGlobalThis = createMergeProxy(globalThis, dntGlobals);
+function createMergeProxy(baseObj, extObj) {
+  return new Proxy(baseObj, {
+    get(_target, prop, _receiver) {
+      if (prop in extObj) {
+        return extObj[prop];
+      } else {
+        return baseObj[prop];
+      }
+    },
+    set(_target, prop, value) {
+      if (prop in extObj) {
+        delete extObj[prop];
+      }
+      baseObj[prop] = value;
+      return true;
+    },
+    deleteProperty(_target, prop) {
+      let success2 = false;
+      if (prop in extObj) {
+        delete extObj[prop];
+        success2 = true;
+      }
+      if (prop in baseObj) {
+        delete baseObj[prop];
+        success2 = true;
+      }
+      return success2;
+    },
+    ownKeys(_target) {
+      const baseKeys = Reflect.ownKeys(baseObj);
+      const extKeys = Reflect.ownKeys(extObj);
+      const extKeysSet = new Set(extKeys);
+      return [...baseKeys.filter((k) => !extKeysSet.has(k)), ...extKeys];
+    },
+    defineProperty(_target, prop, desc) {
+      if (prop in extObj) {
+        delete extObj[prop];
+      }
+      Reflect.defineProperty(baseObj, prop, desc);
+      return true;
+    },
+    getOwnPropertyDescriptor(_target, prop) {
+      if (prop in extObj) {
+        return Reflect.getOwnPropertyDescriptor(extObj, prop);
+      } else {
+        return Reflect.getOwnPropertyDescriptor(baseObj, prop);
+      }
+    },
+    has(_target, prop) {
+      return prop in extObj || prop in baseObj;
+    }
+  });
+}
+
+// node_modules/effection/esm/lib/callcc.js
+function* callcc(op) {
+  let result = withResolvers();
+  let resolve9 = lift((value) => result.resolve(Ok(value)));
+  let reject = lift((error63) => result.resolve(Err(error63)));
+  return yield* encapsulate(function* () {
+    yield* spawn2(() => op(resolve9, reject));
+    return unbox(yield* result.operation);
+  });
+}
+
+// node_modules/effection/esm/lib/main.js
+function* exit(status2, message) {
+  let escape = yield* ExitContext.expect();
+  yield* escape({ status: status2, message });
+}
+global2.around(api.Main, {
+  async main([body]) {
+    let hardexit = (_status) => {
+    };
+    let result = await run(() => callcc(function* (resolve9) {
+      yield* ExitContext.set(resolve9);
+      let interval = setInterval(() => {
+      }, Math.pow(2, 30));
+      let scope = yield* useScope();
+      try {
+        let interrupt = {
+          SIGINT: () => scope.run(() => resolve9({ status: 130, signal: "SIGINT" })),
+          SIGTERM: () => scope.run(() => resolve9({ status: 143, signal: "SIGTERM" }))
+        };
+        yield* withHost({
+          *deno() {
+            hardexit = (status2) => Deno.exit(status2);
+            try {
+              Deno.addSignalListener("SIGINT", interrupt.SIGINT);
+              if (Deno.build.os !== "windows") {
+                Deno.addSignalListener("SIGTERM", interrupt.SIGTERM);
+              }
+              yield* body(Deno.args.slice());
+            } finally {
+              Deno.removeSignalListener("SIGINT", interrupt.SIGINT);
+              if (Deno.build.os !== "windows") {
+                Deno.removeSignalListener("SIGTERM", interrupt.SIGTERM);
+              }
+            }
+          },
+          *node() {
+            let { default: process3 } = yield* call(() => import(
+              /* webpackIgnore: true */
+              "node:process"
+            ));
+            hardexit = (status2) => process3.exit(status2);
+            try {
+              process3.on("SIGINT", interrupt.SIGINT);
+              if (process3.platform !== "win32") {
+                process3.on("SIGTERM", interrupt.SIGTERM);
+              }
+              yield* body(process3.argv.slice(2));
+            } finally {
+              process3.off("SIGINT", interrupt.SIGINT);
+              if (process3.platform !== "win32") {
+                process3.off("SIGTERM", interrupt.SIGINT);
+              }
+            }
+          },
+          *browser() {
+            try {
+              self.addEventListener("unload", interrupt.SIGINT);
+              yield* body([]);
+            } finally {
+              self.removeEventListener("unload", interrupt.SIGINT);
+            }
+          }
+        });
+        yield* exit(0);
+      } catch (error63) {
+        yield* resolve9({ status: 1, error: error63 });
+      } finally {
+        clearInterval(interval);
+      }
+    }));
+    if (result.message) {
+      if (result.status === 0) {
+        console.log(result.message);
+      } else {
+        console.error(result.message);
+      }
+    }
+    if ("error" in result) {
+      console.error(result.error);
+    }
+    hardexit(result.status);
+  }
+}, { at: "min" });
+var ExitContext = createContext("exit");
+function* withHost(op) {
+  let global3 = dntGlobalThis;
+  if (typeof global3.Deno !== "undefined") {
+    return yield* op.deno();
+  } else if (Object.prototype.toString.call(typeof global3.process !== "undefined" ? global3.process : 0) === "[object process]") {
+    return yield* op.node();
+  } else {
+    return yield* op.browser();
+  }
+}
+
+// node_modules/effection/esm/lib/until.js
+function until(promise3) {
+  return action((resolve9, reject) => {
+    promise3.then(resolve9, reject);
+    return () => {
+    };
+  });
+}
+
+// node_modules/@covector/files/dist/index.mjs
+import path5 from "path";
 
 // node_modules/zod-validation-error/v4/index.mjs
 function isZodErrorLike(err) {
@@ -61398,18 +60524,18 @@ var import_yaml = __toESM(require_dist(), 1);
 var import_semver = __toESM(require_semver2(), 1);
 import.meta.url;
 function* loadFile(file2, cwd) {
-  const content = yield* until(fs3.readFile(path6.join(cwd, file2), { encoding: "utf-8" }));
-  const parsedPath = path6.parse(file2);
+  const content = yield* until(fs3.readFile(path5.join(cwd, file2), { encoding: "utf-8" }));
+  const parsedPath = path5.parse(file2);
   return {
     content,
-    path: path6.posix.relative(cwd, path6.posix.join(cwd, file2)).split("\\").join("/"),
+    path: path5.posix.relative(cwd, path5.posix.join(cwd, file2)).split("\\").join("/"),
     filename: parsedPath?.name ?? "",
     extname: parsedPath?.ext ?? ""
   };
 }
 function* saveFile(file2, cwd) {
   if (typeof file2.path !== "string") throw new Error(`Unable to handle saving of ${file2}`);
-  yield* until(fs3.writeFile(path6.join(cwd, file2.path), file2.content, { encoding: "utf-8" }));
+  yield* until(fs3.writeFile(path5.join(cwd, file2.path), file2.content, { encoding: "utf-8" }));
   return file2;
 }
 var parsePkg = (file2) => {
@@ -61532,7 +60658,7 @@ function* readPkgFile({ cwd = process.cwd(), file: file2, pkgConfig, nickname })
       name: nickname
     };
   } else if (pkgConfig?.path && pkgConfig?.packageFileName) {
-    const inputFile = yield* loadFile(path6.join(pkgConfig.path, pkgConfig.packageFileName), cwd);
+    const inputFile = yield* loadFile(path5.join(pkgConfig.path, pkgConfig.packageFileName), cwd);
     return {
       file: inputFile,
       ...parsePkg(inputFile),
@@ -61544,7 +60670,7 @@ function* readPkgFile({ cwd = process.cwd(), file: file2, pkgConfig, nickname })
       if (/rust/.test(pkgConfig?.manager)) packageFile = "Cargo.toml";
       else if (/dart/.test(pkgConfig?.manager) || /flutter/.test(pkgConfig?.manager)) packageFile = "pubspec.yaml";
     }
-    const inputFile = yield* loadFile(path6.join(pkgConfig?.path || "", packageFile), cwd);
+    const inputFile = yield* loadFile(path5.join(pkgConfig?.path || "", packageFile), cwd);
     return {
       file: inputFile,
       ...parsePkg(inputFile),
@@ -61564,7 +60690,7 @@ function* writePkgFile({ packageFile, cwd }) {
 function* readCargoWorkspaceRoots({ memberManifestPaths, cwd }) {
   const roots = {};
   for (const manifestPath of memberManifestPaths) {
-    let dir = path6.posix.dirname(manifestPath);
+    let dir = path5.posix.dirname(manifestPath);
     while (true) {
       const rootManifestPath = dir === "." ? "Cargo.toml" : `${dir}/Cargo.toml`;
       if (roots[rootManifestPath]) break;
@@ -61580,7 +60706,7 @@ function* readCargoWorkspaceRoots({ memberManifestPaths, cwd }) {
         }
       } catch (error63) {
       }
-      const parent = path6.posix.dirname(dir);
+      const parent = path5.posix.dirname(dir);
       if (parent === dir) break;
       dir = parent;
     }
@@ -61589,7 +60715,7 @@ function* readCargoWorkspaceRoots({ memberManifestPaths, cwd }) {
 }
 function* readPreFile({ cwd, changeFolder = ".changes" }) {
   try {
-    const inputFile = yield* loadFile(path6.join(changeFolder, "pre.json"), cwd);
+    const inputFile = yield* loadFile(path5.join(changeFolder, "pre.json"), cwd);
     return {
       file: inputFile,
       ...JSON.parse(inputFile.content)
@@ -61680,7 +60806,7 @@ function* testSerializePkgFile({ logger: logger2, packageFile }) {
   }
 }
 function* configFile({ cwd, changeFolder = ".changes" }) {
-  const inputFile = yield* loadFile(path6.join(changeFolder, "config.json"), cwd);
+  const inputFile = yield* loadFile(path5.join(changeFolder, "config.json"), cwd);
   try {
     return {
       file: inputFile,
@@ -61693,10 +60819,10 @@ function* configFile({ cwd, changeFolder = ".changes" }) {
 }
 function* changeFiles({ cwd, changeFolder = ".changes" }) {
   return yield* until(glob([
-    path6.posix.join(changeFolder, "*.md"),
-    `!${path6.posix.join(changeFolder, "README.md")}`,
-    `!${path6.posix.join(changeFolder, "readme.md")}`,
-    `!${path6.posix.join(changeFolder, "Readme.md")}`
+    path5.posix.join(changeFolder, "*.md"),
+    `!${path5.posix.join(changeFolder, "README.md")}`,
+    `!${path5.posix.join(changeFolder, "readme.md")}`,
+    `!${path5.posix.join(changeFolder, "Readme.md")}`
   ], { cwd }));
 }
 function* loadChangeFiles({ cwd, paths }) {
@@ -61704,19 +60830,19 @@ function* loadChangeFiles({ cwd, paths }) {
 }
 function* changeFilesRemove({ logger: logger2, cwd, paths }) {
   for (let changeFilePath of paths) {
-    yield* until(fs3.unlink(path6.posix.join(cwd, changeFilePath)));
+    yield* until(fs3.unlink(path5.posix.join(cwd, changeFilePath)));
     yield* logger2.info(`${changeFilePath} was deleted`);
   }
   return paths;
 }
 function* readChangelog({ logger: logger2, cwd, packagePath = "", create = true }) {
   try {
-    return yield* loadFile(path6.join(packagePath, "CHANGELOG.md"), cwd);
+    return yield* loadFile(path5.join(packagePath, "CHANGELOG.md"), cwd);
   } catch {
     if (create) {
       yield* logger2.info("Could not load the CHANGELOG.md. Creating one.");
       return {
-        path: path6.join(packagePath, "CHANGELOG.md"),
+        path: path5.join(packagePath, "CHANGELOG.md"),
         content: "# Changelog\n\n\n",
         filename: "CHANGELOG",
         extname: ".md"
@@ -61730,6 +60856,1203 @@ function* readChangelog({ logger: logger2, cwd, packagePath = "", create = true 
 function* writeChangelog({ changelog, cwd }) {
   return yield* saveFile(changelog, cwd);
 }
+
+// node_modules/@covector/apply/dist/apply.mjs
+var import_semver2 = __toESM(require_semver2(), 1);
+import.meta.url;
+function* apply({ logger: logger2, commands, allPackages, cwd = process.cwd(), bump = true, previewVersion = "", prereleaseIdentifier, logs = true }) {
+  const bumps = yield* bumpAll({
+    logger: logger2,
+    changes: commands.reduce((finalChanges, command2) => {
+      finalChanges[command2.pkg] = command2;
+      return finalChanges;
+    }, {}),
+    allPackages,
+    previewVersion,
+    logs,
+    prereleaseIdentifier
+  });
+  if (bump) {
+    const bumpsToWrite = bumps.reduce((final, current) => !current.file ? final : final.concat([current]), []);
+    yield* writeAll({
+      bumps: bumpsToWrite,
+      cwd
+    });
+    yield* applyWorkspaceRootDepBumps({
+      logger: logger2,
+      bumps: bumpsToWrite,
+      allPackages,
+      cwd,
+      previewVersion,
+      logs
+    });
+  } else for (const b of bumps) if (!!b && logs) yield* logger2.info(`${b.name} planned to be bumped from ${b.currentVersion} to ${b.version}`);
+  return bumps;
+}
+function* validateApply({ logger: logger2, commands, allPackages, prereleaseIdentifier }) {
+  const bumps = (yield* bumpAll({
+    logger: logger2,
+    changes: commands.reduce((finalChanges, command2) => {
+      finalChanges[command2.pkg] = command2;
+      return finalChanges;
+    }, {}),
+    allPackages,
+    logs: false,
+    prereleaseIdentifier
+  })).reduce((final, current) => !current.file ? final : final.concat([current]), []);
+  try {
+    for (let bump of bumps) yield* testSerializePkgFile({
+      logger: logger2,
+      packageFile: bump
+    });
+    return true;
+  } catch (e) {
+    throw e;
+  }
+}
+var writeAll = function* ({ bumps, cwd }) {
+  for (let bump of bumps) yield* writePkgFile({
+    packageFile: bump,
+    cwd
+  });
+};
+function* applyWorkspaceRootDepBumps({ logger: logger2, bumps, allPackages, cwd, previewVersion = "", logs = true }) {
+  const cargoBumps = bumps.filter((b) => !!b.name && b.file?.filename === "Cargo" && b.file?.extname === ".toml");
+  if (cargoBumps.length === 0) return;
+  const packageFiles2 = { ...allPackages };
+  for (const b of cargoBumps) packageFiles2[b.name] = b;
+  const roots = yield* readCargoWorkspaceRoots({
+    memberManifestPaths: cargoBumps.map((b) => b.file.path),
+    cwd
+  });
+  for (const root of roots) {
+    let modified = false;
+    for (const b of cargoBumps) {
+      const depName = b.pkg.package?.name || b.pkg.name || b.name;
+      const key = `workspace.dependencies.${depName}`;
+      if (!root.doc.has(key)) continue;
+      const entry = root.doc.get(key);
+      const prevVersion = typeof entry === "string" ? entry : entry?.version;
+      if (typeof prevVersion !== "string" || prevVersion === "") continue;
+      if (requirementFloats(prevVersion) || requirementSpansRange(prevVersion)) continue;
+      const version3 = bumpRequirement({
+        requirement: prevVersion,
+        dependency: b.name,
+        previewVersion,
+        packageFiles: packageFiles2
+      });
+      if (!version3) continue;
+      root.doc.set(typeof entry === "string" ? key : `${key}.version`, version3);
+      modified = true;
+      if (logs) yield* logger2.info(`bumping ${depName} in ${root.file.path} [workspace.dependencies] to ${version3}`);
+    }
+    if (modified) yield* saveFile({
+      ...root.file,
+      content: root.doc.toString()
+    }, cwd);
+  }
+}
+function* bumpAll({ logger: logger2, changes, allPackages, logs = true, previewVersion = "", prereleaseIdentifier }) {
+  let packageFiles2 = { ...allPackages };
+  for (let pkg of Object.keys(changes)) {
+    if (!packageFiles2[pkg]?.file || changes[pkg].type === "noop") continue;
+    if (logs && !previewVersion) yield* logger2.info(`bumping ${pkg} with ${changes[pkg].type}`);
+    else if (previewVersion) yield* logger2.info(`bumping ${pkg} with ${previewVersion} identifier to publish a preview`);
+    packageFiles2[pkg] = bumpMain({
+      packageFile: packageFiles2[pkg],
+      bumpType: changes[pkg].type,
+      previewVersion,
+      prereleaseIdentifier,
+      errorOnVersionRange: changes[pkg].errorOnVersionRange
+    });
+  }
+  for (let pkg of Object.keys(changes)) if (changes?.[pkg]?.dependencies) {
+    let deps = changes?.[pkg]?.dependencies || [];
+    for (let pkgDep of deps) if (!!changes[pkgDep]) packageFiles2[pkg] = bumpDeps({
+      packageFile: packageFiles2[pkg],
+      dep: pkgDep,
+      previewVersion,
+      packageFiles: packageFiles2
+    });
+  }
+  return Object.keys(packageFiles2).filter((pkg) => changes?.[pkg]).map((pkg) => packageFiles2[pkg]);
+}
+var bumpMain = ({ packageFile, bumpType, previewVersion, prereleaseIdentifier, errorOnVersionRange }) => {
+  let pkg = { ...packageFile };
+  if (!pkg.version) throw new Error(`${pkg.name} does not have a version number.`);
+  if (bumpType === "noop") throw new Error(`${pkg.name} needs a valid bump type, passed ${bumpType}`);
+  if (prereleaseIdentifier && typeof prereleaseIdentifier !== "string") throw new Error(`${pkg.name} needs prereleaseIdentifier passed as a string`);
+  let next2 = import_semver2.default.inc(pkg.version, bumpType, prereleaseIdentifier);
+  if (next2) {
+    pkg.version = next2;
+    pkg.versionMajor = import_semver2.default.major(next2);
+    pkg.versionMinor = import_semver2.default.minor(next2);
+    pkg.versionPatch = import_semver2.default.patch(next2);
+    pkg.versionPrerelease = import_semver2.default.prerelease(next2);
+  }
+  const prevVersion = getPackageFileVersion({ pkg });
+  const preVersionCleaned = import_semver2.default.prerelease(prevVersion) ? import_semver2.default.inc(prevVersion, "patch") : prevVersion;
+  let version3 = previewVersion && previewVersion !== "" ? import_semver2.default.valid(`${preVersionCleaned}-${previewVersion}`) : import_semver2.default.inc(prevVersion, bumpType, prereleaseIdentifier);
+  if (version3) {
+    pkg = setPackageFileVersion({
+      pkg,
+      version: version3
+    });
+    if (errorOnVersionRange && import_semver2.default.satisfies(version3, errorOnVersionRange)) throw new Error(`${pkg.name} will be bumped to ${version3}. This satisfies the range ${errorOnVersionRange} which the configuration disallows. Please adjust your bump to accommodate the range or otherwise adjust the allowed range in \`errorOnVersionRange\`.`);
+  }
+  return pkg;
+};
+var bumpDeps = ({ packageFile, dep, previewVersion, packageFiles: packageFiles2 }) => {
+  let pkg = { ...packageFile };
+  if (pkg.pkg && pkg.file) {
+    const currentPkg = pkg.pkg;
+    const depTypes = [
+      "dependencies",
+      "devDependencies",
+      "dev-dependencies",
+      "build-dependencies",
+      "target"
+    ];
+    const depPkg = packageFiles2[dep];
+    const depName = depPkg.pkg.package?.name || depPkg.pkg.name || dep;
+    depTypes.forEach((property) => {
+      if (property && property in currentPkg) if (property === "target") {
+        const targets = currentPkg[property];
+        for (const target of Object.values(targets)) depTypes.forEach((property2) => {
+          if (property2 && property2 in target) {
+            const version3 = getDepBumpVersion({
+              pkg,
+              currentPkg: target,
+              property: property2,
+              depName,
+              dep,
+              previewVersion,
+              packageFiles: packageFiles2,
+              getPreviousVersion: () => target[property2][depName]?.version
+            });
+            if (version3) target[property2][depName].version = version3;
+          }
+        });
+      } else {
+        const version3 = getDepBumpVersion({
+          pkg,
+          currentPkg,
+          property,
+          depName,
+          dep,
+          previewVersion,
+          packageFiles: packageFiles2,
+          getPreviousVersion: () => getPackageFileVersion({
+            pkg,
+            property,
+            dep: depName
+          })
+        });
+        if (version3) pkg = setPackageFileVersion({
+          pkg,
+          version: version3,
+          property,
+          dep: depName
+        });
+      }
+    });
+  }
+  return pkg;
+};
+var getDepBumpVersion = ({ pkg, currentPkg, property, depName, dep, previewVersion, packageFiles: packageFiles2, getPreviousVersion }) => {
+  const pkgProperties = Object.keys(currentPkg[property]);
+  for (const existingDep of pkgProperties) if (existingDep === depName) {
+    const prevVersion = getPreviousVersion();
+    if (!prevVersion) return null;
+    if (prevVersion.startsWith("catalog:")) return null;
+    const workspaceProtocol = prevVersion.startsWith("workspace:");
+    const requirement = workspaceProtocol ? prevVersion.slice(10) : prevVersion;
+    if (workspaceProtocol && (requirementFloats(requirement) || requirementSpansRange(requirement) || requirement.includes("@"))) return null;
+    if (requirementFloats(requirement) || requirementSpansRange(requirement)) return null;
+    const version3 = bumpRequirement({
+      requirement,
+      dependency: dep,
+      previewVersion,
+      packageFiles: packageFiles2
+    });
+    if (!version3) return null;
+    return workspaceProtocol ? `workspace:${version3}` : version3;
+  }
+  return null;
+};
+var requirementFloats = (requirement) => !/\d/.test(requirement) || /(^|\.)[xX*](\.|$)/.test(requirement);
+var requirementSpansRange = (requirement) => /[<>,| ]/.test(requirement);
+var bumpRequirement = ({ requirement, dependency, previewVersion, packageFiles: packageFiles2 }) => {
+  const comparatorMatch = /[\^=~]/.exec(requirement);
+  const version3 = deriveVersionConsideringPartials({
+    dependency,
+    prevVersion: requirement,
+    versionRequirement: comparatorMatch ? comparatorMatch[0] : "",
+    previewVersion,
+    packageFiles: packageFiles2
+  });
+  if (!version3 || version3 === requirement) return null;
+  return version3;
+};
+var deriveVersionConsideringPartials = ({ dependency, prevVersion, versionRequirement, previewVersion, packageFiles: packageFiles2 }) => {
+  if (previewVersion && previewVersion !== "") {
+    const preVersionCleaned = import_semver2.default.prerelease(prevVersion) ? import_semver2.default.inc(prevVersion, "patch") : prevVersion;
+    return import_semver2.default.valid(`${preVersionCleaned}-${previewVersion}`);
+  }
+  const pkg = packageFiles2[dependency];
+  const { version: version3, versionMajor, versionMinor, versionPatch } = pkg;
+  if (!version3) throw new Error(`${pkg.name} doesn't have a version?`);
+  let depVersion = version3;
+  if (prevVersion.split(".").length === 2) depVersion = `${versionMajor}.${versionMinor}`;
+  else if (prevVersion.split(".").length === 1) depVersion = `${versionMajor}`;
+  return `${versionRequirement}${depVersion}`;
+};
+
+// node_modules/@covector/apply/dist/parents.mjs
+import.meta.url;
+var resolveParents = ({ config: config3, allPackages }) => {
+  return Object.keys(config3.packages).reduce((parents, pkg) => {
+    parents[pkg] = {};
+    Object.keys(config3.packages).forEach((parent) => {
+      if (!!config3.packages[parent].dependencies && (config3.packages[parent].dependencies ?? []).includes(pkg)) parents[pkg][parent] = !allPackages ? {} : allPackages?.[parent].deps;
+    });
+    return parents;
+  }, {});
+};
+var changesConsideringParents = ({ assembledPlan, config: config3, allPackages, prereleaseIdentifier }) => {
+  const parents = resolveParents({
+    config: config3,
+    allPackages
+  });
+  return {
+    releases: parentBump({
+      initialChanges: !assembledPlan?.releases ? {} : Object.keys(assembledPlan.releases).reduce((list, change) => {
+        list[change] = assembledPlan.releases[change];
+        list[change].parents = parents[change];
+        return list;
+      }, {}),
+      parents,
+      prereleaseIdentifier
+    }),
+    changes: assembledPlan.changes
+  };
+};
+var parentBump = ({ initialChanges, parents, prereleaseIdentifier }) => {
+  let changes = { ...initialChanges };
+  let recurse = false;
+  Object.keys(initialChanges).forEach((main) => {
+    const changeParent = changes[main]?.parents ?? {};
+    if (Object.keys(changeParent).length > 0) Object.entries(changeParent).forEach(([pkg, deps]) => {
+      const prevDepVersion = deps?.[main]?.find((depTypes) => depTypes.type === "dependencies")?.version || "none";
+      if (!/[\^=~]/.exec(prevDepVersion) || prevDepVersion === "none") if (!changes[pkg]) {
+        changes[pkg] = {
+          changes: [{
+            meta: {
+              dependencies: [main],
+              path: ""
+            },
+            summary: "",
+            releases: {}
+          }],
+          parents: parents[pkg],
+          type: !prereleaseIdentifier ? "patch" : "prerelease"
+        };
+        if (Object.values(parents[pkg]).length > 0) recurse = true;
+      } else changes[pkg].changes?.push({
+        meta: {
+          dependencies: [main],
+          path: ""
+        },
+        summary: "",
+        releases: {}
+      });
+    });
+  });
+  return recurse ? parentBump({
+    initialChanges: changes,
+    parents,
+    prereleaseIdentifier
+  }) : changes;
+};
+
+// node_modules/@covector/apply/dist/index.mjs
+import.meta.url;
+
+// node_modules/@covector/assemble/dist/index.mjs
+var import_yaml2 = __toESM(require_dist(), 1);
+
+// node_modules/@covector/command/dist/template.mjs
+import.meta.url;
+var reForbiddenIdentifierChars = /[()=,{}\[\]\/\s]/;
+var reEscape = /<%-([\s\S]+?)%>/g;
+var reEvaluate = /<%([\s\S]+?)%>/g;
+var reInterpolate = /<%=([\s\S]+?)%>/g;
+var reEsTemplate = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g;
+var reNoMatch = /($^)/;
+var reEmptyStringLeading = /\b__p \+= '';/g;
+var reEmptyStringMiddle = /\b(__p \+=) '' \+/g;
+var reEmptyStringTrailing = /(__e\(.*?\)|\b__t\)) \+\n'';/g;
+var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
+var stringEscapes = {
+  "\\": "\\",
+  "'": "'",
+  "\n": "n",
+  "\r": "r",
+  "\u2028": "u2028",
+  "\u2029": "u2029"
+};
+var templateSettings = {
+  escape: reEscape,
+  evaluate: reEvaluate,
+  interpolate: reInterpolate,
+  variable: ""
+};
+function template(string4, options = {}) {
+  options = Object.assign({}, options, templateSettings);
+  var isEscaping, isEvaluating, index = 0, interpolate = reInterpolate, source = "__p += '";
+  var reDelimiters = RegExp(reEscape.source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + reNoMatch.source + "|$", "g");
+  string4.replace(reDelimiters, function(match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset) {
+    interpolateValue || (interpolateValue = esTemplateValue);
+    source += string4.slice(index, offset).replace(reUnescapedString, (chr) => "\\" + stringEscapes[chr]);
+    if (escapeValue) {
+      isEscaping = true;
+      source += "' +\n__e(" + escapeValue + ") +\n'";
+    }
+    if (evaluateValue) {
+      isEvaluating = true;
+      source += "';\n" + evaluateValue + ";\n__p += '";
+    }
+    if (interpolateValue) source += "' +\n((__t = (" + interpolateValue + ")) == null ? '' : __t) +\n'";
+    index = offset + match.length;
+    return match;
+  });
+  source += "';\n";
+  const variable = "variable" in options && options.variable;
+  if (!variable) source = "with (obj) {\n" + source + "\n}\n";
+  else if (reForbiddenIdentifierChars.test(variable)) throw new Error("Invalid `variable` option passed into string `template`");
+  source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
+  source = "function(" + (variable || "obj") + ") {\n" + (variable ? "" : "obj || (obj = {});\n") + "var __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\nfunction print() { __p += __j.call(arguments, '') }\n" : ";\n") + source + "return __p\n}";
+  return Function("return " + source).apply(void 0);
+}
+
+// node_modules/@effectionx/middleware/dist/middleware.js
+function combine2(middlewares) {
+  if (middlewares.length === 0) {
+    return (args, next2) => next2(...args);
+  }
+  return middlewares.reduceRight((inner, middleware) => (args, next2) => middleware(args, (...args2) => inner(args2, next2)));
+}
+
+// node_modules/@effectionx/context-api/dist/mod.js
+function createApi2(name, handler2) {
+  let fields = Object.keys(handler2);
+  let context3 = createContext(`$api:${name}`, {
+    max: [],
+    min: []
+  });
+  let operations = fields.reduce((api3, field) => {
+    let handle = handler2[field];
+    if (typeof handle === "function") {
+      let fn = handle;
+      return Object.assign(api3, {
+        [field]: (...args) => ({
+          *[Symbol.iterator]() {
+            let scope = yield* useScope();
+            let { max, min } = collectMiddleware(scope, context3, field);
+            let stack = combine2([...max, ...min]);
+            let result = stack(args, fn);
+            return isOperation3(result) ? yield* result : result;
+          }
+        })
+      });
+    }
+    return Object.assign(api3, {
+      [field]: {
+        *[Symbol.iterator]() {
+          let scope = yield* useScope();
+          let { max, min } = collectMiddleware(scope, context3, field);
+          let stack = combine2([...max, ...min]);
+          let result = stack([], () => handle);
+          return isOperation3(result) ? yield* result : result;
+        }
+      }
+    });
+  }, {});
+  function* around(middlewares, options = { at: "max" }) {
+    let hasAny = fields.some((field) => Boolean(middlewares[field]));
+    if (!hasAny) {
+      return;
+    }
+    let scope = yield* useScope();
+    let current = scope.hasOwn(context3) ? scope.expect(context3) : { max: [], min: [] };
+    let next2 = {
+      max: [...current.max],
+      min: [...current.min]
+    };
+    if (options.at === "min") {
+      next2.min = [middlewares, ...next2.min];
+    } else {
+      next2.max.push(middlewares);
+    }
+    scope.set(context3, next2);
+  }
+  return { operations, around };
+}
+function collectMiddleware(scope, context3, field) {
+  let key = contextName(context3);
+  let window = contextWindow(scope);
+  return reducePrototypeChain(window, (sum, current) => {
+    if (!Object.prototype.hasOwnProperty.call(current, key)) {
+      return sum;
+    }
+    let state = current[key];
+    let max = state.max.flatMap((around) => {
+      let middleware = around[field];
+      return middleware ? [middleware] : [];
+    });
+    let min = state.min.flatMap((around) => {
+      let middleware = around[field];
+      return middleware ? [middleware] : [];
+    });
+    sum.max.unshift(...max);
+    sum.min.push(...min);
+    return sum;
+  }, { max: [], min: [] });
+}
+function reducePrototypeChain(start, reducer, initial) {
+  let sum = initial;
+  let current = start;
+  while (current) {
+    sum = reducer(sum, current);
+    current = Object.getPrototypeOf(current);
+  }
+  return sum;
+}
+function contextName(context3) {
+  return context3.name ?? context3.key ?? "";
+}
+function contextWindow(scope) {
+  let maybe = scope;
+  if (isRecord(maybe.contexts)) {
+    return maybe.contexts;
+  }
+  if (isRecord(maybe.frame?.context)) {
+    return maybe.frame.context;
+  }
+  throw new Error("Unsupported Effection scope internals: expected scope.contexts (v4) or scope.frame.context (v3)");
+}
+function isRecord(value) {
+  return typeof value === "object" && value !== null;
+}
+function isOperation3(target) {
+  return target != null && !isNativeIterable2(target) && typeof target[Symbol.iterator] === "function";
+}
+function isNativeIterable2(target) {
+  return typeof target === "string" || Array.isArray(target) || target instanceof Map || target instanceof Set;
+}
+
+// node_modules/@effectionx/process/dist/src/exec/error.js
+var ExecError = class extends Error {
+  status;
+  command;
+  options;
+  constructor(status2, command2, options) {
+    super();
+    this.status = status2;
+    this.command = command2;
+    this.options = options;
+  }
+  name = "ExecError";
+  get message() {
+    let code = this.status.code ? `code: ${this.status.code}` : null;
+    let signal = this.status.signal ? `signal: ${this.status.signal}` : null;
+    let env2 = `env: ${JSON.stringify(this.options.env || {})}`;
+    let shell = this.options.shell ? `shell: ${this.options.shell}` : null;
+    let cwd = this.options.cwd ? `cwd: ${this.options.cwd}` : null;
+    let command2 = `$ ${this.command} ${this.options.arguments?.join(" ")}`.trim();
+    return [code, signal, env2, shell, cwd, command2].filter((item) => !!item).join("\n");
+  }
+};
+var DaemonExitError = class extends ExecError {
+  name = "DaemonExitError";
+  get message() {
+    return `daemon process quit unexpectedly
+${super.message}`;
+  }
+};
+
+// node_modules/@effectionx/process/dist/src/exec/posix.js
+import { spawn as spawnProcess } from "node:child_process";
+import process2 from "node:process";
+
+// node_modules/@effectionx/scope-eval/dist/box.js
+function box2(content) {
+  return {
+    *[Symbol.iterator]() {
+      try {
+        return Ok(yield* content());
+      } catch (error63) {
+        return Err(error63);
+      }
+    }
+  };
+}
+function unbox2(result) {
+  if (result.ok) {
+    return result.value;
+  }
+  throw result.error;
+}
+
+// node_modules/@effectionx/scope-eval/dist/eval-scope.js
+function* useEvalScope() {
+  const scopeResolver = withResolvers();
+  const readyResolver = withResolvers();
+  const operations = createChannel();
+  yield* spawn2(function* () {
+    scopeResolver.resolve(yield* useScope());
+    const subscription = yield* operations;
+    readyResolver.resolve();
+    while (true) {
+      const next2 = yield* subscription.next();
+      if (next2.done) {
+        break;
+      }
+      const call2 = next2.value;
+      const result = yield* box2(call2.operation);
+      call2.resolve(result);
+    }
+  });
+  const scope = yield* scopeResolver.operation;
+  yield* readyResolver.operation;
+  return {
+    scope,
+    *eval(operation) {
+      const resolver = withResolvers();
+      yield* operations.send({
+        resolve: resolver.resolve,
+        operation
+      });
+      return yield* resolver.operation;
+    }
+  };
+}
+
+// node_modules/@effectionx/node/dist/events.js
+function isEventTarget(target) {
+  return "addEventListener" in target;
+}
+function once(target, eventName) {
+  return {
+    *[Symbol.iterator]() {
+      const result = withResolvers();
+      if (!target) {
+        return yield* result.operation;
+      }
+      if (isEventTarget(target)) {
+        const listener2 = (event) => result.resolve([event]);
+        target.addEventListener(eventName, listener2);
+        try {
+          return yield* result.operation;
+        } finally {
+          target.removeEventListener(eventName, listener2);
+        }
+      }
+      const listener = (...args) => result.resolve(args);
+      target.on(eventName, listener);
+      try {
+        return yield* result.operation;
+      } finally {
+        target.off(eventName, listener);
+      }
+    }
+  };
+}
+
+// node_modules/@effectionx/node/dist/stream.js
+function fromReadable(target) {
+  return resource(function* (provide) {
+    const signal = createSignal();
+    let ended = false;
+    const listener = (chunk) => {
+      signal.send(chunk);
+    };
+    const endHandler = () => {
+      ended = true;
+      signal.close();
+    };
+    const closeHandler = () => {
+      if (!ended) {
+        signal.close();
+      }
+    };
+    const errorHandler = (error63) => {
+      if (error63.code === "EPIPE") {
+        signal.close();
+      }
+    };
+    target.on("data", listener);
+    target.on("end", endHandler);
+    target.on("close", closeHandler);
+    target.on("error", errorHandler);
+    try {
+      yield* provide(yield* signal);
+    } finally {
+      target.off("data", listener);
+      target.off("end", endHandler);
+      target.off("close", closeHandler);
+      target.off("error", errorHandler);
+      signal.close();
+    }
+  });
+}
+
+// node_modules/@effectionx/process/dist/src/api.js
+var Stdio = createApi2("@effectionx/process:io", {
+  *stdout(line) {
+    process.stdout.write(line);
+  },
+  *stderr(line) {
+    process.stderr.write(line);
+  }
+});
+
+// node_modules/@effectionx/process/dist/src/exec/posix.js
+function* createPosixProcess(command2, options) {
+  let processResult = withResolvers();
+  const evalScope = yield* useEvalScope();
+  const result = yield* evalScope.eval(function* () {
+    let childProcess = spawnProcess(command2, options.arguments || [], {
+      detached: true,
+      shell: options.shell,
+      env: options.env,
+      cwd: options.cwd,
+      stdio: "pipe"
+    });
+    let { pid } = childProcess;
+    if (!childProcess.stdout || !childProcess.stderr) {
+      throw new Error("stdout and stderr must be available with stdio: pipe");
+    }
+    let io = {
+      stdout: yield* fromReadable(childProcess.stdout),
+      stderr: yield* fromReadable(childProcess.stderr),
+      stdoutDone: withResolvers(),
+      stderrDone: withResolvers()
+    };
+    let stdout2 = createSignal();
+    let stderr = createSignal();
+    yield* spawn2(function* () {
+      let next2 = yield* io.stdout.next();
+      while (!next2.done) {
+        yield* Stdio.operations.stdout(next2.value);
+        stdout2.send(next2.value);
+        next2 = yield* io.stdout.next();
+      }
+      stdout2.close();
+      io.stdoutDone.resolve();
+    });
+    yield* spawn2(function* () {
+      let next2 = yield* io.stderr.next();
+      while (!next2.done) {
+        yield* Stdio.operations.stderr(next2.value);
+        stderr.send(next2.value);
+        next2 = yield* io.stderr.next();
+      }
+      stderr.close();
+      io.stderrDone.resolve();
+    });
+    let stdin2 = {
+      send(data) {
+        childProcess.stdin.write(data);
+      }
+    };
+    yield* spawn2(function* trapError() {
+      let [error63] = yield* once(childProcess, "error");
+      processResult.resolve(Err(error63));
+    });
+    yield* spawn2(function* () {
+      let value = yield* once(childProcess, "close");
+      processResult.resolve(Ok(value));
+    });
+    function* join6() {
+      let result2 = yield* processResult.operation;
+      if (result2.ok) {
+        let [code, signal] = result2.value;
+        return { command: command2, options, code, signal };
+      }
+      throw result2.error;
+    }
+    function* expect() {
+      let status2 = yield* join6();
+      if (status2.code !== 0) {
+        throw new ExecError(status2, command2, options);
+      }
+      return status2;
+    }
+    yield* ensure(function* () {
+      try {
+        if (typeof childProcess.pid === "undefined") {
+          throw new Error("no pid for childProcess");
+        }
+        process2.kill(-childProcess.pid, "SIGTERM");
+        yield* all([io.stdoutDone.operation, io.stderrDone.operation]);
+      } catch (_e) {
+      }
+    });
+    return {
+      pid,
+      *around(...args) {
+        const result2 = yield* evalScope.eval(() => Stdio.around(...args));
+        return unbox2(result2);
+      },
+      stdin: stdin2,
+      stdout: stdout2,
+      stderr,
+      join: join6,
+      expect
+    };
+  });
+  return unbox2(result);
+}
+
+// node_modules/@effectionx/process/dist/src/exec/win32.js
+import { platform as platform2 } from "node:os";
+var import_cross_spawn = __toESM(require_cross_spawn(), 1);
+var import_ctrlc_windows = __toESM(require_lib2(), 1);
+function* killTree(pid) {
+  try {
+    const killer = (0, import_cross_spawn.spawn)("cmd.exe", ["/c", "taskkill", "/PID", String(pid), "/T", "/F"], { windowsHide: true, stdio: "ignore" });
+    yield* once(killer, "close");
+  } catch (_) {
+  }
+}
+function* createWin32Process(command2, options) {
+  let processResult = withResolvers();
+  const evalScope = yield* useEvalScope();
+  const result = yield* evalScope.eval(function* () {
+    let childProcess = (0, import_cross_spawn.spawn)(command2, options.arguments || [], {
+      // We lose exit information and events if this is detached in windows
+      // and it opens a window in windows+powershell.
+      detached: false,
+      // The `shell` option is passed to `cross-spawn` to control whether a shell is used.
+      // On Windows, `shell: true` is necessary to run command strings, as it uses
+      // `cmd.exe` to parse the command and find executables in the PATH.
+      // Using a boolean `true` was previously disabled, causing ENOENT errors for
+      // commands that were not a direct path to an executable.
+      shell: options.shell || false,
+      // With stdio as pipe, windows gets stuck where neither the child nor the
+      // parent wants to close the stream, so we call it ourselves in the exit event.
+      stdio: "pipe",
+      // Hide the child window so that killing it will not block the parent
+      // with a Terminate Batch Process (Y/n)
+      windowsHide: true,
+      env: options.env,
+      cwd: options.cwd
+    });
+    let { pid } = childProcess;
+    if (!childProcess.stdout || !childProcess.stderr) {
+      throw new Error("stdout and stderr must be available with stdio: pipe");
+    }
+    let io = {
+      stdout: yield* fromReadable(childProcess.stdout),
+      stderr: yield* fromReadable(childProcess.stderr),
+      stdoutDone: withResolvers(),
+      stderrDone: withResolvers()
+    };
+    const stdout2 = createSignal();
+    const stderr = createSignal();
+    yield* spawn2(function* () {
+      let next2 = yield* io.stdout.next();
+      while (!next2.done) {
+        yield* Stdio.operations.stdout(next2.value);
+        stdout2.send(next2.value);
+        next2 = yield* io.stdout.next();
+      }
+      stdout2.close();
+      io.stdoutDone.resolve();
+    });
+    yield* spawn2(function* () {
+      let next2 = yield* io.stderr.next();
+      while (!next2.done) {
+        yield* Stdio.operations.stderr(next2.value);
+        stderr.send(next2.value);
+        next2 = yield* io.stderr.next();
+      }
+      stderr.close();
+      io.stderrDone.resolve();
+    });
+    let stdin2 = {
+      send(data) {
+        childProcess.stdin.write(data);
+      }
+    };
+    yield* spawn2(function* trapError() {
+      const [error63] = yield* once(childProcess, "error");
+      processResult.resolve(Err(error63));
+    });
+    yield* spawn2(function* () {
+      let value = yield* once(childProcess, "close");
+      yield* all([io.stdoutDone.operation, io.stderrDone.operation]);
+      processResult.resolve(Ok(value));
+    });
+    function* join6() {
+      let result2 = yield* processResult.operation;
+      if (result2.ok) {
+        let [code, signal] = result2.value;
+        return { command: command2, options, code, signal };
+      }
+      throw result2.error;
+    }
+    function* expect() {
+      let status2 = yield* join6();
+      if (status2.code !== 0) {
+        throw new ExecError(status2, command2, options);
+      }
+      return status2;
+    }
+    childProcess.stdin.on("error", (err) => {
+      if (err.code !== "EPIPE") {
+        throw err;
+      }
+    });
+    yield* ensure(function* () {
+      if (pid) {
+        try {
+          (0, import_ctrlc_windows.ctrlc)(pid);
+        } catch (_) {
+        }
+        let stdin3 = childProcess.stdin;
+        if (stdin3.writable) {
+          try {
+            stdin3.write("Y\n");
+          } catch (_err) {
+          }
+        }
+        stdin3.end();
+      }
+      yield* all([io.stdoutDone.operation, io.stderrDone.operation]);
+      if (pid && childProcess.exitCode === null) {
+        yield* killTree(pid);
+      }
+    });
+    return {
+      pid,
+      *around(...args) {
+        const result2 = yield* evalScope.eval(() => Stdio.around(...args));
+        return unbox2(result2);
+      },
+      stdin: stdin2,
+      stdout: stdout2,
+      stderr,
+      join: join6,
+      expect
+    };
+  });
+  return unbox2(result);
+}
+var isWin32 = () => platform2() === "win32";
+
+// node_modules/@effectionx/process/dist/api.js
+var ProcessApi = createApi2("@effectionx/process", {
+  *exec(command2, options) {
+    if (isWin32()) {
+      return yield* createWin32Process(command2, options);
+    }
+    return yield* createPosixProcess(command2, options);
+  },
+  *daemon(command2, options) {
+    return yield* resource(function* (provide) {
+      let process3 = yield* ProcessApi.operations.exec(command2, options);
+      yield* spawn2(function* supervise() {
+        let status2 = yield* process3.join();
+        throw new DaemonExitError(status2, command2, options);
+      });
+      yield* provide(process3);
+    });
+  }
+});
+
+// node_modules/@effectionx/process/dist/src/exec.js
+var import_shellwords_ts = __toESM(require_shellwords(), 1);
+function exec2(command2, options = {}) {
+  let [cmd, ...args] = options.shell ? [command2] : import_shellwords_ts.default.split(command2);
+  let opts = { ...options, arguments: args.concat(options.arguments || []) };
+  return {
+    *[Symbol.iterator]() {
+      return yield* ProcessApi.operations.exec(cmd, opts);
+    },
+    *join() {
+      const process3 = yield* ProcessApi.operations.exec(cmd, opts);
+      let stdout2 = "";
+      let stderr = "";
+      yield* spawn2(function* () {
+        let subscription = yield* process3.stdout;
+        let next2 = yield* subscription.next();
+        while (!next2.done) {
+          stdout2 += next2.value;
+          next2 = yield* subscription.next();
+        }
+      });
+      yield* spawn2(function* () {
+        let subscription = yield* process3.stderr;
+        let next2 = yield* subscription.next();
+        while (!next2.done) {
+          stderr += next2.value;
+          next2 = yield* subscription.next();
+        }
+      });
+      let status2 = yield* process3.join();
+      return { ...status2, stdout: stdout2, stderr };
+    },
+    *expect() {
+      const process3 = yield* ProcessApi.operations.exec(cmd, opts);
+      let stdout2 = "";
+      let stderr = "";
+      yield* spawn2(function* () {
+        let subscription = yield* process3.stdout;
+        let next2 = yield* subscription.next();
+        while (!next2.done) {
+          stdout2 += next2.value;
+          next2 = yield* subscription.next();
+        }
+      });
+      yield* spawn2(function* () {
+        let subscription = yield* process3.stderr;
+        let next2 = yield* subscription.next();
+        while (!next2.done) {
+          stderr += next2.value;
+          next2 = yield* subscription.next();
+        }
+      });
+      let status2 = yield* process3.expect();
+      return { ...status2, stdout: stdout2, stderr };
+    }
+  };
+}
+
+// node_modules/@effectionx/timebox/dist/mod.js
+function timebox(limitMS, operation) {
+  return race([complete(operation), deadline(limitMS)]);
+}
+function* deadline(limitMS) {
+  let start = performance.now();
+  yield* sleep2(limitMS);
+  return { timeout: true, start, end: performance.now() };
+}
+function* complete(op) {
+  let start = performance.now();
+  return { timeout: false, value: yield* op(), start, end: performance.now() };
+}
+
+// node_modules/@covector/command/dist/index.mjs
+import path6 from "path";
+import.meta.url;
+function* attemptCommands({ logger: logger2, cwd, commands, command: command2, commandPrefix = "", pkgCommandsRan, dryRun }) {
+  let pkgCommandsRun = { ...pkgCommandsRan };
+  for (let pkg of commands) {
+    const c3 = pkg[`${commandPrefix}command`];
+    if (!c3) continue;
+    const initialStdout = pkgCommandsRan?.[pkg.pkg][`${commandPrefix}command`] && typeof pkgCommandsRan[pkg.pkg][`${commandPrefix}command`] === "string" ? pkgCommandsRan[pkg.pkg][`${commandPrefix}command`] : false;
+    const pubCommands = typeof c3 === "string" || typeof c3 === "function" || !Array.isArray(c3) ? [c3] : c3;
+    let stdout2 = initialStdout ? `${initialStdout}
+` : "";
+    stdout2 = yield* executeEachCommand({
+      logger: logger2,
+      cwd,
+      stdout: stdout2,
+      dryRun,
+      pkg,
+      pubCommands,
+      pkgCommandsRun,
+      commandPrefix,
+      command: command2
+    });
+    if (!!pkgCommandsRan) pkgCommandsRun[pkg.pkg][`${commandPrefix}command`] = stdout2 !== "" ? stdout2 : true;
+    if (!!pkgCommandsRan && command2 === "publish" && !commandPrefix) pkgCommandsRun[pkg.pkg]["published"] = true;
+  }
+  return pkgCommandsRun;
+}
+function* executeEachCommand({ logger: logger2, cwd, stdout: stdout2, dryRun, pkg, pubCommands, pkgCommandsRun, command: command2, commandPrefix }) {
+  for (let pubCommand of pubCommands) {
+    const runningCommand = { ...typeof pubCommand === "object" ? { runFromRoot: pubCommand.runFromRoot } : {} };
+    if (typeof pubCommand === "object" && pubCommand.dryRunCommand === false) {
+      runningCommand.command = pubCommand.command;
+      runningCommand.shouldRunCommand = !dryRun;
+      runningCommand.retries = pubCommand.retries;
+      runningCommand.use = pubCommand.use;
+      runningCommand.options = pubCommand.options;
+    } else if (typeof pubCommand === "object") if (pubCommand.dryRunCommand === true) {
+      runningCommand.command = pubCommand.command;
+      runningCommand.shouldRunCommand = true;
+    } else if (typeof pubCommand.dryRunCommand === "string" && dryRun) {
+      runningCommand.command = pubCommand.dryRunCommand;
+      runningCommand.shouldRunCommand = true;
+    } else {
+      runningCommand.command = pubCommand.command;
+      runningCommand.shouldRunCommand = !dryRun;
+      runningCommand.retries = pubCommand.retries;
+      runningCommand.use = pubCommand.use;
+      runningCommand.options = pubCommand.options;
+    }
+    else {
+      runningCommand.command = pubCommand;
+      runningCommand.shouldRunCommand = !dryRun;
+    }
+    if (runningCommand.shouldRunCommand && (runningCommand.command || runningCommand.use)) {
+      let commandBackoff = (runningCommand?.retries ?? []).concat([0]);
+      for (let [index, attemptTimeout] of commandBackoff.entries()) try {
+        stdout2 = yield* callCommand({
+          logger: logger2,
+          cwd,
+          pkg,
+          runningCommand,
+          pubCommand,
+          command: command2,
+          commandPrefix,
+          stdout: stdout2,
+          pkgCommandsRun
+        });
+        break;
+      } catch (e) {
+        if (index + 1 >= commandBackoff.length) throw e;
+        else yield* logger2.error(e);
+        yield* sleep2(attemptTimeout);
+      }
+    } else yield* logger2.info(`dryRun >> ${pkg.pkg} [${commandPrefix}${command2}${runningCommand.runFromRoot === true ? " run from the cwd" : ""}]: ${runningCommand.command}`);
+  }
+  return stdout2;
+}
+function* useFunction({ pkg, use, options }) {
+  if (use === "fetch:check") {
+    if (options?.url) {
+      const url2 = template(options.url)({ pkg });
+      let request2 = yield* until(fetch(url2, { headers: { ["user-agent"]: "covector/0 github.com/jbolda/covector" } }));
+      if (request2.status >= 400) {
+        const errorText = yield* until(request2.text());
+        throw new CommandError(`${pkg.pkg} request to ${url2} returned code ${request2.status} ${request2.statusText}: ${errorText}`);
+      }
+      const response = yield* until(request2.json());
+      if (response.errors) throw new CommandError(`${pkg.pkg} request to ${url2} returned errors: ${JSON.stringify(response.errors, null, 2)}`);
+      if (url2.startsWith("https://crates.io")) return response.version.num;
+      return response.version;
+    }
+  }
+  return "";
+}
+function* callCommand({ logger: logger2, cwd, pkg, runningCommand, pkgCommandsRun, pubCommand, stdout: stdout2, command: command2, commandPrefix }) {
+  const commandFn = runningCommand?.command;
+  if (commandFn && typeof commandFn === "function") {
+    yield* commandFn({
+      ...pkg,
+      pkgCommandsRan: {
+        ...pkgCommandsRun[pkg.pkg],
+        [`${commandPrefix}command`]: stdout2
+      }
+    });
+    if (typeof pubCommand === "object" && pubCommand.pipe) yield* logger2.error(`We cannot pipe the function command in ${pkg.pkg}`);
+  } else if (typeof runningCommand.command === "string") {
+    const ranCommand = yield* runCommand({
+      logger: logger2,
+      command: runningCommand.command,
+      cwd,
+      pkg: pkg.pkg,
+      pkgPath: runningCommand.runFromRoot === true ? "" : pkg.path || "",
+      log: `${pkg.pkg} [${commandPrefix}${command2}${runningCommand.runFromRoot === true ? " run from the cwd" : ""}]: ${runningCommand.command}`
+    });
+    if (typeof pubCommand === "object" && pubCommand.pipe) stdout2 = `${stdout2}${ranCommand}
+`;
+  } else if (runningCommand.use) {
+    const used = yield* useFunction({
+      pkg,
+      use: runningCommand.use,
+      options: runningCommand.options
+    });
+    stdout2 = `${stdout2}${used}
+`;
+  }
+  return stdout2;
+}
+function* confirmCommandsToRun({ logger: logger2, cwd, commands, command: command2 }) {
+  let subPublishCommand = command2.slice(7, 999);
+  let commandsToRun = [];
+  for (let pkg of commands) {
+    const getPublishedVersion = pkg[`getPublishedVersion${subPublishCommand}`];
+    if (!!getPublishedVersion) {
+      let version3 = "";
+      if (typeof getPublishedVersion === "string") version3 = yield* runCommand({
+        logger: logger2,
+        command: getPublishedVersion,
+        cwd,
+        pkg: pkg.pkg,
+        pkgPath: pkg.path || "",
+        log: `Checking if ${pkg.pkg}${!pkg.pkgFile ? "" : `@${pkg.pkgFile.version}`} is already published with: ${getPublishedVersion}`
+      });
+      else if (typeof getPublishedVersion === "object") if (getPublishedVersion.use === "fetch:check") {
+        yield* logger2.info(`Checking if ${pkg.pkg}${!pkg.pkgFile ? "" : `@${pkg.pkgFile.version}`} is already published with built-in ${getPublishedVersion.use}`);
+        try {
+          version3 = yield* useFunction({
+            pkg,
+            use: getPublishedVersion.use,
+            options: getPublishedVersion.options
+          });
+        } catch (error63) {
+        }
+      } else throw new CommandError(`This configuration is not supported for getPublishedVersion on ${pkg.pkg}: ${JSON.stringify(getPublishedVersion, null, 2)}`);
+      version3 = version3.trim();
+      if (pkg.pkgFile && pkg.pkgFile.version === version3) {
+        yield* logger2.info(`${pkg.pkg}@${pkg.pkgFile.version} is already published. Skipping.`);
+        continue;
+      }
+    }
+    commandsToRun = commandsToRun.concat([pkg]);
+  }
+  return commandsToRun;
+}
+function* runCommand({ logger: logger2, pkg = "package", command: command2, cwd, pkgPath, log: log3 = `running command for ${pkg}`, options = {} }) {
+  if (log3 !== false) yield* logger2.info(log3);
+  const workingOptions = {
+    ...options,
+    cwd: path6.join(cwd, pkgPath)
+  };
+  if (command2.includes(" | ") && !options?.shell) {
+    workingOptions.shell = true;
+    yield* logger2.warn(`"|" detected in command, setting shell to true: ${command2}`);
+  }
+  let out = "";
+  const timeoutPeriod = 12e5;
+  if ((yield* timebox(timeoutPeriod, function* () {
+    yield* Stdio.around({
+      *stdout(line, next2) {
+        const [bytes] = line;
+        const text2 = bytes.toString();
+        out += text2;
+        if (log3 !== false) {
+          const message = text2.trim();
+          if (message !== "") yield* logger2.stdout(message);
+        }
+      },
+      *stderr(line, next2) {
+        const [bytes] = line;
+        const text2 = bytes.toString();
+        out += text2;
+        if (log3 !== false) {
+          const message = text2.trim();
+          if (message !== "") yield* logger2.stderr(message);
+        }
+      }
+    });
+    return yield* (yield* exec2(command2, workingOptions)).expect();
+  })).timeout) throw new Error(`timeout waiting ${timeoutPeriod / 1e3}s for command: ${command2}`);
+  return out.trim();
+}
+var CommandError = class extends Error {
+  name = "CommandError";
+  exitCode;
+  constructor(options) {
+    super(typeof options === "string" ? options : options?.message || "");
+    this.exitCode = typeof options === "string" ? -1 : options?.exitCode || -1;
+  }
+};
 
 // node_modules/@covector/assemble/dist/index.mjs
 import.meta.url;
@@ -63914,327 +64237,6 @@ ${packagesWithBump.map((pkg) => `"${pkg}": ${packageBumps[pkg].bump}${packageBum
   outro(`Change file written to ${join3(changeFolder, `${filename}`)}`);
   return { response: "complete" };
 };
-
-// node_modules/@covector/apply/dist/apply.mjs
-var import_semver2 = __toESM(require_semver2(), 1);
-import.meta.url;
-function* apply({ logger: logger2, commands, allPackages, cwd = process.cwd(), bump = true, previewVersion = "", prereleaseIdentifier, logs = true }) {
-  const bumps = yield* bumpAll({
-    logger: logger2,
-    changes: commands.reduce((finalChanges, command2) => {
-      finalChanges[command2.pkg] = command2;
-      return finalChanges;
-    }, {}),
-    allPackages,
-    previewVersion,
-    logs,
-    prereleaseIdentifier
-  });
-  if (bump) {
-    const bumpsToWrite = bumps.reduce((final, current) => !current.file ? final : final.concat([current]), []);
-    yield* writeAll({
-      bumps: bumpsToWrite,
-      cwd
-    });
-    yield* applyWorkspaceRootDepBumps({
-      logger: logger2,
-      bumps: bumpsToWrite,
-      allPackages,
-      cwd,
-      previewVersion,
-      logs
-    });
-  } else for (const b of bumps) if (!!b && logs) yield* logger2.info(`${b.name} planned to be bumped from ${b.currentVersion} to ${b.version}`);
-  return bumps;
-}
-function* validateApply({ logger: logger2, commands, allPackages, prereleaseIdentifier }) {
-  const bumps = (yield* bumpAll({
-    logger: logger2,
-    changes: commands.reduce((finalChanges, command2) => {
-      finalChanges[command2.pkg] = command2;
-      return finalChanges;
-    }, {}),
-    allPackages,
-    logs: false,
-    prereleaseIdentifier
-  })).reduce((final, current) => !current.file ? final : final.concat([current]), []);
-  try {
-    for (let bump of bumps) yield* testSerializePkgFile({
-      logger: logger2,
-      packageFile: bump
-    });
-    return true;
-  } catch (e) {
-    throw e;
-  }
-}
-var writeAll = function* ({ bumps, cwd }) {
-  for (let bump of bumps) yield* writePkgFile({
-    packageFile: bump,
-    cwd
-  });
-};
-function* applyWorkspaceRootDepBumps({ logger: logger2, bumps, allPackages, cwd, previewVersion = "", logs = true }) {
-  const cargoBumps = bumps.filter((b) => !!b.name && b.file?.filename === "Cargo" && b.file?.extname === ".toml");
-  if (cargoBumps.length === 0) return;
-  const packageFiles2 = { ...allPackages };
-  for (const b of cargoBumps) packageFiles2[b.name] = b;
-  const roots = yield* readCargoWorkspaceRoots({
-    memberManifestPaths: cargoBumps.map((b) => b.file.path),
-    cwd
-  });
-  for (const root of roots) {
-    let modified = false;
-    for (const b of cargoBumps) {
-      const depName = b.pkg.package?.name || b.pkg.name || b.name;
-      const key = `workspace.dependencies.${depName}`;
-      if (!root.doc.has(key)) continue;
-      const entry = root.doc.get(key);
-      const prevVersion = typeof entry === "string" ? entry : entry?.version;
-      if (typeof prevVersion !== "string" || prevVersion === "") continue;
-      if (requirementFloats(prevVersion) || requirementSpansRange(prevVersion)) continue;
-      const version3 = bumpRequirement({
-        requirement: prevVersion,
-        dependency: b.name,
-        previewVersion,
-        packageFiles: packageFiles2
-      });
-      if (!version3) continue;
-      root.doc.set(typeof entry === "string" ? key : `${key}.version`, version3);
-      modified = true;
-      if (logs) yield* logger2.info(`bumping ${depName} in ${root.file.path} [workspace.dependencies] to ${version3}`);
-    }
-    if (modified) yield* saveFile({
-      ...root.file,
-      content: root.doc.toString()
-    }, cwd);
-  }
-}
-function* bumpAll({ logger: logger2, changes, allPackages, logs = true, previewVersion = "", prereleaseIdentifier }) {
-  let packageFiles2 = { ...allPackages };
-  for (let pkg of Object.keys(changes)) {
-    if (!packageFiles2[pkg]?.file || changes[pkg].type === "noop") continue;
-    if (logs && !previewVersion) yield* logger2.info(`bumping ${pkg} with ${changes[pkg].type}`);
-    else if (previewVersion) yield* logger2.info(`bumping ${pkg} with ${previewVersion} identifier to publish a preview`);
-    packageFiles2[pkg] = bumpMain({
-      packageFile: packageFiles2[pkg],
-      bumpType: changes[pkg].type,
-      previewVersion,
-      prereleaseIdentifier,
-      errorOnVersionRange: changes[pkg].errorOnVersionRange
-    });
-  }
-  for (let pkg of Object.keys(changes)) if (changes?.[pkg]?.dependencies) {
-    let deps = changes?.[pkg]?.dependencies || [];
-    for (let pkgDep of deps) if (!!changes[pkgDep]) packageFiles2[pkg] = bumpDeps({
-      packageFile: packageFiles2[pkg],
-      dep: pkgDep,
-      previewVersion,
-      packageFiles: packageFiles2
-    });
-  }
-  return Object.keys(packageFiles2).filter((pkg) => changes?.[pkg]).map((pkg) => packageFiles2[pkg]);
-}
-var bumpMain = ({ packageFile, bumpType, previewVersion, prereleaseIdentifier, errorOnVersionRange }) => {
-  let pkg = { ...packageFile };
-  if (!pkg.version) throw new Error(`${pkg.name} does not have a version number.`);
-  if (bumpType === "noop") throw new Error(`${pkg.name} needs a valid bump type, passed ${bumpType}`);
-  if (prereleaseIdentifier && typeof prereleaseIdentifier !== "string") throw new Error(`${pkg.name} needs prereleaseIdentifier passed as a string`);
-  let next2 = import_semver2.default.inc(pkg.version, bumpType, prereleaseIdentifier);
-  if (next2) {
-    pkg.version = next2;
-    pkg.versionMajor = import_semver2.default.major(next2);
-    pkg.versionMinor = import_semver2.default.minor(next2);
-    pkg.versionPatch = import_semver2.default.patch(next2);
-    pkg.versionPrerelease = import_semver2.default.prerelease(next2);
-  }
-  const prevVersion = getPackageFileVersion({ pkg });
-  const preVersionCleaned = import_semver2.default.prerelease(prevVersion) ? import_semver2.default.inc(prevVersion, "patch") : prevVersion;
-  let version3 = previewVersion && previewVersion !== "" ? import_semver2.default.valid(`${preVersionCleaned}-${previewVersion}`) : import_semver2.default.inc(prevVersion, bumpType, prereleaseIdentifier);
-  if (version3) {
-    pkg = setPackageFileVersion({
-      pkg,
-      version: version3
-    });
-    if (errorOnVersionRange && import_semver2.default.satisfies(version3, errorOnVersionRange)) throw new Error(`${pkg.name} will be bumped to ${version3}. This satisfies the range ${errorOnVersionRange} which the configuration disallows. Please adjust your bump to accommodate the range or otherwise adjust the allowed range in \`errorOnVersionRange\`.`);
-  }
-  return pkg;
-};
-var bumpDeps = ({ packageFile, dep, previewVersion, packageFiles: packageFiles2 }) => {
-  let pkg = { ...packageFile };
-  if (pkg.pkg && pkg.file) {
-    const currentPkg = pkg.pkg;
-    const depTypes = [
-      "dependencies",
-      "devDependencies",
-      "dev-dependencies",
-      "build-dependencies",
-      "target"
-    ];
-    const depPkg = packageFiles2[dep];
-    const depName = depPkg.pkg.package?.name || depPkg.pkg.name || dep;
-    depTypes.forEach((property) => {
-      if (property && property in currentPkg) if (property === "target") {
-        const targets = currentPkg[property];
-        for (const target of Object.values(targets)) depTypes.forEach((property2) => {
-          if (property2 && property2 in target) {
-            const version3 = getDepBumpVersion({
-              pkg,
-              currentPkg: target,
-              property: property2,
-              depName,
-              dep,
-              previewVersion,
-              packageFiles: packageFiles2,
-              getPreviousVersion: () => target[property2][depName]?.version
-            });
-            if (version3) target[property2][depName].version = version3;
-          }
-        });
-      } else {
-        const version3 = getDepBumpVersion({
-          pkg,
-          currentPkg,
-          property,
-          depName,
-          dep,
-          previewVersion,
-          packageFiles: packageFiles2,
-          getPreviousVersion: () => getPackageFileVersion({
-            pkg,
-            property,
-            dep: depName
-          })
-        });
-        if (version3) pkg = setPackageFileVersion({
-          pkg,
-          version: version3,
-          property,
-          dep: depName
-        });
-      }
-    });
-  }
-  return pkg;
-};
-var getDepBumpVersion = ({ pkg, currentPkg, property, depName, dep, previewVersion, packageFiles: packageFiles2, getPreviousVersion }) => {
-  const pkgProperties = Object.keys(currentPkg[property]);
-  for (const existingDep of pkgProperties) if (existingDep === depName) {
-    const prevVersion = getPreviousVersion();
-    if (!prevVersion) return null;
-    if (prevVersion.startsWith("catalog:")) return null;
-    const workspaceProtocol = prevVersion.startsWith("workspace:");
-    const requirement = workspaceProtocol ? prevVersion.slice(10) : prevVersion;
-    if (workspaceProtocol && (requirementFloats(requirement) || requirementSpansRange(requirement) || requirement.includes("@"))) return null;
-    if (requirementFloats(requirement) || requirementSpansRange(requirement)) return null;
-    const version3 = bumpRequirement({
-      requirement,
-      dependency: dep,
-      previewVersion,
-      packageFiles: packageFiles2
-    });
-    if (!version3) return null;
-    return workspaceProtocol ? `workspace:${version3}` : version3;
-  }
-  return null;
-};
-var requirementFloats = (requirement) => !/\d/.test(requirement) || /(^|\.)[xX*](\.|$)/.test(requirement);
-var requirementSpansRange = (requirement) => /[<>,| ]/.test(requirement);
-var bumpRequirement = ({ requirement, dependency, previewVersion, packageFiles: packageFiles2 }) => {
-  const comparatorMatch = /[\^=~]/.exec(requirement);
-  const version3 = deriveVersionConsideringPartials({
-    dependency,
-    prevVersion: requirement,
-    versionRequirement: comparatorMatch ? comparatorMatch[0] : "",
-    previewVersion,
-    packageFiles: packageFiles2
-  });
-  if (!version3 || version3 === requirement) return null;
-  return version3;
-};
-var deriveVersionConsideringPartials = ({ dependency, prevVersion, versionRequirement, previewVersion, packageFiles: packageFiles2 }) => {
-  if (previewVersion && previewVersion !== "") {
-    const preVersionCleaned = import_semver2.default.prerelease(prevVersion) ? import_semver2.default.inc(prevVersion, "patch") : prevVersion;
-    return import_semver2.default.valid(`${preVersionCleaned}-${previewVersion}`);
-  }
-  const pkg = packageFiles2[dependency];
-  const { version: version3, versionMajor, versionMinor, versionPatch } = pkg;
-  if (!version3) throw new Error(`${pkg.name} doesn't have a version?`);
-  let depVersion = version3;
-  if (prevVersion.split(".").length === 2) depVersion = `${versionMajor}.${versionMinor}`;
-  else if (prevVersion.split(".").length === 1) depVersion = `${versionMajor}`;
-  return `${versionRequirement}${depVersion}`;
-};
-
-// node_modules/@covector/apply/dist/parents.mjs
-import.meta.url;
-var resolveParents = ({ config: config3, allPackages }) => {
-  return Object.keys(config3.packages).reduce((parents, pkg) => {
-    parents[pkg] = {};
-    Object.keys(config3.packages).forEach((parent) => {
-      if (!!config3.packages[parent].dependencies && (config3.packages[parent].dependencies ?? []).includes(pkg)) parents[pkg][parent] = !allPackages ? {} : allPackages?.[parent].deps;
-    });
-    return parents;
-  }, {});
-};
-var changesConsideringParents = ({ assembledPlan, config: config3, allPackages, prereleaseIdentifier }) => {
-  const parents = resolveParents({
-    config: config3,
-    allPackages
-  });
-  return {
-    releases: parentBump({
-      initialChanges: !assembledPlan?.releases ? {} : Object.keys(assembledPlan.releases).reduce((list, change) => {
-        list[change] = assembledPlan.releases[change];
-        list[change].parents = parents[change];
-        return list;
-      }, {}),
-      parents,
-      prereleaseIdentifier
-    }),
-    changes: assembledPlan.changes
-  };
-};
-var parentBump = ({ initialChanges, parents, prereleaseIdentifier }) => {
-  let changes = { ...initialChanges };
-  let recurse = false;
-  Object.keys(initialChanges).forEach((main) => {
-    const changeParent = changes[main]?.parents ?? {};
-    if (Object.keys(changeParent).length > 0) Object.entries(changeParent).forEach(([pkg, deps]) => {
-      const prevDepVersion = deps?.[main]?.find((depTypes) => depTypes.type === "dependencies")?.version || "none";
-      if (!/[\^=~]/.exec(prevDepVersion) || prevDepVersion === "none") if (!changes[pkg]) {
-        changes[pkg] = {
-          changes: [{
-            meta: {
-              dependencies: [main],
-              path: ""
-            },
-            summary: "",
-            releases: {}
-          }],
-          parents: parents[pkg],
-          type: !prereleaseIdentifier ? "patch" : "prerelease"
-        };
-        if (Object.values(parents[pkg]).length > 0) recurse = true;
-      } else changes[pkg].changes?.push({
-        meta: {
-          dependencies: [main],
-          path: ""
-        },
-        summary: "",
-        releases: {}
-      });
-    });
-  });
-  return recurse ? parentBump({
-    initialChanges: changes,
-    parents,
-    prereleaseIdentifier
-  }) : changes;
-};
-
-// node_modules/@covector/apply/dist/index.mjs
-import.meta.url;
 
 // node_modules/covector/dist/status.mjs
 import.meta.url;
@@ -70030,10 +70032,10 @@ function createContributorContext(client) {
 
 // src/covector.ts
 var log2 = logger.operations;
-async function folder(cwd, path8) {
+async function folder(cwd, path8, literal2 = false) {
   const dir = relative4(cwd, resolve8(cwd, path8));
   const outside = dir === ".." || dir.startsWith(`..${sep4}`);
-  if (isAbsolute2(path8) || outside || [...dir].some((char) => "*?{}[](!".includes(char))) {
+  if (isAbsolute2(path8) || isAbsolute2(dir) || outside || !literal2 && [...dir].some((char) => "*?{}[](!".includes(char))) {
     throw new Error(`Invalid changes directory ${path8}`);
   }
   let current = cwd;
@@ -70121,6 +70123,58 @@ function createCovector({ changesDir }, client) {
       await modifyConfig();
     }
   }
+  async function preview2(cwd) {
+    function previewPath(path8) {
+      const parts = path8.split(sep4 === "\\" ? /[\\/]/ : "/");
+      if (isAbsolute2(path8) || path8.includes(":") || parts.some(
+        (part) => part.includes("\\") || part === ".." || /^\.git$/i.test(part) || sep4 === "\\" && part !== "." && /[. ]$|^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(part)
+      )) throw new Error(`Invalid preview path ${path8}`);
+      return parts.join("/");
+    }
+    const dir = await folder(cwd, previewPath(changesDir || ".changes"));
+    const file2 = await folder(cwd, join4(dir, "config.json"), true);
+    const { content } = await run(() => loadFile(file2, cwd));
+    const parsed = configFileSchema("").parse(JSON.parse(content));
+    const changeFolder = (await folder(cwd, previewPath(parsed.changeFolder ?? dir))).split(sep4).join("/");
+    await folder(cwd, join4(changeFolder, "pre.json"), true);
+    const paths = await run(() => changeFiles({ cwd, changeFolder }));
+    if (!paths.length) return [];
+    for (const path8 of paths) await folder(cwd, previewPath(path8), true);
+    const config3 = { changeFolder, additionalBumpTypes: parsed.additionalBumpTypes, packages: {} };
+    for (const [name, pkg] of Object.entries(parsed.packages)) {
+      const { manager, dependencies } = pkg;
+      let { path: path8, packageFileName } = pkg;
+      if (path8) path8 = await folder(cwd, previewPath(path8), true);
+      if (path8 && (await lstat2(join4(cwd, path8))).isFile()) {
+        packageFileName = basename5(path8);
+        path8 = dirname6(path8);
+      }
+      if (packageFileName) packageFileName = previewPath(packageFileName);
+      const manifest2 = path8 && packageFileName || (manager?.includes("rust") ? "Cargo.toml" : manager?.match(/dart|flutter/) ? "pubspec.yaml" : "package.json");
+      await folder(cwd, join4(path8 || "", manifest2), true);
+      const errorOnVersionRange = pkg.errorOnVersionRange ?? parsed.pkgManagers?.[manager ?? ""]?.errorOnVersionRange;
+      config3.packages[name] = { manager, dependencies, path: path8, packageFileName, errorOnVersionRange };
+    }
+    return run(function* () {
+      const pre = yield* readPreFile({ cwd, changeFolder });
+      const files = yield* loadChangeFiles({ cwd, paths });
+      const assembledPlan = yield* assemble({
+        logger: log2,
+        files,
+        config: config3,
+        preMode: { on: !!pre, prevFiles: pre?.changes ?? [] }
+      });
+      if (pre && !assembledPlan.changes.length) return [];
+      const allPackages = yield* readAllPkgFiles({ cwd, config: config3 });
+      const prereleaseIdentifier = pre?.tag;
+      const assembledChanges = changesConsideringParents({ assembledPlan, config: config3, allPackages, prereleaseIdentifier });
+      const { commands } = yield* mergeChangesToConfig({ logger: log2, config: config3, assembledChanges, command: "status" });
+      const options = { logger: log2, commands, prereleaseIdentifier };
+      yield* validateApply({ ...options, allPackages: yield* readAllPkgFiles({ cwd, config: config3 }) });
+      const applied = yield* apply({ ...options, allPackages, cwd, bump: false, logs: false });
+      return applied.map(({ name, currentVersion, version: version3 }) => ({ name, previousVersion: currentVersion, version: version3 }));
+    });
+  }
   async function plan(cwd) {
     const config3 = await loadConfig(cwd);
     const { commandsRan } = await execute(cwd, config3, "version", []);
@@ -70147,7 +70201,7 @@ function createCovector({ changesDir }, client) {
     const { commandsRan } = await execute(cwd, config3, "publish", names);
     return names.filter((name) => commandsRan[name]?.published);
   }
-  return { plan, publish: publish2 };
+  return { preview: preview2, plan, publish: publish2 };
 }
 
 // src/git.ts
@@ -70289,6 +70343,62 @@ var releaseBranch = "release";
 var pending = "release: pending";
 var failed = "release: failed";
 var published = "release: published";
+var previewMarker = "<!-- Covector Action -->";
+function previewBody(sha, packages) {
+  function code(value) {
+    return "`" + value.replace(/[\r\n]+/g, " ").replaceAll("`", "\u02CB").replaceAll("\\", "\uFF3C").replaceAll("|", "\\|") + "`";
+  }
+  let body = `${previewMarker}
+## Covector release preview
+
+Head commit ${code(sha)}
+
+`;
+  body += "| Package | Current | Next |\n| --- | --- | --- |";
+  for (const pkg of packages) {
+    const row = `
+| ${code(pkg.name)} | ${code(pkg.previousVersion)} | ${code(pkg.version)} |`;
+    if (body.length + row.length > 65e3) return body + "\n\nAdditional packages omitted due to the comment length limit.";
+    body += row;
+  }
+  return body;
+}
+async function commentPreview(client, target, number4, sha, packages) {
+  const repo = context2.repo;
+  const body = previewBody(sha, packages);
+  let cursor2 = null;
+  do {
+    const data = await client.graphql(`
+      query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
+        repository(owner: $owner, name: $repo) {
+          pullRequest(number: $number) {
+            state headRefOid baseRefName
+            comments(last: 100, before: $cursor) {
+              pageInfo { hasPreviousPage startCursor }
+              nodes { id body viewerDidAuthor }
+            }
+          }
+        }
+      }`, { ...repo, number: number4, cursor: cursor2 });
+    const pull = data.repository.pullRequest;
+    if (pull?.state !== "OPEN" || pull.headRefOid !== sha || pull.baseRefName !== target) return false;
+    const { nodes, pageInfo } = pull.comments;
+    const comment = nodes.find((node2) => node2?.viewerDidAuthor && node2.body.startsWith(previewMarker));
+    if (comment) {
+      if (comment.body === body) return true;
+      await client.graphql(`
+        mutation($id: ID!, $body: String!) {
+          updateIssueComment(input: { id: $id, body: $body }) { issueComment { id } }
+        }`, { id: comment.id, body });
+      return true;
+    }
+    if (!pageInfo.hasPreviousPage) break;
+    cursor2 = pageInfo.startCursor;
+    if (!cursor2) throw new Error("Missing preview comment cursor");
+  } while (cursor2);
+  await client.rest.issues.createComment({ ...repo, issue_number: number4, body });
+  return true;
+}
 function hash2(value) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -70322,9 +70432,6 @@ ${pkg.body}`).join("\n\n")
   ].join("\n").trimEnd();
 }
 var marker = /^<!-- covector-release ([a-f0-9]{40}) ([A-Za-z0-9+/]+=*) -->/;
-function markerSha(text2) {
-  return marker.exec(text2)?.[1];
-}
 function parseManifest(text2, sha) {
   const match = marker.exec(text2);
   if (!match || match[1] !== sha) throw new Error("Missing or stale Covector release marker");
@@ -70350,9 +70457,10 @@ function createPullRequest(client, { target }, git) {
     });
     return pulls.filter((pr) => pr.base.ref === target && pr.head.ref === head && pr.head.repo?.id === pr.base.repo.id);
   }
-  async function owned(pr, sha = pr.head.sha, message) {
+  async function owned(pr) {
+    const sha = pr.head.sha;
     const packages = parseManifest(pr.body ?? "", sha);
-    message ??= (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message;
+    const message = (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message;
     if (!message.trimEnd().endsWith(`
 
 ${releaseTrailer(packages)}`)) {
@@ -70405,39 +70513,32 @@ ${releaseTrailer(packages)}`)) {
       await lookup(client.rest.issues.removeLabel({ ...issue3, name: stale }));
     }
   }
-  async function reusableCommit(pulls, open4, expected, base, tree, message) {
+  async function reusableCommit(expected, base, tree, message) {
     if (!expected) return false;
     const { data } = await client.rest.git.getCommit({ ...repo, commit_sha: expected });
-    const matches = data.tree.sha === tree && data.parents.length === 1 && data.parents[0]?.sha === base && data.message.replace(/\n$/, "") === message;
-    if (!matches) {
-      const previous = open4 ?? pulls[0];
-      if (!previous || previous.head.sha !== expected) throw new Error(`Unowned branch ${head}`);
-      await owned(previous, expected, data.message);
-      return false;
-    }
-    if (open4) {
-      const marker2 = markerSha(open4.body ?? "");
-      await owned(open4, marker2, marker2 === expected ? data.message : void 0);
-    }
-    return Boolean(data.verification?.verified);
+    return Boolean(data.verification?.verified) && data.tree.sha === tree && data.parents.length === 1 && data.parents[0]?.sha === base && data.message.replace(/\n$/, "") === message;
   }
   async function upsert(cwd, packages) {
     const pulls = await listPulls();
     const open4 = pulls.find((pr2) => pr2.state === "open");
     const api3 = client.rest;
-    if (!packages.length && !open4) return { action: "none" };
-    if (!packages.length && open4) await owned(open4);
+    if (!packages.length) {
+      if (!open4 || !marker.test(open4.body ?? "")) return { action: "none" };
+      await owned(open4);
+    }
     const base = await git.exec(cwd, ["rev-parse", "HEAD"]);
     const ref = `refs/heads/${head}`;
     const targetRef = `refs/heads/${target}`;
+    const expected = await git.exec(cwd, ["branch", "--remotes", "--format=%(objectname)", "--list", `origin/${head}`]);
     const remote = await git.remote(cwd, ["ls-remote", "--refs", "origin", targetRef, ref]);
     const refs = new Map(remote.split("\n").map((line) => {
       const [sha2, name] = line.split("	");
       return [name, sha2];
     }));
     if (refs.get(targetRef) !== base) throw new Error(`Target branch ${target} changed`);
-    const expected = refs.get(ref) ?? "";
-    if (open4 && expected !== open4.head.sha) throw new Error(`Release branch ${head} changed`);
+    if ((refs.get(ref) ?? "") !== expected || open4 && expected !== open4.head.sha) {
+      throw new Error(`Release branch ${head} changed`);
+    }
     if (!packages.length) {
       if (open4) await api3.pulls.update({ ...repo, pull_number: open4.number, state: "closed" });
       return { action: "none" };
@@ -70450,7 +70551,7 @@ ${releaseTrailer(packages)}`)) {
     const message = `${subject}
 
 ${trailer}`;
-    const reuse = await reusableCommit(pulls, open4, expected, base, tree, message);
+    const reuse = await reusableCommit(expected, base, tree, message);
     let sha = expected;
     if (pullBody(packages, base).length > 65536) throw new Error("Release PR body exceeds GitHub\u2019s length limit");
     if (!reuse) {
@@ -70622,6 +70723,24 @@ async function run2() {
     plannedPaths: /* @__PURE__ */ new Set()
   };
   try {
+    if (context2.eventName === "pull_request") {
+      const { action: action2, pull_request: pull } = context2.payload;
+      if (!pull || !["opened", "synchronize", "reopened"].includes(action2 ?? "") || !pull.head?.repo?.id || pull.head.repo.id !== pull.base?.repo?.id || pull.head.ref === releaseBranch || pull.base.ref !== getInput("target-branch")) {
+        result.summary.push("Skipped pull request preview.");
+        return;
+      }
+      const options2 = input2();
+      const client = createClient(options2);
+      const covector2 = createCovector(options2, client);
+      const packages = await createGit(options2).checkout(context2.sha, (cwd) => covector2.preview(cwd));
+      if (!packages.length) {
+        result.summary.push("Skipped preview because no package versions would change.");
+        return;
+      }
+      const handled = await commentPreview(client, options2.target, pull.number, pull.head.sha, packages);
+      result.summary.push(handled ? `Previewed ${packages.length} package version changes.` : "Skipped preview because the pull request was closed, retargeted, or updated.");
+      return;
+    }
     const options = input2();
     const { target } = options;
     if (context2.eventName !== "push" || context2.payload.deleted || context2.ref !== `refs/heads/${target}`) {

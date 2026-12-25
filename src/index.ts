@@ -5,7 +5,7 @@ import { context } from '@actions/github'
 import { createClient } from './client'
 import { createCovector } from './covector'
 import { createGit } from './git'
-import { createPullRequest, releaseBranch } from './pull-request'
+import { commentPreview, createPullRequest, releaseBranch } from './pull-request'
 import { createRelease } from './release'
 import type { ActionInput, ReleasePackage, RunResult } from './type'
 
@@ -119,6 +119,27 @@ async function run() {
     mergedPaths: new Set(), plannedPaths: new Set(),
   }
   try {
+    if (context.eventName === 'pull_request') {
+      const { action, pull_request: pull } = context.payload
+      if (!pull || !['opened', 'synchronize', 'reopened'].includes(action ?? '') ||
+        !pull.head?.repo?.id || pull.head.repo.id !== pull.base?.repo?.id ||
+        pull.head.ref === releaseBranch || pull.base.ref !== core.getInput('target-branch')) {
+        result.summary.push('Skipped pull request preview.')
+        return
+      }
+      const options = input()
+      const client = createClient(options)
+      const covector = createCovector(options, client)
+      const packages = await createGit(options).checkout(context.sha, cwd => covector.preview(cwd))
+      if (!packages.length) {
+        result.summary.push('Skipped preview because no package versions would change.')
+        return
+      }
+      const handled = await commentPreview(client, options.target, pull.number, pull.head.sha, packages)
+      result.summary.push(handled ? `Previewed ${packages.length} package version changes.` :
+        'Skipped preview because the pull request was closed, retargeted, or updated.')
+      return
+    }
     const options = input()
     const { target } = options
     if (context.eventName !== 'push' || context.payload.deleted || context.ref !== `refs/heads/${target}`) {

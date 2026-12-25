@@ -3,7 +3,7 @@ author: puniyu
 branding:
   icon: package
   color: purple
-description: Automate release pull requests and publishing with Covector
+description: Preview package versions in pull requests and automate release pull requests and publishing with Covector
 inputs:
   token:
     description: GitHub token for repository access
@@ -14,7 +14,7 @@ inputs:
     required: false
     default: .changes
   target-branch:
-    description: Branch receiving release changes
+    description: Branch to monitor for pushes and use as the base for PR previews and release PRs
     required: false
     default: ${{ github.event.repository.default_branch }}
 outputs:

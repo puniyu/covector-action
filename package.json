@@ -15,6 +15,7 @@
     "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
     "@actions/github": "^9.1.1",
+    "@covector/apply": "0.11.2",
     "@covector/assemble": "0.13.2",
     "@covector/files": "0.9.1",
     "@covector/toml": "0.3.0",

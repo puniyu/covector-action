@@ -12,6 +12,73 @@ const pending = 'release: pending'
 const failed = 'release: failed'
 const published = 'release: published'
 
+const previewMarker = '<!-- Covector Action -->'
+type PreviewPackage = Pick<ReleasePackage, 'name' | 'previousVersion' | 'version'>
+type PreviewQuery = {
+  repository: {
+    pullRequest: {
+      state: string
+      headRefOid: string
+      baseRefName: string
+      comments: {
+        pageInfo: { hasPreviousPage: boolean; startCursor: string | null }
+        nodes: Array<{ id: string; body: string; viewerDidAuthor: boolean } | null>
+      }
+    } | null
+  }
+}
+
+function previewBody(sha: string, packages: PreviewPackage[]) {
+  function code(value: string) {
+    return '`' + value.replace(/[\r\n]+/g, ' ').replaceAll('`', 'ˋ').replaceAll('\\', '＼').replaceAll('|', '\\|') + '`'
+  }
+  let body = `${previewMarker}\n## Covector release preview\n\nHead commit ${code(sha)}\n\n`
+  body += '| Package | Current | Next |\n| --- | --- | --- |'
+  for (const pkg of packages) {
+    const row = `\n| ${code(pkg.name)} | ${code(pkg.previousVersion)} | ${code(pkg.version)} |`
+    if (body.length + row.length > 65_000) return body + '\n\nAdditional packages omitted due to the comment length limit.'
+    body += row
+  }
+  return body
+}
+
+export async function commentPreview(client: GitHubClient, target: string, number: number, sha: string, packages: PreviewPackage[]) {
+  const repo = context.repo
+  const body = previewBody(sha, packages)
+  let cursor: string | null = null
+  do {
+    const data: PreviewQuery = await client.graphql<PreviewQuery>(`
+      query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
+        repository(owner: $owner, name: $repo) {
+          pullRequest(number: $number) {
+            state headRefOid baseRefName
+            comments(last: 100, before: $cursor) {
+              pageInfo { hasPreviousPage startCursor }
+              nodes { id body viewerDidAuthor }
+            }
+          }
+        }
+      }`, { ...repo, number, cursor })
+    const pull = data.repository.pullRequest
+    if (pull?.state !== 'OPEN' || pull.headRefOid !== sha || pull.baseRefName !== target) return false
+    const { nodes, pageInfo } = pull.comments
+    const comment = nodes.find(node => node?.viewerDidAuthor && node.body.startsWith(previewMarker))
+    if (comment) {
+      if (comment.body === body) return true
+      await client.graphql(`
+        mutation($id: ID!, $body: String!) {
+          updateIssueComment(input: { id: $id, body: $body }) { issueComment { id } }
+        }`, { id: comment.id, body })
+      return true
+    }
+    if (!pageInfo.hasPreviousPage) break
+    cursor = pageInfo.startCursor
+    if (!cursor) throw new Error('Missing preview comment cursor')
+  } while (cursor)
+  await client.rest.issues.createComment({ ...repo, issue_number: number, body })
+  return true
+}
+
 function hash(value: string): string {
   return createHash('sha256').update(value).digest('hex')
 }
@@ -48,10 +115,6 @@ function pullBody(packages: ReleasePackage[], sha: string): string {
 
 const marker = /^<!-- covector-release ([a-f0-9]{40}) ([A-Za-z0-9+/]+=*) -->/
 
-function markerSha(text: string) {
-  return marker.exec(text)?.[1]
-}
-
 function parseManifest(text: string, sha: string): ReleasePackage[] {
   const match = marker.exec(text)
   if (!match || match[1] !== sha) throw new Error('Missing or stale Covector release marker')
@@ -77,9 +140,10 @@ export function createPullRequest(client: GitHubClient, { target }: ActionInput,
       pr.head.repo?.id === pr.base.repo.id)
   }
 
-  async function owned(pr: ListedPull, sha = pr.head.sha, message?: string): Promise<ReleasePullRequest> {
+  async function owned(pr: ListedPull): Promise<ReleasePullRequest> {
+    const sha = pr.head.sha
     const packages = parseManifest(pr.body ?? '', sha)
-    message ??= (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message
+    const message = (await client.rest.git.getCommit({ ...repo, commit_sha: sha })).data.message
     if (!message.trimEnd().endsWith(`\n\n${releaseTrailer(packages)}`)) {
       throw new Error(`Unrecognized release commit for PR #${pr.number}`)
     }
@@ -132,26 +196,11 @@ export function createPullRequest(client: GitHubClient, { target }: ActionInput,
     }
   }
 
-  async function reusableCommit(
-    pulls: ListedPull[], open: ListedPull | undefined, expected: string,
-    base: string, tree: string, message: string,
-  ) {
+  async function reusableCommit(expected: string, base: string, tree: string, message: string) {
     if (!expected) return false
     const { data } = await client.rest.git.getCommit({ ...repo, commit_sha: expected })
-    const matches = data.tree.sha === tree && data.parents.length === 1 &&
+    return Boolean(data.verification?.verified) && data.tree.sha === tree && data.parents.length === 1 &&
       data.parents[0]?.sha === base && data.message.replace(/\n$/, '') === message
-    if (!matches) {
-      const previous = open ?? pulls[0]
-      if (!previous || previous.head.sha !== expected) throw new Error(`Unowned branch ${head}`)
-      await owned(previous, expected, data.message)
-      return false
-    }
-    // A previous push may have succeeded before the PR body was updated.
-    if (open) {
-      const marker = markerSha(open.body ?? '')
-      await owned(open, marker, marker === expected ? data.message : undefined)
-    }
-    return Boolean(data.verification?.verified)
   }
 
   async function upsert(cwd: string, packages: ReleasePackage[]): Promise<PullResult> {
@@ -159,19 +208,23 @@ export function createPullRequest(client: GitHubClient, { target }: ActionInput,
     const open = pulls.find(pr => pr.state === 'open')
     const api = client.rest
 
-    if (!packages.length && !open) return { action: 'none' }
-    if (!packages.length && open) await owned(open)
+    if (!packages.length) {
+      if (!open || !marker.test(open.body ?? '')) return { action: 'none' }
+      await owned(open)
+    }
     const base = await git.exec(cwd, ['rev-parse', 'HEAD'])
     const ref = `refs/heads/${head}`
     const targetRef = `refs/heads/${target}`
+    const expected = await git.exec(cwd, ['branch', '--remotes', '--format=%(objectname)', '--list', `origin/${head}`])
     const remote = await git.remote(cwd, ['ls-remote', '--refs', 'origin', targetRef, ref])
     const refs = new Map(remote.split('\n').map(line => {
       const [sha, name] = line.split('\t')
       return [name, sha]
     }))
     if (refs.get(targetRef) !== base) throw new Error(`Target branch ${target} changed`)
-    const expected = refs.get(ref) ?? ''
-    if (open && expected !== open.head.sha) throw new Error(`Release branch ${head} changed`)
+    if ((refs.get(ref) ?? '') !== expected || (open && expected !== open.head.sha)) {
+      throw new Error(`Release branch ${head} changed`)
+    }
     if (!packages.length) {
       if (open) await api.pulls.update({ ...repo, pull_number: open.number, state: 'closed' })
       return { action: 'none' }
@@ -183,7 +236,7 @@ export function createPullRequest(client: GitHubClient, { target }: ActionInput,
     const subject = pullTitle(target, packages)
     const trailer = releaseTrailer(packages)
     const message = `${subject}\n\n${trailer}`
-    const reuse = await reusableCommit(pulls, open, expected, base, tree, message)
+    const reuse = await reusableCommit(expected, base, tree, message)
     let sha = expected
     if (pullBody(packages, base).length > 65536) throw new Error('Release PR body exceeds GitHub’s length limit')
     if (!reuse) {

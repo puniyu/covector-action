@@ -1,7 +1,10 @@
 import { lstat, mkdir, rm, rmdir, writeFile } from 'node:fs/promises'
-import { isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { assemble, mergeIntoConfig } from '@covector/assemble'
-import { configFile, type ConfigFile } from '@covector/files'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { apply, changesConsideringParents, validateApply } from '@covector/apply'
+import { assemble, mergeChangesToConfig, mergeIntoConfig } from '@covector/assemble'
+import {
+  changeFiles, configFile, configFileSchema, loadChangeFiles, loadFile, readAllPkgFiles, readPreFile, type ConfigFile,
+} from '@covector/files'
 import { covector, logger } from 'covector'
 import { run } from 'effection'
 import type { GitHubClient } from './client'
@@ -10,10 +13,10 @@ import type { ActionInput, ReleasePackage } from './type'
 
 const log = logger.operations
 
-async function folder(cwd: string, path: string) {
+async function folder(cwd: string, path: string, literal = false) {
   const dir = relative(cwd, resolve(cwd, path))
   const outside = dir === '..' || dir.startsWith(`..${sep}`)
-  if (isAbsolute(path) || outside || [...dir].some(char => '*?{}[](!'.includes(char))) {
+  if (isAbsolute(path) || isAbsolute(dir) || outside || (!literal && [...dir].some(char => '*?{}[](!'.includes(char)))) {
     throw new Error(`Invalid changes directory ${path}`)
   }
   let current = cwd
@@ -104,6 +107,61 @@ export function createCovector({ changesDir }: ActionInput, client: GitHubClient
     }
   }
 
+  async function preview(cwd: string): Promise<Array<{ name: string; previousVersion: string; version: string }>> {
+    function previewPath(path: string) {
+      const parts = path.split(sep === '\\' ? /[\\/]/ : '/')
+      if (isAbsolute(path) || path.includes(':') || parts.some(part =>
+        part.includes('\\') || part === '..' || /^\.git$/i.test(part) ||
+        (sep === '\\' && part !== '.' && /[. ]$|^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(part))
+      )) throw new Error(`Invalid preview path ${path}`)
+      return parts.join('/')
+    }
+
+    const dir = await folder(cwd, previewPath(changesDir || '.changes'))
+    const file = await folder(cwd, join(dir, 'config.json'), true)
+    const { content } = await run(() => loadFile(file, cwd))
+    const parsed = configFileSchema('').parse(JSON.parse(content))
+    const changeFolder = (await folder(cwd, previewPath(parsed.changeFolder ?? dir))).split(sep).join('/')
+    await folder(cwd, join(changeFolder, 'pre.json'), true)
+    const paths = await run(() => changeFiles({ cwd, changeFolder }))
+    if (!paths.length) return []
+    for (const path of paths) await folder(cwd, previewPath(path), true)
+
+    const config: ConfigFile = { changeFolder, additionalBumpTypes: parsed.additionalBumpTypes, packages: {} }
+    for (const [name, pkg] of Object.entries(parsed.packages)) {
+      const { manager, dependencies } = pkg
+      let { path, packageFileName } = pkg
+      if (path) path = await folder(cwd, previewPath(path), true)
+      if (path && (await lstat(join(cwd, path))).isFile()) {
+        packageFileName = basename(path)
+        path = dirname(path)
+      }
+      if (packageFileName) packageFileName = previewPath(packageFileName)
+      const manifest = (path && packageFileName) || (manager?.includes('rust') ? 'Cargo.toml'
+        : manager?.match(/dart|flutter/) ? 'pubspec.yaml' : 'package.json')
+      await folder(cwd, join(path || '', manifest), true)
+      const errorOnVersionRange = pkg.errorOnVersionRange ?? parsed.pkgManagers?.[manager ?? '']?.errorOnVersionRange
+      config.packages[name] = { manager, dependencies, path, packageFileName, errorOnVersionRange }
+    }
+
+    return run(function* () {
+      const pre = yield* readPreFile({ cwd, changeFolder })
+      const files = yield* loadChangeFiles({ cwd, paths })
+      const assembledPlan = yield* assemble({
+        logger: log, files, config, preMode: { on: !!pre, prevFiles: pre?.changes ?? [] },
+      })
+      if (pre && !assembledPlan.changes.length) return []
+      const allPackages = yield* readAllPkgFiles({ cwd, config })
+      const prereleaseIdentifier = pre?.tag
+      const assembledChanges = changesConsideringParents({ assembledPlan, config, allPackages, prereleaseIdentifier })
+      const { commands } = yield* mergeChangesToConfig({ logger: log, config, assembledChanges, command: 'status' })
+      const options = { logger: log, commands, prereleaseIdentifier }
+      yield* validateApply({ ...options, allPackages: yield* readAllPkgFiles({ cwd, config }) })
+      const applied = yield* apply({ ...options, allPackages, cwd, bump: false, logs: false })
+      return applied.map(({ name, currentVersion, version }) => ({ name, previousVersion: currentVersion, version }))
+    })
+  }
+
   async function plan(cwd: string): Promise<ReleasePackage[]> {
     const config = await loadConfig(cwd)
     const { commandsRan } = await execute(cwd, config, 'version', [])
@@ -132,5 +190,5 @@ export function createCovector({ changesDir }: ActionInput, client: GitHubClient
     return names.filter(name => commandsRan[name]?.published)
   }
 
-  return { plan, publish }
+  return { preview, plan, publish }
 }
